@@ -1,0 +1,85 @@
+{
+  "audit_tier": "TIER_1_ANONYMIZED_AGGREGATE_SUMMARY_LOCK",
+  "scaffold": "low_homology_scaffold_229aa",
+  "max_blosum62_identity_pct": 19.46,
+  "full_virtual_ssm_grid": {
+    "n_sites": 229,
+    "subs_per_site": 19,
+    "n_variants": 4351,
+    "n_routes": 13,
+    "n_cells": 56563,
+    "combined_two_scaffold_variants": 6916,
+    "combined_two_scaffold_cells": 89908,
+    "missing_cells": 0,
+    "raw_span_min_route": "tranception",
+    "raw_span_min": 0.241307,
+    "raw_span_max_route": "esm3_zeroshot",
+    "raw_span_max": 24.132714,
+    "max_vs_min_span_ratio": 100.01,
+    "raw_route_spans_13": {
+      "tranception": 0.241307,
+      "gemme": 1.0,
+      "thermompnn_d": 4.2254,
+      "janusddg": 4.621754,
+      "thermompnn": 4.6893,
+      "rasp": 13.736,
+      "protssn": 19.199653,
+      "saprot": 20.014877,
+      "esm_zeroshot_esm2": 20.748239,
+      "esm_zeroshot_esm1v": 20.863361,
+      "esm_zeroshot_esm1b": 21.235786,
+      "esmc_zeroshot": 22.46475,
+      "esm3_zeroshot": 24.132714
+    }
+  },
+  "historical_benchmark": {
+    "n207_s3_13r_rho": 0.335222,
+    "n207_kish_0l_13r_rho": 0.331113,
+    "n207_s2b_13r_rho": 0.330058,
+    "n207_esm2_rho": 0.347926,
+    "n207_blosum62_rho": 0.150453,
+    "cross_aa_class_6class_bias": {
+      "n207": {
+        "n_cross_class": 27,
+        "n_positive": 33,
+        "pct": 81.82
+      },
+      "n195": {
+        "n_cross_class": 24,
+        "n_positive": 29,
+        "pct": 82.76
+      }
+    },
+    "consensus_top23_ge7of13": {
+      "n_consensus_sites": 16,
+      "overlap": "1/20",
+      "odds_ratio": 0.6807,
+      "enrichment_bg": 0.716,
+      "fisher_two_sided_p": 1.0,
+      "site_level_mean_z_vs_max_delta_rho": 0.180451
+    },
+    "within_site_n195": {
+      "positive_sites": "17/20",
+      "median_rho": 0.187413,
+      "mean_rho": 0.231471
+    }
+  },
+  "batch1_n14_anonymized": {
+    "core_8_within_site_ranks_of_19": [1, 1, 1, 1, 1, 1, 2, 2],
+    "core_8_rank1_count": 6,
+    "core_8_rank2_count": 2,
+    "exploration_6_within_site_ranks_of_19": [7, 9, 10, 12, 13, 14]
+  },
+  "msa_4195_naive_entropy_loss_pct": {
+    "n195": {
+      "h50": 25.13,
+      "h60": 41.03,
+      "h70": 50.26
+    },
+    "n207": {
+      "h50": 25.12,
+      "h60": 40.58,
+      "h70": 50.24
+    }
+  }
+}

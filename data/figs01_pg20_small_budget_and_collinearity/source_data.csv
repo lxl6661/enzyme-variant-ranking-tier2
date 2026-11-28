@@ -1,0 +1,298 @@
+panel,id,label,group,x_val,val1,val2,val3,val4,val5,aux
+a_b_operating,A1_Guard_K5,A1 + Guardrail,Hero,5,61.0,94.0,100.0,40.0,87.0,mean_20_enzymes
+a_b_operating,A1_Guard_K10,A1 + Guardrail,Hero,10,55.5,95.0,100.0,36.5,88.5,mean_20_enzymes
+a_b_operating,A1_Guard_K20,A1 + Guardrail,Hero,20,57.75,95.5,100.0,32.75,86.75,mean_20_enzymes
+a_b_operating,A1_Guard_K30,A1 + Guardrail,Hero,30,59.5,96.0,100.0,31.667,86.5,mean_20_enzymes
+a_b_operating,A1_Guard_K50,A1 + Guardrail,Hero,50,60.0,96.5,100.0,31.0,86.7,mean_20_enzymes
+a_b_operating,S2b_K5,S2b (0-label gated),Unsupervised,5,58.0,96.0,100.0,36.0,90.0,mean_20_enzymes
+a_b_operating,S2b_K10,S2b (0-label gated),Unsupervised,10,53.5,95.5,100.0,32.0,88.5,mean_20_enzymes
+a_b_operating,S2b_K20,S2b (0-label gated),Unsupervised,20,56.75,94.75,100.0,30.75,85.0,mean_20_enzymes
+a_b_operating,S2b_K30,S2b (0-label gated),Unsupervised,30,57.667,94.667,99.833,30.667,84.833,mean_20_enzymes
+a_b_operating,S2b_K50,S2b (0-label gated),Unsupervised,50,58.4,94.4,99.7,30.0,84.6,mean_20_enzymes
+a_b_operating,protssn_K5,ProtSSN (single),SingleStruct,5,45.0,83.0,87.0,32.0,73.0,mean_20_enzymes
+a_b_operating,protssn_K10,ProtSSN (single),SingleStruct,10,48.5,87.0,89.5,31.5,72.0,mean_20_enzymes
+a_b_operating,protssn_K20,ProtSSN (single),SingleStruct,20,48.0,89.0,92.0,28.25,72.5,mean_20_enzymes
+a_b_operating,protssn_K30,ProtSSN (single),SingleStruct,30,49.833,89.833,93.167,28.167,74.833,mean_20_enzymes
+a_b_operating,protssn_K50,ProtSSN (single),SingleStruct,50,47.6,91.7,94.4,25.9,75.3,mean_20_enzymes
+a_b_operating,saprot_K5,SaProt (#1 single),SingleBest,5,46.0,94.0,96.0,26.0,77.0,mean_20_enzymes
+a_b_operating,saprot_K10,SaProt (#1 single),SingleBest,10,49.0,93.0,96.5,27.0,77.5,mean_20_enzymes
+a_b_operating,saprot_K20,SaProt (#1 single),SingleBest,20,48.75,92.75,95.0,26.75,77.25,mean_20_enzymes
+a_b_operating,saprot_K30,SaProt (#1 single),SingleBest,30,49.667,92.0,95.0,26.5,76.5,mean_20_enzymes
+a_b_operating,saprot_K50,SaProt (#1 single),SingleBest,50,49.1,92.2,94.3,25.3,76.2,mean_20_enzymes
+a_b_operating,esm_zeroshot_esm2_K5,ESM-2 (single),SinglePLM,5,47.0,85.0,91.0,28.0,74.0,mean_20_enzymes
+a_b_operating,esm_zeroshot_esm2_K10,ESM-2 (single),SinglePLM,10,45.5,89.5,89.0,26.0,73.0,mean_20_enzymes
+a_b_operating,esm_zeroshot_esm2_K20,ESM-2 (single),SinglePLM,20,49.75,89.0,89.5,26.75,73.25,mean_20_enzymes
+a_b_operating,esm_zeroshot_esm2_K30,ESM-2 (single),SinglePLM,30,49.333,90.833,90.833,26.5,75.667,mean_20_enzymes
+a_b_operating,esm_zeroshot_esm2_K50,ESM-2 (single),SinglePLM,50,49.4,91.5,90.2,26.3,75.9,mean_20_enzymes
+a_b_operating,thermompnn_d_K5,ThermoMPNN-D (single),SingleStab,5,33.0,84.0,100.0,23.0,59.0,mean_20_enzymes
+a_b_operating,thermompnn_d_K10,ThermoMPNN-D (single),SingleStab,10,32.5,80.0,100.0,20.0,52.5,mean_20_enzymes
+a_b_operating,thermompnn_d_K20,ThermoMPNN-D (single),SingleStab,20,39.25,82.0,100.0,22.0,60.5,mean_20_enzymes
+a_b_operating,thermompnn_d_K30,ThermoMPNN-D (single),SingleStab,30,36.5,80.333,100.0,18.833,57.833,mean_20_enzymes
+a_b_operating,thermompnn_d_K50,ThermoMPNN-D (single),SingleStab,50,37.7,80.1,100.0,19.7,59.2,mean_20_enzymes
+c_cross_enzyme_corr,esm_zeroshot_esm2,esm_zeroshot_esm2,CrossEnzymePearson,0,1.0,1.0,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm2,esmc_zeroshot,CrossEnzymePearson,1,0.8833,0.8376,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm2,esm3_zeroshot,CrossEnzymePearson,2,0.8987,0.8431,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm2,esm_zeroshot_esm1v,CrossEnzymePearson,3,0.8803,0.7915,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm2,esm_zeroshot_esm1b,CrossEnzymePearson,4,0.9259,0.8102,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm2,saprot,CrossEnzymePearson,5,0.8236,0.7591,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm2,protssn,CrossEnzymePearson,6,0.9369,0.8514,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm2,tranception_retrieval,CrossEnzymePearson,7,0.2419,0.7059,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm2,tranception,CrossEnzymePearson,8,0.2198,0.6318,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm2,gemme,CrossEnzymePearson,9,0.3516,0.6137,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm2,thermompnn_d,CrossEnzymePearson,10,0.6652,0.4408,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm2,thermompnn,CrossEnzymePearson,11,0.6639,0.4294,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm2,rasp,CrossEnzymePearson,12,0.6884,0.3755,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm2,janusddg,CrossEnzymePearson,13,0.8035,0.4914,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm2,catopt,CrossEnzymePearson,14,0.2284,-0.0505,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm2,dynamics_bfactor,CrossEnzymePearson,15,-0.3557,-0.0979,,,,16x16
+c_cross_enzyme_corr,esmc_zeroshot,esm_zeroshot_esm2,CrossEnzymePearson,0,0.8833,0.8376,,,,16x16
+c_cross_enzyme_corr,esmc_zeroshot,esmc_zeroshot,CrossEnzymePearson,1,1.0,1.0,,,,16x16
+c_cross_enzyme_corr,esmc_zeroshot,esm3_zeroshot,CrossEnzymePearson,2,0.969,0.8764,,,,16x16
+c_cross_enzyme_corr,esmc_zeroshot,esm_zeroshot_esm1v,CrossEnzymePearson,3,0.9562,0.8294,,,,16x16
+c_cross_enzyme_corr,esmc_zeroshot,esm_zeroshot_esm1b,CrossEnzymePearson,4,0.9595,0.8522,,,,16x16
+c_cross_enzyme_corr,esmc_zeroshot,saprot,CrossEnzymePearson,5,0.9391,0.8055,,,,16x16
+c_cross_enzyme_corr,esmc_zeroshot,protssn,CrossEnzymePearson,6,0.919,0.74,,,,16x16
+c_cross_enzyme_corr,esmc_zeroshot,tranception_retrieval,CrossEnzymePearson,7,0.1666,0.6755,,,,16x16
+c_cross_enzyme_corr,esmc_zeroshot,tranception,CrossEnzymePearson,8,0.1236,0.599,,,,16x16
+c_cross_enzyme_corr,esmc_zeroshot,gemme,CrossEnzymePearson,9,0.3987,0.5799,,,,16x16
+c_cross_enzyme_corr,esmc_zeroshot,thermompnn_d,CrossEnzymePearson,10,0.6726,0.425,,,,16x16
+c_cross_enzyme_corr,esmc_zeroshot,thermompnn,CrossEnzymePearson,11,0.6617,0.4125,,,,16x16
+c_cross_enzyme_corr,esmc_zeroshot,rasp,CrossEnzymePearson,12,0.6832,0.3629,,,,16x16
+c_cross_enzyme_corr,esmc_zeroshot,janusddg,CrossEnzymePearson,13,0.7746,0.4279,,,,16x16
+c_cross_enzyme_corr,esmc_zeroshot,catopt,CrossEnzymePearson,14,0.078,-0.0314,,,,16x16
+c_cross_enzyme_corr,esmc_zeroshot,dynamics_bfactor,CrossEnzymePearson,15,-0.4111,-0.1017,,,,16x16
+c_cross_enzyme_corr,esm3_zeroshot,esm_zeroshot_esm2,CrossEnzymePearson,0,0.8987,0.8431,,,,16x16
+c_cross_enzyme_corr,esm3_zeroshot,esmc_zeroshot,CrossEnzymePearson,1,0.969,0.8764,,,,16x16
+c_cross_enzyme_corr,esm3_zeroshot,esm3_zeroshot,CrossEnzymePearson,2,1.0,1.0,,,,16x16
+c_cross_enzyme_corr,esm3_zeroshot,esm_zeroshot_esm1v,CrossEnzymePearson,3,0.9273,0.8016,,,,16x16
+c_cross_enzyme_corr,esm3_zeroshot,esm_zeroshot_esm1b,CrossEnzymePearson,4,0.9164,0.8054,,,,16x16
+c_cross_enzyme_corr,esm3_zeroshot,saprot,CrossEnzymePearson,5,0.8969,0.8035,,,,16x16
+c_cross_enzyme_corr,esm3_zeroshot,protssn,CrossEnzymePearson,6,0.9049,0.7532,,,,16x16
+c_cross_enzyme_corr,esm3_zeroshot,tranception_retrieval,CrossEnzymePearson,7,0.2025,0.6995,,,,16x16
+c_cross_enzyme_corr,esm3_zeroshot,tranception,CrossEnzymePearson,8,0.1612,0.6234,,,,16x16
+c_cross_enzyme_corr,esm3_zeroshot,gemme,CrossEnzymePearson,9,0.3619,0.5883,,,,16x16
+c_cross_enzyme_corr,esm3_zeroshot,thermompnn_d,CrossEnzymePearson,10,0.6378,0.4628,,,,16x16
+c_cross_enzyme_corr,esm3_zeroshot,thermompnn,CrossEnzymePearson,11,0.6327,0.4492,,,,16x16
+c_cross_enzyme_corr,esm3_zeroshot,rasp,CrossEnzymePearson,12,0.6586,0.3807,,,,16x16
+c_cross_enzyme_corr,esm3_zeroshot,janusddg,CrossEnzymePearson,13,0.7366,0.4472,,,,16x16
+c_cross_enzyme_corr,esm3_zeroshot,catopt,CrossEnzymePearson,14,0.1289,-0.039,,,,16x16
+c_cross_enzyme_corr,esm3_zeroshot,dynamics_bfactor,CrossEnzymePearson,15,-0.424,-0.1048,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1v,esm_zeroshot_esm2,CrossEnzymePearson,0,0.8803,0.7915,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1v,esmc_zeroshot,CrossEnzymePearson,1,0.9562,0.8294,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1v,esm3_zeroshot,CrossEnzymePearson,2,0.9273,0.8016,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1v,esm_zeroshot_esm1v,CrossEnzymePearson,3,1.0,1.0,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1v,esm_zeroshot_esm1b,CrossEnzymePearson,4,0.9588,0.8371,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1v,saprot,CrossEnzymePearson,5,0.921,0.7371,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1v,protssn,CrossEnzymePearson,6,0.9297,0.6981,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1v,tranception_retrieval,CrossEnzymePearson,7,0.2154,0.6788,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1v,tranception,CrossEnzymePearson,8,0.2021,0.6123,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1v,gemme,CrossEnzymePearson,9,0.4873,0.5821,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1v,thermompnn_d,CrossEnzymePearson,10,0.7179,0.3953,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1v,thermompnn,CrossEnzymePearson,11,0.7042,0.3815,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1v,rasp,CrossEnzymePearson,12,0.7339,0.3541,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1v,janusddg,CrossEnzymePearson,13,0.8019,0.394,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1v,catopt,CrossEnzymePearson,14,0.0673,-0.0268,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1v,dynamics_bfactor,CrossEnzymePearson,15,-0.3181,-0.0944,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1b,esm_zeroshot_esm2,CrossEnzymePearson,0,0.9259,0.8102,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1b,esmc_zeroshot,CrossEnzymePearson,1,0.9595,0.8522,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1b,esm3_zeroshot,CrossEnzymePearson,2,0.9164,0.8054,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1b,esm_zeroshot_esm1v,CrossEnzymePearson,3,0.9588,0.8371,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1b,esm_zeroshot_esm1b,CrossEnzymePearson,4,1.0,1.0,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1b,saprot,CrossEnzymePearson,5,0.9517,0.7647,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1b,protssn,CrossEnzymePearson,6,0.9591,0.7124,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1b,tranception_retrieval,CrossEnzymePearson,7,0.3021,0.6714,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1b,tranception,CrossEnzymePearson,8,0.2798,0.6138,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1b,gemme,CrossEnzymePearson,9,0.4789,0.5901,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1b,thermompnn_d,CrossEnzymePearson,10,0.7401,0.4007,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1b,thermompnn,CrossEnzymePearson,11,0.7322,0.389,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1b,rasp,CrossEnzymePearson,12,0.742,0.345,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1b,janusddg,CrossEnzymePearson,13,0.8147,0.4105,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1b,catopt,CrossEnzymePearson,14,0.1237,-0.025,,,,16x16
+c_cross_enzyme_corr,esm_zeroshot_esm1b,dynamics_bfactor,CrossEnzymePearson,15,-0.3459,-0.0872,,,,16x16
+c_cross_enzyme_corr,saprot,esm_zeroshot_esm2,CrossEnzymePearson,0,0.8236,0.7591,,,,16x16
+c_cross_enzyme_corr,saprot,esmc_zeroshot,CrossEnzymePearson,1,0.9391,0.8055,,,,16x16
+c_cross_enzyme_corr,saprot,esm3_zeroshot,CrossEnzymePearson,2,0.8969,0.8035,,,,16x16
+c_cross_enzyme_corr,saprot,esm_zeroshot_esm1v,CrossEnzymePearson,3,0.921,0.7371,,,,16x16
+c_cross_enzyme_corr,saprot,esm_zeroshot_esm1b,CrossEnzymePearson,4,0.9517,0.7647,,,,16x16
+c_cross_enzyme_corr,saprot,saprot,CrossEnzymePearson,5,1.0,1.0,,,,16x16
+c_cross_enzyme_corr,saprot,protssn,CrossEnzymePearson,6,0.9251,0.7504,,,,16x16
+c_cross_enzyme_corr,saprot,tranception_retrieval,CrossEnzymePearson,7,0.4104,0.6693,,,,16x16
+c_cross_enzyme_corr,saprot,tranception,CrossEnzymePearson,8,0.3633,0.6044,,,,16x16
+c_cross_enzyme_corr,saprot,gemme,CrossEnzymePearson,9,0.5409,0.5467,,,,16x16
+c_cross_enzyme_corr,saprot,thermompnn_d,CrossEnzymePearson,10,0.7558,0.5188,,,,16x16
+c_cross_enzyme_corr,saprot,thermompnn,CrossEnzymePearson,11,0.7466,0.5012,,,,16x16
+c_cross_enzyme_corr,saprot,rasp,CrossEnzymePearson,12,0.7579,0.4215,,,,16x16
+c_cross_enzyme_corr,saprot,janusddg,CrossEnzymePearson,13,0.7893,0.424,,,,16x16
+c_cross_enzyme_corr,saprot,catopt,CrossEnzymePearson,14,0.0605,-0.0455,,,,16x16
+c_cross_enzyme_corr,saprot,dynamics_bfactor,CrossEnzymePearson,15,-0.3813,-0.1201,,,,16x16
+c_cross_enzyme_corr,protssn,esm_zeroshot_esm2,CrossEnzymePearson,0,0.9369,0.8514,,,,16x16
+c_cross_enzyme_corr,protssn,esmc_zeroshot,CrossEnzymePearson,1,0.919,0.74,,,,16x16
+c_cross_enzyme_corr,protssn,esm3_zeroshot,CrossEnzymePearson,2,0.9049,0.7532,,,,16x16
+c_cross_enzyme_corr,protssn,esm_zeroshot_esm1v,CrossEnzymePearson,3,0.9297,0.6981,,,,16x16
+c_cross_enzyme_corr,protssn,esm_zeroshot_esm1b,CrossEnzymePearson,4,0.9591,0.7124,,,,16x16
+c_cross_enzyme_corr,protssn,saprot,CrossEnzymePearson,5,0.9251,0.7504,,,,16x16
+c_cross_enzyme_corr,protssn,protssn,CrossEnzymePearson,6,1.0,1.0,,,,16x16
+c_cross_enzyme_corr,protssn,tranception_retrieval,CrossEnzymePearson,7,0.387,0.6712,,,,16x16
+c_cross_enzyme_corr,protssn,tranception,CrossEnzymePearson,8,0.3272,0.5945,,,,16x16
+c_cross_enzyme_corr,protssn,gemme,CrossEnzymePearson,9,0.4543,0.5701,,,,16x16
+c_cross_enzyme_corr,protssn,thermompnn_d,CrossEnzymePearson,10,0.812,0.5148,,,,16x16
+c_cross_enzyme_corr,protssn,thermompnn,CrossEnzymePearson,11,0.8063,0.5043,,,,16x16
+c_cross_enzyme_corr,protssn,rasp,CrossEnzymePearson,12,0.8324,0.4274,,,,16x16
+c_cross_enzyme_corr,protssn,janusddg,CrossEnzymePearson,13,0.8794,0.4764,,,,16x16
+c_cross_enzyme_corr,protssn,catopt,CrossEnzymePearson,14,0.0676,-0.0625,,,,16x16
+c_cross_enzyme_corr,protssn,dynamics_bfactor,CrossEnzymePearson,15,-0.4722,-0.1072,,,,16x16
+c_cross_enzyme_corr,tranception_retrieval,esm_zeroshot_esm2,CrossEnzymePearson,0,0.2419,0.7059,,,,16x16
+c_cross_enzyme_corr,tranception_retrieval,esmc_zeroshot,CrossEnzymePearson,1,0.1666,0.6755,,,,16x16
+c_cross_enzyme_corr,tranception_retrieval,esm3_zeroshot,CrossEnzymePearson,2,0.2025,0.6995,,,,16x16
+c_cross_enzyme_corr,tranception_retrieval,esm_zeroshot_esm1v,CrossEnzymePearson,3,0.2154,0.6788,,,,16x16
+c_cross_enzyme_corr,tranception_retrieval,esm_zeroshot_esm1b,CrossEnzymePearson,4,0.3021,0.6714,,,,16x16
+c_cross_enzyme_corr,tranception_retrieval,saprot,CrossEnzymePearson,5,0.4104,0.6693,,,,16x16
+c_cross_enzyme_corr,tranception_retrieval,protssn,CrossEnzymePearson,6,0.387,0.6712,,,,16x16
+c_cross_enzyme_corr,tranception_retrieval,tranception_retrieval,CrossEnzymePearson,7,1.0,1.0,,,,16x16
+c_cross_enzyme_corr,tranception_retrieval,tranception,CrossEnzymePearson,8,0.9108,0.8579,,,,16x16
+c_cross_enzyme_corr,tranception_retrieval,gemme,CrossEnzymePearson,9,0.5896,0.6041,,,,16x16
+c_cross_enzyme_corr,tranception_retrieval,thermompnn_d,CrossEnzymePearson,10,0.4866,0.4009,,,,16x16
+c_cross_enzyme_corr,tranception_retrieval,thermompnn,CrossEnzymePearson,11,0.4919,0.3865,,,,16x16
+c_cross_enzyme_corr,tranception_retrieval,rasp,CrossEnzymePearson,12,0.4818,0.3212,,,,16x16
+c_cross_enzyme_corr,tranception_retrieval,janusddg,CrossEnzymePearson,13,0.2658,0.3551,,,,16x16
+c_cross_enzyme_corr,tranception_retrieval,catopt,CrossEnzymePearson,14,-0.0112,-0.0663,,,,16x16
+c_cross_enzyme_corr,tranception_retrieval,dynamics_bfactor,CrossEnzymePearson,15,-0.0692,-0.0769,,,,16x16
+c_cross_enzyme_corr,tranception,esm_zeroshot_esm2,CrossEnzymePearson,0,0.2198,0.6318,,,,16x16
+c_cross_enzyme_corr,tranception,esmc_zeroshot,CrossEnzymePearson,1,0.1236,0.599,,,,16x16
+c_cross_enzyme_corr,tranception,esm3_zeroshot,CrossEnzymePearson,2,0.1612,0.6234,,,,16x16
+c_cross_enzyme_corr,tranception,esm_zeroshot_esm1v,CrossEnzymePearson,3,0.2021,0.6123,,,,16x16
+c_cross_enzyme_corr,tranception,esm_zeroshot_esm1b,CrossEnzymePearson,4,0.2798,0.6138,,,,16x16
+c_cross_enzyme_corr,tranception,saprot,CrossEnzymePearson,5,0.3633,0.6044,,,,16x16
+c_cross_enzyme_corr,tranception,protssn,CrossEnzymePearson,6,0.3272,0.5945,,,,16x16
+c_cross_enzyme_corr,tranception,tranception_retrieval,CrossEnzymePearson,7,0.9108,0.8579,,,,16x16
+c_cross_enzyme_corr,tranception,tranception,CrossEnzymePearson,8,1.0,1.0,,,,16x16
+c_cross_enzyme_corr,tranception,gemme,CrossEnzymePearson,9,0.6406,0.549,,,,16x16
+c_cross_enzyme_corr,tranception,thermompnn_d,CrossEnzymePearson,10,0.3543,0.3539,,,,16x16
+c_cross_enzyme_corr,tranception,thermompnn,CrossEnzymePearson,11,0.376,0.3397,,,,16x16
+c_cross_enzyme_corr,tranception,rasp,CrossEnzymePearson,12,0.366,0.2811,,,,16x16
+c_cross_enzyme_corr,tranception,janusddg,CrossEnzymePearson,13,0.19,0.3245,,,,16x16
+c_cross_enzyme_corr,tranception,catopt,CrossEnzymePearson,14,0.1309,-0.0613,,,,16x16
+c_cross_enzyme_corr,tranception,dynamics_bfactor,CrossEnzymePearson,15,0.0764,-0.0429,,,,16x16
+c_cross_enzyme_corr,gemme,esm_zeroshot_esm2,CrossEnzymePearson,0,0.3516,0.6137,,,,16x16
+c_cross_enzyme_corr,gemme,esmc_zeroshot,CrossEnzymePearson,1,0.3987,0.5799,,,,16x16
+c_cross_enzyme_corr,gemme,esm3_zeroshot,CrossEnzymePearson,2,0.3619,0.5883,,,,16x16
+c_cross_enzyme_corr,gemme,esm_zeroshot_esm1v,CrossEnzymePearson,3,0.4873,0.5821,,,,16x16
+c_cross_enzyme_corr,gemme,esm_zeroshot_esm1b,CrossEnzymePearson,4,0.4789,0.5901,,,,16x16
+c_cross_enzyme_corr,gemme,saprot,CrossEnzymePearson,5,0.5409,0.5467,,,,16x16
+c_cross_enzyme_corr,gemme,protssn,CrossEnzymePearson,6,0.4543,0.5701,,,,16x16
+c_cross_enzyme_corr,gemme,tranception_retrieval,CrossEnzymePearson,7,0.5896,0.6041,,,,16x16
+c_cross_enzyme_corr,gemme,tranception,CrossEnzymePearson,8,0.6406,0.549,,,,16x16
+c_cross_enzyme_corr,gemme,gemme,CrossEnzymePearson,9,1.0,1.0,,,,16x16
+c_cross_enzyme_corr,gemme,thermompnn_d,CrossEnzymePearson,10,0.5269,0.3359,,,,16x16
+c_cross_enzyme_corr,gemme,thermompnn,CrossEnzymePearson,11,0.5203,0.3296,,,,16x16
+c_cross_enzyme_corr,gemme,rasp,CrossEnzymePearson,12,0.5004,0.3076,,,,16x16
+c_cross_enzyme_corr,gemme,janusddg,CrossEnzymePearson,13,0.3725,0.3397,,,,16x16
+c_cross_enzyme_corr,gemme,catopt,CrossEnzymePearson,14,0.3608,-0.0584,,,,16x16
+c_cross_enzyme_corr,gemme,dynamics_bfactor,CrossEnzymePearson,15,0.0405,-0.0951,,,,16x16
+c_cross_enzyme_corr,thermompnn_d,esm_zeroshot_esm2,CrossEnzymePearson,0,0.6652,0.4408,,,,16x16
+c_cross_enzyme_corr,thermompnn_d,esmc_zeroshot,CrossEnzymePearson,1,0.6726,0.425,,,,16x16
+c_cross_enzyme_corr,thermompnn_d,esm3_zeroshot,CrossEnzymePearson,2,0.6378,0.4628,,,,16x16
+c_cross_enzyme_corr,thermompnn_d,esm_zeroshot_esm1v,CrossEnzymePearson,3,0.7179,0.3953,,,,16x16
+c_cross_enzyme_corr,thermompnn_d,esm_zeroshot_esm1b,CrossEnzymePearson,4,0.7401,0.4007,,,,16x16
+c_cross_enzyme_corr,thermompnn_d,saprot,CrossEnzymePearson,5,0.7558,0.5188,,,,16x16
+c_cross_enzyme_corr,thermompnn_d,protssn,CrossEnzymePearson,6,0.812,0.5148,,,,16x16
+c_cross_enzyme_corr,thermompnn_d,tranception_retrieval,CrossEnzymePearson,7,0.4866,0.4009,,,,16x16
+c_cross_enzyme_corr,thermompnn_d,tranception,CrossEnzymePearson,8,0.3543,0.3539,,,,16x16
+c_cross_enzyme_corr,thermompnn_d,gemme,CrossEnzymePearson,9,0.5269,0.3359,,,,16x16
+c_cross_enzyme_corr,thermompnn_d,thermompnn_d,CrossEnzymePearson,10,1.0,1.0,,,,16x16
+c_cross_enzyme_corr,thermompnn_d,thermompnn,CrossEnzymePearson,11,0.9952,0.9378,,,,16x16
+c_cross_enzyme_corr,thermompnn_d,rasp,CrossEnzymePearson,12,0.9689,0.7113,,,,16x16
+c_cross_enzyme_corr,thermompnn_d,janusddg,CrossEnzymePearson,13,0.8888,0.5753,,,,16x16
+c_cross_enzyme_corr,thermompnn_d,catopt,CrossEnzymePearson,14,0.0823,-0.1286,,,,16x16
+c_cross_enzyme_corr,thermompnn_d,dynamics_bfactor,CrossEnzymePearson,15,-0.5279,-0.2259,,,,16x16
+c_cross_enzyme_corr,thermompnn,esm_zeroshot_esm2,CrossEnzymePearson,0,0.6639,0.4294,,,,16x16
+c_cross_enzyme_corr,thermompnn,esmc_zeroshot,CrossEnzymePearson,1,0.6617,0.4125,,,,16x16
+c_cross_enzyme_corr,thermompnn,esm3_zeroshot,CrossEnzymePearson,2,0.6327,0.4492,,,,16x16
+c_cross_enzyme_corr,thermompnn,esm_zeroshot_esm1v,CrossEnzymePearson,3,0.7042,0.3815,,,,16x16
+c_cross_enzyme_corr,thermompnn,esm_zeroshot_esm1b,CrossEnzymePearson,4,0.7322,0.389,,,,16x16
+c_cross_enzyme_corr,thermompnn,saprot,CrossEnzymePearson,5,0.7466,0.5012,,,,16x16
+c_cross_enzyme_corr,thermompnn,protssn,CrossEnzymePearson,6,0.8063,0.5043,,,,16x16
+c_cross_enzyme_corr,thermompnn,tranception_retrieval,CrossEnzymePearson,7,0.4919,0.3865,,,,16x16
+c_cross_enzyme_corr,thermompnn,tranception,CrossEnzymePearson,8,0.376,0.3397,,,,16x16
+c_cross_enzyme_corr,thermompnn,gemme,CrossEnzymePearson,9,0.5203,0.3296,,,,16x16
+c_cross_enzyme_corr,thermompnn,thermompnn_d,CrossEnzymePearson,10,0.9952,0.9378,,,,16x16
+c_cross_enzyme_corr,thermompnn,thermompnn,CrossEnzymePearson,11,1.0,1.0,,,,16x16
+c_cross_enzyme_corr,thermompnn,rasp,CrossEnzymePearson,12,0.9739,0.6955,,,,16x16
+c_cross_enzyme_corr,thermompnn,janusddg,CrossEnzymePearson,13,0.8904,0.5668,,,,16x16
+c_cross_enzyme_corr,thermompnn,catopt,CrossEnzymePearson,14,0.1326,-0.1305,,,,16x16
+c_cross_enzyme_corr,thermompnn,dynamics_bfactor,CrossEnzymePearson,15,-0.5639,-0.2303,,,,16x16
+c_cross_enzyme_corr,rasp,esm_zeroshot_esm2,CrossEnzymePearson,0,0.6884,0.3755,,,,16x16
+c_cross_enzyme_corr,rasp,esmc_zeroshot,CrossEnzymePearson,1,0.6832,0.3629,,,,16x16
+c_cross_enzyme_corr,rasp,esm3_zeroshot,CrossEnzymePearson,2,0.6586,0.3807,,,,16x16
+c_cross_enzyme_corr,rasp,esm_zeroshot_esm1v,CrossEnzymePearson,3,0.7339,0.3541,,,,16x16
+c_cross_enzyme_corr,rasp,esm_zeroshot_esm1b,CrossEnzymePearson,4,0.742,0.345,,,,16x16
+c_cross_enzyme_corr,rasp,saprot,CrossEnzymePearson,5,0.7579,0.4215,,,,16x16
+c_cross_enzyme_corr,rasp,protssn,CrossEnzymePearson,6,0.8324,0.4274,,,,16x16
+c_cross_enzyme_corr,rasp,tranception_retrieval,CrossEnzymePearson,7,0.4818,0.3212,,,,16x16
+c_cross_enzyme_corr,rasp,tranception,CrossEnzymePearson,8,0.366,0.2811,,,,16x16
+c_cross_enzyme_corr,rasp,gemme,CrossEnzymePearson,9,0.5004,0.3076,,,,16x16
+c_cross_enzyme_corr,rasp,thermompnn_d,CrossEnzymePearson,10,0.9689,0.7113,,,,16x16
+c_cross_enzyme_corr,rasp,thermompnn,CrossEnzymePearson,11,0.9739,0.6955,,,,16x16
+c_cross_enzyme_corr,rasp,rasp,CrossEnzymePearson,12,1.0,1.0,,,,16x16
+c_cross_enzyme_corr,rasp,janusddg,CrossEnzymePearson,13,0.9262,0.5177,,,,16x16
+c_cross_enzyme_corr,rasp,catopt,CrossEnzymePearson,14,0.0792,-0.1468,,,,16x16
+c_cross_enzyme_corr,rasp,dynamics_bfactor,CrossEnzymePearson,15,-0.605,-0.239,,,,16x16
+c_cross_enzyme_corr,janusddg,esm_zeroshot_esm2,CrossEnzymePearson,0,0.8035,0.4914,,,,16x16
+c_cross_enzyme_corr,janusddg,esmc_zeroshot,CrossEnzymePearson,1,0.7746,0.4279,,,,16x16
+c_cross_enzyme_corr,janusddg,esm3_zeroshot,CrossEnzymePearson,2,0.7366,0.4472,,,,16x16
+c_cross_enzyme_corr,janusddg,esm_zeroshot_esm1v,CrossEnzymePearson,3,0.8019,0.394,,,,16x16
+c_cross_enzyme_corr,janusddg,esm_zeroshot_esm1b,CrossEnzymePearson,4,0.8147,0.4105,,,,16x16
+c_cross_enzyme_corr,janusddg,saprot,CrossEnzymePearson,5,0.7893,0.424,,,,16x16
+c_cross_enzyme_corr,janusddg,protssn,CrossEnzymePearson,6,0.8794,0.4764,,,,16x16
+c_cross_enzyme_corr,janusddg,tranception_retrieval,CrossEnzymePearson,7,0.2658,0.3551,,,,16x16
+c_cross_enzyme_corr,janusddg,tranception,CrossEnzymePearson,8,0.19,0.3245,,,,16x16
+c_cross_enzyme_corr,janusddg,gemme,CrossEnzymePearson,9,0.3725,0.3397,,,,16x16
+c_cross_enzyme_corr,janusddg,thermompnn_d,CrossEnzymePearson,10,0.8888,0.5753,,,,16x16
+c_cross_enzyme_corr,janusddg,thermompnn,CrossEnzymePearson,11,0.8904,0.5668,,,,16x16
+c_cross_enzyme_corr,janusddg,rasp,CrossEnzymePearson,12,0.9262,0.5177,,,,16x16
+c_cross_enzyme_corr,janusddg,janusddg,CrossEnzymePearson,13,1.0,1.0,,,,16x16
+c_cross_enzyme_corr,janusddg,catopt,CrossEnzymePearson,14,0.1186,-0.1291,,,,16x16
+c_cross_enzyme_corr,janusddg,dynamics_bfactor,CrossEnzymePearson,15,-0.5398,-0.1712,,,,16x16
+c_cross_enzyme_corr,catopt,esm_zeroshot_esm2,CrossEnzymePearson,0,0.2284,-0.0505,,,,16x16
+c_cross_enzyme_corr,catopt,esmc_zeroshot,CrossEnzymePearson,1,0.078,-0.0314,,,,16x16
+c_cross_enzyme_corr,catopt,esm3_zeroshot,CrossEnzymePearson,2,0.1289,-0.039,,,,16x16
+c_cross_enzyme_corr,catopt,esm_zeroshot_esm1v,CrossEnzymePearson,3,0.0673,-0.0268,,,,16x16
+c_cross_enzyme_corr,catopt,esm_zeroshot_esm1b,CrossEnzymePearson,4,0.1237,-0.025,,,,16x16
+c_cross_enzyme_corr,catopt,saprot,CrossEnzymePearson,5,0.0605,-0.0455,,,,16x16
+c_cross_enzyme_corr,catopt,protssn,CrossEnzymePearson,6,0.0676,-0.0625,,,,16x16
+c_cross_enzyme_corr,catopt,tranception_retrieval,CrossEnzymePearson,7,-0.0112,-0.0663,,,,16x16
+c_cross_enzyme_corr,catopt,tranception,CrossEnzymePearson,8,0.1309,-0.0613,,,,16x16
+c_cross_enzyme_corr,catopt,gemme,CrossEnzymePearson,9,0.3608,-0.0584,,,,16x16
+c_cross_enzyme_corr,catopt,thermompnn_d,CrossEnzymePearson,10,0.0823,-0.1286,,,,16x16
+c_cross_enzyme_corr,catopt,thermompnn,CrossEnzymePearson,11,0.1326,-0.1305,,,,16x16
+c_cross_enzyme_corr,catopt,rasp,CrossEnzymePearson,12,0.0792,-0.1468,,,,16x16
+c_cross_enzyme_corr,catopt,janusddg,CrossEnzymePearson,13,0.1186,-0.1291,,,,16x16
+c_cross_enzyme_corr,catopt,catopt,CrossEnzymePearson,14,1.0,1.0,,,,16x16
+c_cross_enzyme_corr,catopt,dynamics_bfactor,CrossEnzymePearson,15,-0.0147,0.0164,,,,16x16
+c_cross_enzyme_corr,dynamics_bfactor,esm_zeroshot_esm2,CrossEnzymePearson,0,-0.3557,-0.0979,,,,16x16
+c_cross_enzyme_corr,dynamics_bfactor,esmc_zeroshot,CrossEnzymePearson,1,-0.4111,-0.1017,,,,16x16
+c_cross_enzyme_corr,dynamics_bfactor,esm3_zeroshot,CrossEnzymePearson,2,-0.424,-0.1048,,,,16x16
+c_cross_enzyme_corr,dynamics_bfactor,esm_zeroshot_esm1v,CrossEnzymePearson,3,-0.3181,-0.0944,,,,16x16
+c_cross_enzyme_corr,dynamics_bfactor,esm_zeroshot_esm1b,CrossEnzymePearson,4,-0.3459,-0.0872,,,,16x16
+c_cross_enzyme_corr,dynamics_bfactor,saprot,CrossEnzymePearson,5,-0.3813,-0.1201,,,,16x16
+c_cross_enzyme_corr,dynamics_bfactor,protssn,CrossEnzymePearson,6,-0.4722,-0.1072,,,,16x16
+c_cross_enzyme_corr,dynamics_bfactor,tranception_retrieval,CrossEnzymePearson,7,-0.0692,-0.0769,,,,16x16
+c_cross_enzyme_corr,dynamics_bfactor,tranception,CrossEnzymePearson,8,0.0764,-0.0429,,,,16x16
+c_cross_enzyme_corr,dynamics_bfactor,gemme,CrossEnzymePearson,9,0.0405,-0.0951,,,,16x16
+c_cross_enzyme_corr,dynamics_bfactor,thermompnn_d,CrossEnzymePearson,10,-0.5279,-0.2259,,,,16x16
+c_cross_enzyme_corr,dynamics_bfactor,thermompnn,CrossEnzymePearson,11,-0.5639,-0.2303,,,,16x16
+c_cross_enzyme_corr,dynamics_bfactor,rasp,CrossEnzymePearson,12,-0.605,-0.239,,,,16x16
+c_cross_enzyme_corr,dynamics_bfactor,janusddg,CrossEnzymePearson,13,-0.5398,-0.1712,,,,16x16
+c_cross_enzyme_corr,dynamics_bfactor,catopt,CrossEnzymePearson,14,-0.0147,0.0164,,,,16x16
+c_cross_enzyme_corr,dynamics_bfactor,dynamics_bfactor,CrossEnzymePearson,15,1.0,1.0,,,,16x16
+d_dedup_audit,L2_Twin_ESM_MC,ESM MC dropout vs ESM-2,L2_QuarantinedTwin,,1.0,1.0,,,,Zero voting weight (exact copy)
+d_dedup_audit,L2_Twin_EVcoupl,EVcouplings vs EVmutation,L2_QuarantinedTwin,,1.0,1.0,,,,Zero voting weight (shared model)
+d_dedup_audit,F5_Intra_ThermoD,ThermoMPNN-D vs ThermoMPNN,WithinFamily_Redundant,,0.9378,0.9952,,,,Capped <=1 F5 route
+d_dedup_audit,F5_Intra_RaSP,ThermoMPNN-D vs RaSP,WithinFamily_Redundant,,0.7113,0.9689,,,,Capped <=1 F5 route
+d_dedup_audit,F1_Intra_ESMC,ESM-2 vs ESM-C (masked),WithinFamily_Redundant,,0.8376,0.8833,,,,Capped <=1 F1 route
+d_dedup_audit,F1_Intra_ESM3,ESM-2 vs ESM-3,WithinFamily_Redundant,,0.8431,0.8987,,,,Capped <=1 F1 route
+d_dedup_audit,F1_F4_ProtSSN,ESM-2 vs ProtSSN (F1-F4),CrossFamily_Bridge,,0.8514,0.9369,,,,Retained as F1 vs F4
+d_dedup_audit,F1_F2_TrancR,ESM-2 vs Tranception-R (F1-F2),CrossFamily_Orthogonal,,0.7059,0.2419,,,,Orthogonal retrieval
+d_dedup_audit,F1_F3_GEMME,ESM-2 vs GEMME* (F1-F3),CrossFamily_Orthogonal,,0.6137,0.3516,,,,Orthogonal evolution
+d_dedup_audit,F1_F5_ThermoD,ESM-2 vs ThermoMPNN-D (F1-F5),CrossFamily_Orthogonal,,0.4408,0.6652,,,,Orthogonal folding axis
+d_dedup_audit,L1_Gated_pLDDT,ESM-2 vs AF2 pLDDT (L3-L1),NonVoting_GatedAxis,,-0.0979,-0.3557,,,,Isolated in L1

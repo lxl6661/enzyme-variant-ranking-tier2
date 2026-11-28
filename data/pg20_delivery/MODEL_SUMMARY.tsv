@@ -1,0 +1,11 @@
+model	axis	n_enzymes_with_rho	n_partial_excluded	mean_rho_protein_equal	median_rho	min_rho	max_rho	mean_coverage	n_common	mean_rho_common	median_rho_common
+esm_zeroshot_esm2	sequence_fitness	20	0	0.4436	0.5064	0.0469	0.6028	1.0	20	0.4436	0.5064
+esm_zeroshot_esm1v	sequence_fitness	20	0	0.4307	0.4697	0.0454	0.6927	1.0	20	0.4307	0.4697
+esmc_zeroshot	sequence_fitness	20	0	0.4386	0.4918	0.0322	0.6637	1.0	20	0.4386	0.4918
+esm3_zeroshot	sequence_fitness	20	0	0.4336	0.502	0.0324	0.6097	1.0	20	0.4336	0.502
+tranception	sequence_fitness	20	0	0.3484	0.3615	0.1173	0.6015	1.0	20	0.3484	0.3615
+gemme	evolutionary_constraint	20	0	0.3524	0.3545	0.1533	0.5248	1.0	20	0.3524	0.3545
+protssn	structure_zero_shot	20	0	0.4372	0.479	0.1661	0.5814	1.0	20	0.4372	0.479
+rasp	stability_ddg	20	0	0.3307	0.3307	0.0926	0.5441	1.0	20	0.3307	0.3307
+thermompnn	stability_ddg	20	0	0.3562	0.3543	0.0947	0.6434	1.0	20	0.3562	0.3543
+catopt	absolute_condition	0	0						0		

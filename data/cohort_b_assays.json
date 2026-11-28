@@ -1,0 +1,27 @@
+{
+  "cohort": "Cohort_B_PG20",
+  "benchmark_source": "ProteinGym_v1.3",
+  "n_assays": 20,
+  "assays": [
+    "AACC1_PSEAI_Dandage_2018",
+    "AMIE_PSEAE_Wrenbeck_2017",
+    "BLAT_ECOLX_Deng_2012",
+    "CBS_HUMAN_Sun_2020",
+    "DYR_ECOLI_Nguyen_2023",
+    "HEM3_HUMAN_Loggerenberg_2023",
+    "HXK4_HUMAN_Gersing_2022_activity",
+    "KKA2_KLEPN_Melnikov_2014",
+    "LGK_LIPST_Klesmith_2015",
+    "MK01_HUMAN_Brenan_2016",
+    "MTH3_HAEAE_RockahShmuel_2015",
+    "NUD15_HUMAN_Suiter_2020",
+    "OTC_HUMAN_Lo_2023",
+    "PA_I34A1_Wu_2015",
+    "PTEN_HUMAN_Mighell_2018",
+    "RASH_HUMAN_Bandaru_2017",
+    "RDRP_I33A0_Li_2023",
+    "TPK1_HUMAN_Weile_2017",
+    "TRPC_THEMA_Chan_2017",
+    "UBC9_HUMAN_Weile_2017"
+  ]
+}
