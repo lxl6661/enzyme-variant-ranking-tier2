@@ -1,6 +1,0 @@
-added_family	cumulative	n	mean_rho
-F1_seq	F1_seq	20	0.4664
-F2_retr	F1_seq+F2_retr	20	0.4928
-F3_evol	F1_seq+F2_retr+F3_evol	20	0.4883
-F4_struct	F1_seq+F2_retr+F3_evol+F4_struct	20	0.5013
-F5_stab	F1_seq+F2_retr+F3_evol+F4_struct+F5_stab	20	0.5189

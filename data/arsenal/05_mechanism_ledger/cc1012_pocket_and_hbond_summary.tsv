@@ -1,0 +1,4 @@
+system	substrate_pocket_volume_A3	substrate_pocket_area_A2	substrate_pocket_max_depth_A	total_active_cavity_volume_A3	total_active_cavity_area_A2	residues_within_5A_UNL	residues_within_5A_PLP	hbonds_PLP_count	hbonds_UNL_count_3p5A	d_PLP_C4A_UNL_C4_A	res_5A_UNL_list
+WT	309.5	327.9	10.07	380.7	483.2	9	20	9	0	5.679	B:PHE25;B:TRP60;B:LEU63;B:PHE64;B:TYR157;B:ALA235;B:LYS292;D:PHE92;D:PHE93
+M2	223.6	279.5	8.7	287.9	433.5	11	19	17	0	5.232	A:PHE25;A:TRP60;A:LEU63;A:VAL64;A:TYR157;A:ALA235;A:LYS292;A:ARG421;A:ILE423;B:PHE92;B:PHE93
+M5-410N	291.8	320.2	8.77	351.6	466.1	7	18	17	0	7.054	A:MET25;A:LEU63;A:TYR157;A:ALA235;A:ARG421;B:PHE92;B:PHE93

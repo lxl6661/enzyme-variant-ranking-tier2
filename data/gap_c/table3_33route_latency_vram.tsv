@@ -1,0 +1,40 @@
+idx	route	modality	family	governance	target	n_probed	device	model_load_wall_s	inference_wall_s	inference_wall_s_per_1000_variants	torch_cuda_max_memory_allocated_mb	nvidia_smi_peak_used_mb	nvidia_smi_delta_mb	host_peak_rss_mb	measurement_status	notes
+1	esm_zeroshot_esm2	C1	F1_seq	L3_Core	BLAT_ECOLX_1000	1000	cuda	10.123	12.125	12.125	3441.64	5931.0	4153.0	5490.62	MEASURED_LIVE	
+2	esm_zeroshot_esm1v	C1	F1_seq	L3_Core	BLAT_ECOLX_1000	1000	cuda	407.668	11.163	11.163	3443.37	5995.0	4386.0	11080.43	MEASURED_LIVE	
+3	esm_zeroshot_esm1b	C1	F1_seq	L3_Core	BLAT_ECOLX_1000	1000	cuda	54.876	4.737	4.737	3442.62	6091.0	4327.0	10476.08	MEASURED_LIVE	
+4	esmc_zeroshot	C1	F1_seq	L3_Core_NC	BLAT_ECOLX_1000	1000	cuda	12.408	0.711	0.711	2657.52	5508.0	4294.0	4333.12	MEASURED_LIVE	
+5	esm3_zeroshot	C1	F1_seq	L3_Core_NC	BLAT_ECOLX_1000	1000	cuda	19.878	8.657	8.657	3461.13	5439.0	4251.0	2060.11	MEASURED_LIVE	
+6	proust	C1	F1_seq	L3_Extended	BLAT_ECOLX_1000	1000	cuda	12.714	24.313	24.313	1177.88	2716.0	1763.0	3771.01	MEASURED_LIVE	
+7	esm_mc_dropout	C1	F1_seq	L2_Excluded_Dup	BLAT_ECOLX_1000	0	cuda:0	NA	NA	NA	NA	NA	NA	NA	ARCHIVED_OR_EXCLUDED	8x deterministic ESM2 duplicate (r=1.000); Excluded L2 (see esm_zeroshot_esm2 x8)
+8	catopt	C1	L1_Prior_Guard	L1_Cond_S2B	BLAT_ECOLX_1000	1000	cuda	1.118	4.31	4.31	357.83	2095.0	827.0	1396.43	MEASURED_LIVE	
+9	janusddg	C1	F5_stab	L3_Core_SingleMut	BLAT_ECOLX_1000	1000	cuda	12.756	42.398	42.398	2828.5	4639.0	3332.0	5491.09	MEASURED_LIVE	
+10	ephod	C1	L1_Prior_Guard	L1_Cond_S2B	BLAT_ECOLX_1000	12	cpu	42.408	13.227	1102.2	0.0	0.0	0.0	1450.0	MEASURED_LIVE_SCALED_12	
+11	tmprot	C1	L1_Prior_Guard	L1_Cond_S2B	BLAT_ECOLX_1000	100	cuda:0	23.94	0.05	0.5	0.0	4005.0	2971.0	3399.54	MEASURED_LIVE	
+12	tranception	C1	F2_retr	L3_Core	BLAT_ECOLX_1000	1000	cuda	3.54	16.163	16.163	1816.78	3663.0	2707.0	2198.16	MEASURED_LIVE	
+13	vespa	C1	F3_evol	L3_Extended	BLAT_ECOLX_1000	1000	cuda:0	225.807	22.895	22.895	7952.31	10038.0	9105.0	13926.09	MEASURED_LIVE	
+14	saprot	C2	F4_struct	L3_Core	BLAT_ECOLX_1000	1000	cuda	40.821	3.191	3.191	3473.84	5192.0	4235.0	5655.18	MEASURED_LIVE	
+15	protssn	C2	F4_struct	L3_Core_NC	BLAT_ECOLX_1000	1000	cuda:0	42.058	0.05	0.05	0.0	5136.0	4179.0	5872.99	MEASURED_LIVE	
+16	thermompnn	C2	F5_stab	L3_Core	BLAT_ECOLX_1000	1000	cuda	2.22	15.246	15.246	167.91	2036.0	688.0	1730.7	MEASURED_LIVE	
+17	thermompnn_d	C2	F5_stab	L3_Core	BLAT_ECOLX_1000	1000	cuda	3.82	16.619	16.619	159.74	1656.0	546.0	1692.88	MEASURED_LIVE	
+18	rasp	C2	F5_stab	L3_Core	BLAT_ECOLX_1000	1000	cuda	0.258	21.959	21.959	1.63	3327.0	2249.0	1695.57	MEASURED_LIVE	
+19	thermofusion	C2	F5_stab	L3_Core_NC	BLAT_ECOLX_1000	1000	cuda	26.155	51.256	51.256	5172.24	6835.0	5754.0	5822.27	MEASURED_LIVE	
+20	dynamics_bfactor	C2	L1_Prior_Guard	L1_Static_Check	BLAT_ECOLX_1000	1000	cpu	0.0	0.0093	0.0093	0.0	0.0	0.0	35.0	MEASURED_LIVE	
+21	gemme	C3	F3_evol	L3_Core_MSA	BLAT_ECOLX_1000	0	cpu	NA	NA	NA	NA	NA	NA	NA	ARCHIVED_OR_EXCLUDED	Archived Docker CPU MSA-epistatic; Precomputed on PG30; Docker image elodielaine/gemme:gemme
+22	evmutation	C3	F3_evol	L3_Extended_MSA	BLAT_ECOLX_1000	0	cpu	NA	NA	NA	NA	NA	NA	NA	ARCHIVED_OR_EXCLUDED	Archived plmc MSA fit (~2,217s fit + 114s score on HabA); Forbidden re-run on new targets (§1.3)
+23	evcouplings	C3	F3_evol	L2_Excluded_Dup	BLAT_ECOLX_1000	0	cpu	NA	NA	NA	NA	NA	NA	NA	ARCHIVED_OR_EXCLUDED	Excluded L2 duplicate of evmutation (max|d|=0.0); Reuses evmutation .model_params
+24	deepsequence	C3	F3_evol	L3_Extended_MSA	BLAT_ECOLX_1000	0	cpu	NA	NA	NA	NA	NA	NA	NA	ARCHIVED_OR_EXCLUDED	Archived MSA VAE (~4,886s HabA 135 sites, RSS ~5,000 MB); Forbidden re-run on new targets (§1.3)
+25	eve	C3	F3_evol	L3_Extended_MSA	BLAT_ECOLX_1000	0	cuda:0	NA	NA	NA	NA	NA	NA	NA	ARCHIVED_OR_EXCLUDED	Archived MSA VAE (~9,239s HabA 135 sites, VRAM ~3,800 MB); Forbidden re-run on new targets (§1.3)
+26	dlkcat	C4	F7_kin	L4_ChiralBlind_Ctrl	BLAT_ECOLX_1000	1000	cuda	0.32	4.992	4.992	10.22	1635.0	365.0	1173.88	MEASURED_LIVE	
+27	catapro	C4	F7_kin	L4_Mode2_Active	BLAT_ECOLX_1000	1000	cuda:0	46.99	39.684	39.684	5513.23	7801.0	6732.0	5436.22	MEASURED_LIVE	
+28	o2denet	C4	F7_kin	L4_Mode2_Comparator	BLAT_ECOLX_1000	1000	cuda:0	21.938	51.925	51.925	3024.04	4952.0	3664.0	5832.88	MEASURED_LIVE	
+29	omniesi	C4	F7_kin	L2_Excluded_LowSNR	BLAT_ECOLX_1000	0	cpu	NA	NA	NA	NA	NA	NA	NA	ARCHIVED_OR_EXCLUDED	Excluded L2 Low-SNR (SNR<0.33; 1,567s / 121 rows, RSS ~3,300 MB); Forbidden re-run (§1.3)
+30	easifa	C5	L1_Prior_Guard	L1_ActiveSite_Mask	BLAT_ECOLX_1000	1000	cpu	65.95	28.264	28.264	0.0	1271.0	305.0	8019.99	MEASURED_LIVE	
+31	mckcat	C6	F7_kin	L4_Remote_Disabled	BLAT_ECOLX_1000	0	remote_http	NA	NA	NA	NA	NA	NA	NA	ARCHIVED_OR_EXCLUDED	Remote HTTP API disabled by policy (~11,572s/1k); Replaced by mckcat_local
+32	mckcat_local	C6	F7_kin	L4_Mode2_Local	BLAT_ECOLX_1000	1000	cuda:0	10.455	62.725	62.725	0.0	6240.0	5144.0	0.0	MEASURED_LIVE	
+33	pmak	C7	F7_kin	L2_Excluded_Noisy	BLAT_ECOLX_1000	0	cpu	NA	NA	NA	NA	NA	NA	NA	ARCHIVED_OR_EXCLUDED	Excluded L2 noisy channel (env blocked; ProtT5-XL 11.27 GB); Forbidden re-run (§1.3)
+AUX	prosst2048	EnzyArena_Ref	F4_struct	Comparative_Baseline	BLAT_ECOLX_1000	1000	cuda	4.388	9.482	9.482	1156.62	3079.0	1756.0	1921.5	MEASURED_LIVE	Auxiliary comparative / BglB75 kinetics probe
+AUX	tranception_retrieval	C1+C3	F2_retr	L3_Core_MSA_Retrieval	BLAT_ECOLX_1000	1000	cuda	16.714	20.915	20.915	1815.93	3831.0	2759.0	6175.11	MEASURED_LIVE	Auxiliary comparative / BglB75 kinetics probe
+AUX	dlkcat	C4	F7_kin	L4_BglB75_75var	BglB75	75	cuda	0.28	1.098	14.646	10.27	1596.0	355.0	1166.78	MEASURED_LIVE	Auxiliary comparative / BglB75 kinetics probe
+AUX	catapro	C4	F7_kin	L4_BglB75_75var	BglB75	75	cuda:0	47.622	6.974	92.99	6444.4	9004.0	7771.0	5436.83	MEASURED_LIVE	Auxiliary comparative / BglB75 kinetics probe
+AUX	o2denet	C4	F7_kin	L4_BglB75_75var	BglB75	75	cuda:0	13.327	5.919	78.919	3297.2	5156.0	4000.0	5835.96	MEASURED_LIVE	Auxiliary comparative / BglB75 kinetics probe
+AUX	mckcat_local	C6	F7_kin	L4_BglB75_75var	BglB75	75	cuda:0	33.891	0.5	6.667	0.0	6260.0	5160.0	0.0	MEASURED_LIVE	Auxiliary comparative / BglB75 kinetics probe
