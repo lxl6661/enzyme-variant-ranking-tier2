@@ -26,7 +26,7 @@ import numpy as np
 import pandas as pd
 import yaml
 from scipy.optimize import minimize
-from scipy.stats import rankdata, spearmanr, wilcoxon
+from scipy.stats import binomtest, fisher_exact, rankdata, spearmanr, wilcoxon
 from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.metrics import average_precision_score, balanced_accuracy_score, brier_score_loss, roc_auc_score
 
@@ -128,7 +128,18 @@ def split_conformal_cov(sc_fit, y_fit, sc_cal, y_cal, sc_te, y_te, alpha=0.10):
     pred_pos_only = in_1 & (~in_0)
     n_neg = int((y_te == 0).sum())
     fpr = float((pred_pos_only & (y_te == 0)).sum()) / float(n_neg) if n_neg > 0 else 0.0
-    return {"coverage": cov, "fpr": fpr, "p_te": p_te, "y_te": y_te}
+    cov_arr = np.where(y_te == 1, in_1, in_0)
+    non_empty = in_0 | in_1
+    return {
+        "coverage": cov,
+        "fpr": fpr,
+        "p_te": p_te,
+        "y_te": y_te,
+        "n_ev": int(len(y_te)),
+        "n_covered": int(cov_arr.sum()),
+        "n_non_empty": int(non_empty.sum()),
+        "n_non_empty_covered": int((cov_arr & non_empty).sum()),
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -316,7 +327,8 @@ def recompute_actchip(root: Path, is_option_b: bool) -> dict:
             rk_mat = np.column_stack([rankdata(z_routes[rt], method="average") / float(n) for rt in routes_avail])
             sc_bd = np.nanmean(rk_mat, axis=1)
 
-            # Conformal LoF (y < Q25_train)
+            # Conformal LoF (y < Q25_train) under both X_f5_sel and consistent X_fA1_sel
+            sc_a1_cons = fit_a1(X_fA1, X_fA1)
             thr = float(np.percentile(y[tr_idx], 25))
             ord_tr = np.argsort(pos[tr_idx], kind="mergesort")
             half = tr_idx.size // 2
@@ -325,21 +337,32 @@ def recompute_actchip(root: Path, is_option_b: bool) -> dict:
                 -sc_a1[tr_idx[ord_tr[half:]]], (y[tr_idx[ord_tr[half:]]] < thr).astype(int),
                 -sc_a1[ev_idx], (y[ev_idx] < thr).astype(int), alpha=0.10,
             )
+            cf_cons = split_conformal_cov(
+                -sc_a1_cons[tr_idx[ord_tr[:half]]], (y[tr_idx[ord_tr[:half]]] < thr).astype(int),
+                -sc_a1_cons[tr_idx[ord_tr[half:]]], (y[tr_idx[ord_tr[half:]]] < thr).astype(int),
+                -sc_a1_cons[ev_idx], (y[ev_idx] < thr).astype(int), alpha=0.10,
+            )
             enz_res[assay] = {
                 "cohort": cohort, "A1": spearman(sc_a1[ev_idx], y[ev_idx]),
                 "Pure4Fam": spearman(sc_p4[ev_idx], y[ev_idx]),
                 "Equal_0L": spearman(sc_eq[ev_idx], y[ev_idx]),
                 "Borda_0L": spearman(sc_bd[ev_idx], y[ev_idx]),
-                "conf_cov": cf["coverage"] if cf else None,
-                "conf_fpr": cf["fpr"] if cf else None,
+                "cf": cf,
+                "cf_cons": cf_cons,
             }
 
     pg20_vals = [enz_res[a] for a in assays20]
     pg30_vals = list(enz_res.values())
     out = {}
     for cname, vals in [("PG20", pg20_vals), ("PG30", pg30_vals)]:
-        covs = [v["conf_cov"] for v in vals if v["conf_cov"] is not None]
-        fprs = [v["conf_fpr"] for v in vals if v["conf_fpr"] is not None]
+        cfs = [v["cf"] for v in vals if v["cf"] is not None]
+        cfs_c = [v["cf_cons"] for v in vals if v["cf_cons"] is not None]
+        tot_ev = sum(c["n_ev"] for c in cfs)
+        tot_cov = sum(c["n_covered"] for c in cfs)
+        tot_ne = sum(c["n_non_empty"] for c in cfs)
+        tot_ne_cov = sum(c["n_non_empty_covered"] for c in cfs)
+        tot_ev_c = sum(c["n_ev"] for c in cfs_c)
+        tot_cov_c = sum(c["n_covered"] for c in cfs_c)
         out[cname] = {
             "n_enzymes": len(vals),
             "n_routes": len(routes_avail),
@@ -347,12 +370,20 @@ def recompute_actchip(root: Path, is_option_b: bool) -> dict:
             "Pure4Fam_mean": round(float(np.mean([v["Pure4Fam"] for v in vals])), 6),
             "Equal_0L_mean": round(float(np.mean([v["Equal_0L"] for v in vals])), 6),
             "Borda_0L_mean": round(float(np.mean([v["Borda_0L"] for v in vals])), 6),
-            "Conformal_LoF_Q25_cov": round(float(np.mean(covs)), 6),
-            "Conformal_LoF_Q25_fpr": round(float(np.mean(fprs)), 6),
+            "Conformal_LoF_Q25_evaluable_groups": len(cfs),
+            "Conformal_LoF_Q25_evaluable_variants": tot_ev,
+            "Conformal_LoF_Q25_cov": round(float(np.mean([c["coverage"] for c in cfs])), 6),
+            "Conformal_LoF_Q25_fpr": round(float(np.mean([c["fpr"] for c in cfs])), 6),
+            "Conformal_LoF_Q25_variant_pooled_cov": round(float(tot_cov / tot_ev), 6),
+            "Conformal_LoF_Q25_variant_pooled_nonempty_cov": round(float(tot_ne_cov / tot_ne), 6),
+            "Conformal_LoF_Q25_F2retr_consistent_cov": round(float(np.mean([c["coverage"] for c in cfs_c])), 6),
+            "Conformal_LoF_Q25_F2retr_consistent_variant_pooled_cov": round(float(tot_cov_c / tot_ev_c), 6),
         }
     if not is_option_b:
         assert abs(out["PG20"]["A1_mean"] - 0.520936) < 1e-5, out["PG20"]
         assert abs(out["PG30"]["A1_mean"] - 0.533031) < 1e-5, out["PG30"]
+        assert abs(out["PG20"]["Conformal_LoF_Q25_F2retr_consistent_cov"] - 0.929234) < 1e-5, out["PG20"]
+        assert abs(out["PG30"]["Conformal_LoF_Q25_F2retr_consistent_cov"] - 0.927297) < 1e-5, out["PG30"]
     return out
 
 
@@ -406,27 +437,63 @@ def recompute_stabchip(root: Path, is_option_b: bool) -> dict:
         assert abs(out["dTm64"]["CoreThermo_All_mean"] - 0.520011) < 1e-4, out["dTm64"]
         assert abs(out["dTm64"]["StabChip_Clean_mean"] - 0.357264) < 1e-4, out["dTm64"]
 
-    # GeoStab-9 clean (<25%): per-dataset zscore across full dataset prior to clean slice, plus raw-mean check
+    # GeoStab-9 clean (<25%): per-dataset zscore across full dataset prior to clean slice, plus raw-mean & GeoStab-7 non-redundant sensitivity
     g_ddg = pd.read_csv(ars / "geostab9_full/geostab_full_ddg_wide_10routes.tsv", sep="\t")
     g_dtm = pd.read_csv(ars / "geostab9_full/geostab_full_dtm_wide_10routes.tsv", sep="\t")
     gboth = pd.concat([g_ddg, g_dtm], ignore_index=True)
     gf5_cols = [f"s_{r}" for r in avail(["thermompnn", "thermompnn_d", "thermofusion", "rasp", "janusddg"])]
-    g_scores_z, g_scores_raw = [], []
+    geq_cols = [f"s_{r}" for r in avail(["thermompnn", "thermompnn_d", "thermofusion", "rasp", "janusddg", "saprot", "protssn", "esm2", "esmc", "esm3"])]
+    g_scores_z, g_scores_clean_z, g_scores_raw = [], [], []
+    g7_per_ds = {}
     for ds, grp in gboth.groupby("dataset"):
         zmat = np.column_stack([zscore(grp[c].to_numpy(dtype=np.float64)) for c in gf5_cols])
         sc_z = np.nanmean(zmat, axis=1)
         sc_raw = np.nanmean(grp[gf5_cols].to_numpy(dtype=np.float64), axis=1)
+        zeq = np.column_stack([zscore(grp[c].to_numpy(dtype=np.float64)) for c in geq_cols])
+        sc_eq = np.nanmean(zeq, axis=1)
         m_clean = grp["megascale_mmseqs2_leaked"].to_numpy(dtype=np.int64) == 0
         y_clean = grp["y_stab"].to_numpy(dtype=np.float64)[m_clean]
-        g_scores_z.append(spearman(sc_z[m_clean], y_clean))
+        zmat_clean = np.column_stack([zscore(grp[c].to_numpy(dtype=np.float64)[m_clean]) for c in gf5_cols])
+        sc_clean_z = np.nanmean(zmat_clean, axis=1)
+        rho_ct = spearman(sc_z[m_clean], y_clean)
+        rho_ct_clean = spearman(sc_clean_z, y_clean)
+        rho_eq = spearman(sc_eq[m_clean], y_clean)
+        g_scores_z.append(rho_ct)
+        g_scores_clean_z.append(rho_ct_clean)
         g_scores_raw.append(spearman(sc_raw[m_clean], y_clean))
+        if ds not in ("S461", "Ssym_inv"):
+            g7_per_ds[str(ds)] = {
+                "CoreThermo_0L": round(rho_ct, 6),
+                "Equal_0L": round(rho_eq, 6),
+                "win": bool(rho_ct > rho_eq),
+            }
     out["GeoStab9_clean"] = {
         "n_datasets": len(g_scores_z),
         "CoreThermo_0L_mean": round(float(np.mean(g_scores_z)), 6),
+        "CoreThermo_0L_clean_slice_z_mean": round(float(np.mean(g_scores_clean_z)), 6),
         "CoreThermo_raw_mean": round(float(np.mean(g_scores_raw)), 6),
+    }
+    g7_ct = [v["CoreThermo_0L"] for v in g7_per_ds.values()]
+    g7_eq = [v["Equal_0L"] for v in g7_per_ds.values()]
+    g7_wins = sum(1 for v in g7_per_ds.values() if v["win"])
+    g7_sign_p = float(binomtest(g7_wins, len(g7_per_ds), 0.5, alternative="two-sided").pvalue)
+    g7_wilc = float(wilcoxon(g7_ct, g7_eq, alternative="two-sided").pvalue)
+    out["GeoStab7_nonredundant_sensitivity"] = {
+        "n_datasets": len(g7_per_ds),
+        "excluded_redundant": ["S461", "Ssym_inv"],
+        "comparator": "Equal-10" if not is_option_b else "Equal-6_Permissive",
+        "CoreThermo_0L_mean": round(float(np.mean(g7_ct)), 6),
+        "Equal_0L_mean": round(float(np.mean(g7_eq)), 6),
+        "wins_vs_Equal": g7_wins,
+        "losses_vs_Equal": len(g7_per_ds) - g7_wins,
+        "exact_sign_test_two_sided_p": round(g7_sign_p, 6),
+        "wilcoxon_two_sided_p": round(g7_wilc, 6),
+        "per_dataset": g7_per_ds,
     }
     if not is_option_b:
         assert abs(out["GeoStab9_clean"]["CoreThermo_0L_mean"] - 0.681008) < 1e-5, out["GeoStab9_clean"]
+        assert abs(out["GeoStab9_clean"]["CoreThermo_0L_clean_slice_z_mean"] - 0.682072) < 1e-4, out["GeoStab9_clean"]
+        assert g7_wins == 7, out["GeoStab7_nonredundant_sensitivity"]
 
     # PTMUL-D (clean non-Janus: Additive-4 & Epistatic-5, zscore-normalized)
     ptm = pd.read_csv(ars / "multimutant_epistasis/ptmuld_536_doubles_wide.tsv", sep="\t")
@@ -514,6 +581,8 @@ def recompute_mode1_and_peel(root: Path, is_option_b: bool) -> dict:
         "OXDA_RHOTO", "SRC_FL", "DYR_ECOLI_ddG", "BglB75_kcat", "UBE4B", "KRAS_MoCHI",
     ]
     top25_dual, top25_a, top25_b = [], [], []
+    gt0_dual_hits, gt0_a_hits, gt0_b_hits = [], [], []
+    per_enz_dt25 = {}
     for enz in enz11:
         df = pd.read_csv(std_dir / f"{enz}_standardized.tsv", sep="\t")
         ya, ys = df["y_act"].to_numpy(dtype=np.float64), df["y_stab"].to_numpy(dtype=np.float64)
@@ -536,12 +605,48 @@ def recompute_mode1_and_peel(root: Path, is_option_b: bool) -> dict:
             sb = zscore(np.nanmean(df[f5_cols].to_numpy(dtype=np.float64), axis=1))
 
         q75a, q75s = np.percentile(ya, 75), np.percentile(ys, 75)
-        for sc, bucket in [(sa + 0.50 * sb, top25_dual), (sa, top25_a), (sb, top25_b)]:
+        enz_dt = []
+        for sc, bucket, hbucket in [
+            (sa + 0.50 * sb, top25_dual, gt0_dual_hits),
+            (sa, top25_a, gt0_a_hits),
+            (sb, top25_b, gt0_b_hits),
+        ]:
             top = np.argsort(-sc, kind="mergesort")[:10]
-            bucket.append(float(((ya[top] >= q75a) & (ys[top] >= q75s)).mean()))
+            dt_v = float(((ya[top] >= q75a) & (ys[top] >= q75s)).mean())
+            bucket.append(dt_v)
+            enz_dt.append(dt_v)
+            hbucket.append(int(((ya[top] > 0.0) & (ys[top] > 0.0)).sum()))
+        per_enz_dt25[enz] = tuple(enz_dt)
+
+    thermo_clean2 = ["BglB75_kcat", "KRAS_MoCHI"]
+    all9_clean = [e for e in enz11 if e not in ("DYR_ECOLI_ddG", "UBE4B")]
+    clean_sens = {
+        "Thermo_Clean2": {
+            "enzymes": thermo_clean2,
+            "excluded": ["DYR_ECOLI_ddG", "UBE4B"],
+            "DualTop25": round(float(np.mean([per_enz_dt25[e][0] for e in thermo_clean2])), 6),
+            "OnlySlotA": round(float(np.mean([per_enz_dt25[e][1] for e in thermo_clean2])), 6),
+            "OnlySlotB": round(float(np.mean([per_enz_dt25[e][2] for e in thermo_clean2])), 6),
+        },
+        "All9_Excl_DYR_UBE4B": {
+            "n_enzymes": len(all9_clean),
+            "excluded": ["DYR_ECOLI_ddG", "UBE4B"],
+            "DualTop25": round(float(np.mean([per_enz_dt25[e][0] for e in all9_clean])), 6),
+            "DualTop25_hits": int(round(sum(per_enz_dt25[e][0] * 10 for e in all9_clean))),
+            "OnlySlotA": round(float(np.mean([per_enz_dt25[e][1] for e in all9_clean])), 6),
+            "OnlySlotA_hits": int(round(sum(per_enz_dt25[e][1] * 10 for e in all9_clean))),
+            "OnlySlotB": round(float(np.mean([per_enz_dt25[e][2] for e in all9_clean])), 6),
+            "total_slots": 90,
+        },
+    }
 
     if not is_option_b:
         assert abs(np.mean(top25_dual) - 0.336364) < 1e-4
+        assert sum(gt0_dual_hits) == 70 and sum(gt0_a_hits) == 63
+        assert abs(clean_sens["Thermo_Clean2"]["DualTop25"] - 0.200000) < 1e-5
+        assert abs(clean_sens["Thermo_Clean2"]["OnlySlotA"] - 0.200000) < 1e-5
+        assert clean_sens["All9_Excl_DYR_UBE4B"]["DualTop25_hits"] == 28
+        assert clean_sens["All9_Excl_DYR_UBE4B"]["OnlySlotA_hits"] == 22
 
     # HabA n=111 master & YJD229 n=207 + Gap F Peel Ablation
     own = root / "data" / "arsenal" / "03_mode1_true2d_pareto" / "stage2c_own_cases"
@@ -576,6 +681,13 @@ def recompute_mode1_and_peel(root: Path, is_option_b: bool) -> dict:
         "Mode1_All11_K10_DualTop25": round(float(np.mean(top25_dual)), 6),
         "Mode1_All11_K10_OnlySlotA": round(float(np.mean(top25_a)), 6),
         "Mode1_All11_K10_OnlySlotB": round(float(np.mean(top25_b)), 6),
+        "Mode1_All11_K10_BothGtZero": round(float(sum(gt0_dual_hits) / 110.0), 6),
+        "Mode1_All11_K10_BothGtZero_hits": int(sum(gt0_dual_hits)),
+        "Mode1_All11_K10_BothGtZero_OnlySlotA": round(float(sum(gt0_a_hits) / 110.0), 6),
+        "Mode1_All11_K10_BothGtZero_OnlySlotA_hits": int(sum(gt0_a_hits)),
+        "Mode1_All11_K10_BothGtZero_OnlySlotB": round(float(sum(gt0_b_hits) / 110.0), 6),
+        "Mode1_All11_K10_BothGtZero_total_slots": 110,
+        "Mode1_CleanSensitivity": clean_sens,
         "HabA_master_n": len(haba111),
         "HabA_OOF_SlotA_0L": round(spearman(haba111["slotA_0L_Pure4Fam"].to_numpy(), haba111["measured_activity_pct"].to_numpy()), 6),
         "YJD229_n": len(yjd207),
@@ -649,7 +761,17 @@ def recompute_mode2_and_cc1012(root: Path) -> dict:
                 X[i] = [sdv, sdk, sdp, math.sqrt(sh_b * sh_d) if (sh_b > 0 and sh_d > 0) else 0.0, float(np.dot(dip, cat_axis))]
             return X
 
-        def loco(X):
+        def score_preds(preds, y_c):
+            yf = (y_c > 0).astype(int)
+            rho_v = spearman(preds, y_c)
+            return {
+                "loco_acc": round(float(np.mean((preds > 0) == (y_c > 0))), 6),
+                "loco_bal_acc": round(float(balanced_accuracy_score(yf, (preds > 0).astype(int))), 6),
+                "loco_auc": round(float(roc_auc_score(yf, preds)), 6),
+                "loco_rho": None if not math.isfinite(rho_v) else round(rho_v, 6),
+            }
+
+        def loco_preds(X):
             preds = np.zeros(len(y_cont))
             for i in range(len(y_cont)):
                 tr = np.ones(len(y_cont), dtype=bool)
@@ -658,19 +780,26 @@ def recompute_mode2_and_cc1012(root: Path) -> dict:
                 sd = np.where(X[tr].std(axis=0) < 1e-8, 1.0, X[tr].std(axis=0))
                 m = Ridge(alpha=1.0).fit((X[tr] - mu) / sd, y_cont[tr])
                 preds[i] = float(m.predict((X[i:i+1] - mu) / sd)[0])
-            return {
-                "loco_acc": round(float(np.mean((preds > 0) == (y_cont > 0))), 6),
-                "loco_bal_acc": round(float(balanced_accuracy_score(y_flip, (preds > 0).astype(int))), 6),
-                "loco_auc": round(float(roc_auc_score(y_flip, preds)), 6),
-                "loco_rho": round(spearman(preds, y_cont), 6),
-            }
+            return preds
 
-        return loco(X_ind), loco(build_3d(False)), loco(build_3d(True))
+        p_ind = loco_preds(X_ind)
+        p_mono = loco_preds(build_3d(False))
+        p_dim = loco_preds(build_3d(True))
+        return (
+            score_preds(p_ind, y_cont), score_preds(p_mono, y_cont), score_preds(p_dim, y_cont),
+            (p_ind, p_mono, p_dim, y_cont, score_preds),
+        )
 
-    r12_ind, r12_mono, r12_dimer = eval_cohort(cc.reset_index(drop=True))
-    sub9 = cc[cc["R_ee_pct"].astype(float).abs() < 95.0].reset_index(drop=True)
-    assert len(sub9) == 9
-    r_ind, r_mono, r_3d = eval_cohort(sub9)
+    cc12 = cc.reset_index(drop=True)
+    r12_ind, r12_mono, r12_dimer, (p12_ind, p12_mono, p12_dimer, y12_cont, score_fn) = eval_cohort(cc12)
+    mask9 = (cc12["R_ee_pct"].astype(float).abs() < 95.0).to_numpy()
+    assert int(mask9.sum()) == 9
+    s9_ind = score_fn(p12_ind[mask9], y12_cont[mask9])
+    s9_mono = score_fn(p12_mono[mask9], y12_cont[mask9])
+    s9_dimer = score_fn(p12_dimer[mask9], y12_cont[mask9])
+
+    sub9 = cc12[mask9].reset_index(drop=True)
+    r_ind, r_mono, r_3d, _ = eval_cohort(sub9)
 
     assert abs(r12_ind["loco_acc"] - 0.916667) < 1e-5
     assert abs(r12_mono["loco_acc"] - 0.833333) < 1e-5 and abs(r12_mono["loco_auc"] - 0.925926) < 1e-5
@@ -679,12 +808,96 @@ def recompute_mode2_and_cc1012(root: Path) -> dict:
     assert abs(r_mono["loco_auc"] - 0.944444) < 1e-5
     assert abs(r_3d["loco_acc"] - 0.888889) < 1e-5 and abs(r_3d["loco_auc"] - 1.0) < 1e-5
 
+    # Wells thermodynamic additivity (24 h reversible endpoint at 310.15 K)
+    RT_310 = 8.314462618e-3 * 310.15
+    ee_map = {}
+    g_map = {}
+    for _, row in cc12.iterrows():
+        c_name = str(row["construct"])
+        ee_v = float(row["R_ee_pct"]) / 100.0
+        ee_map[c_name] = ee_v
+        g_map[c_name] = RT_310 * math.log((1.0 - ee_v) / (1.0 + ee_v))
+    g_wt = g_map["WT"]
+    wells_order = ["F64V/F92A", "F64V/F92V", "F64V/F92A/G234L", "F64V/F92V/G234V", "F64V/F92V/G234L"]
+    wells_records = {}
+    for c_name in wells_order:
+        singles = c_name.split("/")
+        pred_g = g_wt + sum(g_map[s] - g_wt for s in singles)
+        obs_g = g_map[c_name]
+        dev_g = obs_g - pred_g
+        dir_match = bool((obs_g < 0.0) == (pred_g < 0.0))
+        wells_records[c_name] = {
+            "n_mutations": len(singles),
+            "obs_g_kJ_mol": round(obs_g, 2),
+            "Wells_additive_pred_kJ_mol": round(pred_g, 2),
+            "Wells_deviation_obs_minus_pred_kJ_mol": round(dev_g, 2),
+            "Wells_direction_match_bool": dir_match,
+        }
+    assert [wells_records[k]["Wells_additive_pred_kJ_mol"] for k in wells_order] == [-4.94, -6.77, -18.98, -21.32, -20.81]
+    assert [wells_records[k]["Wells_deviation_obs_minus_pred_kJ_mol"] for k in wells_order] == [6.56, 7.32, 16.76, 17.69, 16.31]
+    dbl_match = sum(1 for k in wells_order if wells_records[k]["n_mutations"] == 2 and wells_records[k]["Wells_direction_match_bool"])
+    trp_match = sum(1 for k in wells_order if wells_records[k]["n_mutations"] == 3 and wells_records[k]["Wells_direction_match_bool"])
+    wells_fisher_p = float(fisher_exact([[dbl_match, 2 - dbl_match], [trp_match, 3 - trp_match]], alternative="two-sided").pvalue)
+    assert dbl_match == 0 and trp_match == 3 and abs(wells_fisher_p - 0.1) < 1e-6
+
+    # All-12 zero-shot kinetics & n_mut baseline
+    kin = pd.read_csv(m2 / "stage3a_kinetics_full/g8_cc1012/g8_cc1012_patent_kinetics_redacted.tsv", sep="\t")
+    assert len(kin) == 12 and int((kin["redaction_status"] == "DISCLOSED").sum()) == 12
+    km = cc12.merge(kin, on=["row_id", "construct", "n_mutations", "conversion_pct", "R_ee_pct", "measured_direction"])
+    assert len(km) == 12
+    y_flip12 = (km["R_ee_pct"].astype(float).to_numpy() > 0).astype(int)
+    y_ee12 = km["R_ee_pct"].astype(float).to_numpy()
+    nmut_auc = float(roc_auc_score(y_flip12, km["n_mutations"].astype(float).to_numpy()))
+    cata_auc = float(roc_auc_score(y_flip12, km["catapro_ddf_R_minus_S"].astype(float).to_numpy()))
+    mck_auc = float(roc_auc_score(y_flip12, km["mckcat_local_ddf_R_minus_S"].astype(float).to_numpy()))
+    dlk_auc = float(roc_auc_score(y_flip12, km["dlkcat_ddf_R_minus_S"].astype(float).to_numpy()))
+    dlk_rho = spearman(km["dlkcat_ddf_R_minus_S"].astype(float).to_numpy(), y_ee12)
+    cata_rho = spearman(km["catapro_ddf_R_minus_S"].astype(float).to_numpy(), y_ee12)
+    mck_rho = spearman(km["mckcat_local_ddf_R_minus_S"].astype(float).to_numpy(), y_ee12)
+    assert abs(nmut_auc - 1.0) < 1e-6
+    assert abs(cata_auc - 19.0 / 27.0) < 1e-5
+    assert abs(mck_auc - 17.0 / 27.0) < 1e-5
+    assert not math.isfinite(dlk_rho)
+
+    # Verify bundled 22-atom docked UNL coordinates in PDB 7YPN M9 Chains B+D
+    unl_df = pd.read_csv(root / "data" / "gap_f" / "cc1012_unl_22atoms_7ypn_BD_docked.tsv", sep="\t")
+    assert len(unl_df) == 22
+    assert unl_df["element"].value_counts().to_dict() == {"C": 11, "H": 10, "O": 1}
+    d_c4a = float(unl_df.loc[unl_df["atom_name"] == "C4", "dist_to_PLP_B_C4A_A"].iloc[0])
+    assert abs(round(d_c4a, 2) - 5.68) < 1e-6
+
     return {
         "G1_TEM1_Stage3c_rho": round(g1_rho, 6),
         "ANEH43_SingleSlot_rho": round(aneh_rho, 6),
+        "CC1012_n_mut_ROC_AUC": round(nmut_auc, 6),
+        "CC1012_DLKcat_Spearman": None,
+        "CC1012_DLKcat_All12_ROC_AUC": round(dlk_auc, 6),
+        "CC1012_CataPro_All12_ROC_AUC": round(cata_auc, 6),
+        "CC1012_CataPro_All12_Spearman": round(cata_rho, 6),
+        "CC1012_MCKcat_All12_ROC_AUC": round(mck_auc, 6),
+        "CC1012_MCKcat_All12_Spearman": round(mck_rho, 6),
+        "CC1012_UNL_docked_22atoms": {
+            "n_atoms": len(unl_df),
+            "formula": "C11H10O",
+            "docking_mode": 1,
+            "vina_affinity_kcal_mol": float(unl_df["vina_affinity_kcal_mol"].iloc[0]),
+            "d_PLP_C4A_to_UNL_C4_A": round(d_c4a, 4),
+        },
+        "CC1012_Wells_Additivity": {
+            "doubles_direction_match": f"{dbl_match}/2",
+            "triples_direction_match": f"{trp_match}/3",
+            "fisher_two_sided_p": round(wells_fisher_p, 6),
+            "constructs": wells_records,
+        },
         "CC1012_All12_SiteIndicator_Ridge": r12_ind,
         "CC1012_All12_MechB_3D_MonomerOnly": r12_mono,
         "CC1012_All12_MechB_3D_Homodimer": r12_dimer,
+        "CC1012_sub9_slice_SiteIndicator_Ridge": s9_ind,
+        "CC1012_sub9_slice_MechB_3D_MonomerOnly": s9_mono,
+        "CC1012_sub9_slice_MechB_3D_Homodimer": s9_dimer,
+        "CC1012_sub9_refit_SiteIndicator_Ridge": r_ind,
+        "CC1012_sub9_refit_MechB_3D_MonomerOnly": r_mono,
+        "CC1012_sub9_refit_MechB_3D_Homodimer": r_3d,
         "CC1012_SiteIndicator_Ridge": r_ind,
         "CC1012_MechB_3D_MonomerOnly": r_mono,
         "CC1012_MechB_3D_Homodimer": r_3d,
@@ -967,7 +1180,9 @@ def main():
         "data/arsenal/01_stabchip_full/ddg58/ddg58_wide_14routes.tsv",
         "data/arsenal/02_actchip_full/pg20_pg30_fewshot_20seed_curves.tsv",
         "data/arsenal/04_mode2_selectivity_flip/stage0c_public_and_cc1012/cc1012_patent_constructs_redacted.tsv",
+        "data/arsenal/04_mode2_selectivity_flip/stage3a_kinetics_full/g8_cc1012/g8_cc1012_patent_kinetics_redacted.tsv",
         "data/gap_f/cc1012_wt_homodimer_sites_xyz.tsv",
+        "data/gap_f/cc1012_unl_22atoms_7ypn_BD_docked.tsv",
     ]
     missing_req = [rel for rel in req_files if not (root / rel).is_file()]
     if missing_req:
@@ -980,9 +1195,10 @@ def main():
     if args.mode == "summary-check":
         run_summary_check(root, edition)
         return
-    print(f"=== JCIM Tier-2 Clean-Room Recomputation ({edition}) ===", flush=True)
+    print(f"=== JCIM Tier-2 Clean-Room Recomputation ({edition}, v2.0.2) ===", flush=True)
 
     res = {
+        "package_version": "v2.0.2",
         "edition": edition,
         "actchip": recompute_actchip(root, is_option_b),
         "stabchip": recompute_stabchip(root, is_option_b),
@@ -992,15 +1208,17 @@ def main():
         "yjd229_unified_n31": recompute_yjd229_unified_n31(root),
     }
 
+    payload = json.dumps(res, indent=2, ensure_ascii=False, allow_nan=False)
     out_dir = root / "out_recomputed"
     out_dir.mkdir(parents=True, exist_ok=True)
-    out_json = out_dir / f"tier2_recomputed_{edition}.json"
-    tmp = out_json.with_suffix(".tmp")
-    tmp.write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
-    os.replace(tmp, out_json)
+    for out_name in (f"tier2_recomputed_{edition}.json", "recomputed_metrics.json"):
+        out_json = out_dir / out_name
+        tmp = out_json.with_suffix(".tmp")
+        tmp.write_text(payload, encoding="utf-8")
+        os.replace(tmp, out_json)
 
-    print(json.dumps(res, indent=2))
-    print(f"[TIER2_RECOMPUTE_PASS] {edition} -> {out_json}", flush=True)
+    print(payload)
+    print(f"[TIER2_RECOMPUTE_PASS] {edition} -> {out_dir / 'recomputed_metrics.json'}", flush=True)
 
 
 if __name__ == "__main__":

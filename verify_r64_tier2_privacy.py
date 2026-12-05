@@ -109,6 +109,8 @@ def main():
                 cjk_hits.append(f"{rel}:{ln}")
             if LOCAL_ABS_PATH_RE.search(line):
                 path_hits.append(f"{rel}:{ln}")
+            if ("R1" + "7.0") in line:
+                bad_files.append(f"legacy_rev_leak:{rel}:{ln}")
 
     # 3. Verify full unredacted CC1012 tables (12/12 patent + 93/93 dual-channel + 7 structural TSVs) & HabA master n=111
     cc_pat = pd.read_csv(root / "data/arsenal/04_mode2_selectivity_flip/stage0c_public_and_cc1012/cc1012_patent_constructs_redacted.tsv", sep="\t")
@@ -118,24 +120,28 @@ def main():
     cc_dual = pd.read_csv(root / "data/arsenal/04_mode2_selectivity_flip/stage0c_public_and_cc1012/cc1012_dual_channel_redacted.tsv", sep="\t")
     assert len(cc_dual) == 93 and int((cc_dual["redaction_status"] == "DISCLOSED").sum()) == 93
     assert (root / "data/gap_f/cc1012_wt_homodimer_sites_xyz.tsv").is_file()
+    unl_df = pd.read_csv(root / "data/gap_f/cc1012_unl_22atoms_7ypn_BD_docked.tsv", sep="\t")
+    assert len(unl_df) == 22 and unl_df["element"].value_counts().to_dict() == {"C": 11, "H": 10, "O": 1}
     assert len(list((root / "data/arsenal/05_mechanism_ledger").glob("cc1012_*.tsv"))) == 6
     haba111 = pd.read_csv(root / "data/arsenal/03_mode1_true2d_pareto/stage2c_own_cases/HABA_master111_oof_table.tsv", sep="\t")
     assert len(haba111) == 111
 
-    # 4. Verify recompute_all_tier2.py has zero code/string reference to 07_delivery or source_data.csv
+    # 4. Verify recompute_all_tier2.py and reproduce_fig8_and_figs14_panels.py have zero code/string reference to 07_delivery or source_data.csv
     import ast
-    recomp_txt = (root / "recompute_all_tier2.py").read_text(encoding="utf-8")
-    tree = ast.parse(recomp_txt)
-    doc_nodes = set()
-    for node in ast.walk(tree):
-        if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node.body:
-            if isinstance(node.body[0], ast.Expr) and isinstance(node.body[0].value, ast.Constant) and isinstance(node.body[0].value.value, str):
-                doc_nodes.add(node.body[0].value)
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Constant) and isinstance(node.value, str) and node not in doc_nodes:
-            low_s = node.value.lower()
-            for tok in ("07_delivery", "source_data.csv", "summary_locks"):
-                assert tok not in low_s, f"Forbidden string literal {tok} in recompute_all_tier2.py: {node.value}"
+    for py_name in ("recompute_all_tier2.py", "reproduce_fig8_and_figs14_panels.py"):
+        assert (root / py_name).is_file(), f"Missing required script: {py_name}"
+        recomp_txt = (root / py_name).read_text(encoding="utf-8")
+        tree = ast.parse(recomp_txt)
+        doc_nodes = set()
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node.body:
+                if isinstance(node.body[0], ast.Expr) and isinstance(node.body[0].value, ast.Constant) and isinstance(node.body[0].value.value, str):
+                    doc_nodes.add(node.body[0].value)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Constant) and isinstance(node.value, str) and node not in doc_nodes:
+                low_s = node.value.lower()
+                for tok in ("07_delivery", "source_data.csv", "summary_locks"):
+                    assert tok not in low_s, f"Forbidden string literal {tok} in {py_name}: {node.value}"
 
     assert not bad_files, f"Forbidden files: {bad_files}"
     assert not cjk_hits, f"CJK hits: {cjk_hits[:10]}"
