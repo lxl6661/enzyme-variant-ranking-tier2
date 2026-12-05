@@ -22,8 +22,8 @@ The code in this archive covers two-stage score calibration, ranking, and benchm
 - See `STATISTICAL_ADJUDICATION.md` (including `Mode1_CleanSensitivity` excluding `DYR`/`UBE4B`, `GeoStab7_nonredundant_sensitivity` dropping `S461` & `Ssym_inv`, `CoreThermo_0L_clean_slice_z_mean`, Eq. 5 `argsort(pos)` 50/50 conformal split & variant-pooled coverage, and `reproduce_fig8_and_figs14_panels.py`) and `release_status.md` for full local clean-room vs. external upload boundaries.
 
 ## Public Archive and Authors
-- **Public Code Repository**: https://github.com/lxl6661/enzyme-variant-ranking-tier2 (live release `v2.0.0`; this `v2.0.2` update passes local clean-room verification and is **pending author deposit** to the same repository)
-- **Archival Zenodo DOI**: https://doi.org/10.5281/zenodo.24768237 (live `v2.0.0`; concept DOI: https://doi.org/10.5281/zenodo.24622889; `v2.0.2` pending upload)
+- **Public Code Repository**: https://github.com/lxl6661/enzyme-variant-ranking-tier2 (live release `v2.0.2`, superseding `v2.0.0`)
+- **Archival Zenodo DOI**: https://doi.org/10.5281/zenodo.24853672 (live `v2.0.2`, superseding `v2.0.0` https://doi.org/10.5281/zenodo.24768237; concept DOI: https://doi.org/10.5281/zenodo.24622889)
 - **Authors**: Xiaolong Li and Heng Tang* (Zhejiang University of Technology, Hangzhou 310014, P. R. China; corresponding author: merlinczar@gmail.com; first author: a769472142@gmail.com)
 
 ## Quick Start (Zero Network, Pure CPU)
