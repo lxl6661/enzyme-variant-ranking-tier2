@@ -1,0 +1,11 @@
+name: acssynthbiol-tier2-repro
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy>=1.26
+  - scipy>=1.11
+  - pandas>=2.1
+  - scikit-learn>=1.3
+  - pyyaml>=6.0
+  - matplotlib>=3.8

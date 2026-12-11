@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EnzymeVariantRankingStage1Task",
+  "description": "Standard input task schema for Stage 1 predictor applicability screening (L1-L4) and wrapper dispatch.",
+  "type": "object",
+  "required": ["enzyme_name", "wt_sequence", "variants"],
+  "properties": {
+    "enzyme_name": { "type": "string", "minLength": 1 },
+    "wt_sequence": { "type": "string", "pattern": "^[ACDEFGHIKLMNPQRSTVWY]+$" },
+    "variants": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^(WT|[ACDEFGHIKLMNPQRSTVWY][0-9]+[ACDEFGHIKLMNPQRSTVWY]([:/][ACDEFGHIKLMNPQRSTVWY][0-9]+[ACDEFGHIKLMNPQRSTVWY])*)$" }
+    },
+    "structure_pdb": { "type": ["string", "null"], "description": "Relative path to WT 3D structure PDB file (required for C2/C5 routes)." },
+    "chain": { "type": ["string", "null"], "default": "A" },
+    "msa_file": { "type": ["string", "null"], "description": "Relative path to target-matched homolog MSA in a2m/a3m/fasta format (required for C3 routes)." },
+    "substrate_smiles": { "type": ["string", "null"], "description": "Canonical or isomeric substrate SMILES (required for C4/C7 kinetic routes)." },
+    "reaction_smiles": { "type": ["string", "null"], "description": "Reaction SMILES reactants>>products (required for C5/C6/C7 routes)." },
+    "calibration_labels_csv": { "type": ["string", "null"], "description": "Optional CSV with columns (candidate, y) for Low-N Stage 2 calibration." },
+    "allow_noncommercial": { "type": "boolean", "default": false }
+  }
+}

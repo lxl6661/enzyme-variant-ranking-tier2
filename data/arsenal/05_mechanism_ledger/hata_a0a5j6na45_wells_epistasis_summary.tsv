@@ -1,0 +1,6 @@
+construct	n_mut	g_obs_kJ_mol	g_add_kJ_mol	g_obs_minus_add_kJ_mol	R_stabilization_vs_add_kJ_mol	ee_add_pred_pct	direction_match
+W64V/F92A	2	1.0225	1.3835	-0.3609	0.3609	-26.2	True
+W64V/F92V	2	0.0959	-0.2328	0.3288	-0.3288	4.51	False
+W64V/F92A/G234H	3	-1.9107	-1.9201	0.0094	-0.0094	35.6	True
+W64V/F92V/G234H	3	-0.961	-3.5364	2.5754	-2.5754	59.52	True
+W64V/F92V/G234I	3	-1.3819	-3.2774	1.8955	-1.8955	56.18	True

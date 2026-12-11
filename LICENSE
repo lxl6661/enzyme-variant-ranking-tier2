@@ -1,0 +1,40 @@
+MIT License (Tier-2a Permissive Open-License Recomputation and Verification Scripts)
+
+Copyright (c) 2026 Heng Tang, Xiao-Long Li, Jia-Meng Su, Jia-Dong Yu, Rui-Hua Chen, Feng Cheng, Ya-Ping Xue, and Yu-Guo Zheng (Zhejiang University of Technology)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of these scripts and associated open-license documentation files (the "Software"),
+to deal in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+DATA, THIRD-PARTY MODEL OUTPUT & EXPERIMENTAL SCOPE NOTICE (OPTIONB, v2.1.0):
+- Public benchmark labels (ProteinGym v1.3, EnzyArena, ProThermDB, FireProtDB 2.0,
+  MegaScale, S669, BglB Design-to-Data, GeoStab, PETHyDB, M1261, PTMUL-D, PafA,
+  TEM-1/VIM-2/ESBL, VenusMutHub, DAOx EP-Seq, and Goldman et al. family-wide
+  specificity datasets) retain their respective upstream open licenses and citation
+  requirements.
+- CatOpt and TmProt derived numerical scores are labeled OPEN_SOURCE_GPL3_DERIVED_SCORES.
+- This Permissive Archive (Option B) excludes all non-commercially licensed predictor outputs (ESM-C, ESM-3, ProtSSN, and ThermoFusion) and excludes all CC-BY-NC-ND-4.0 assets (106 files [100 CSVs and 6 TSVs] and 406 column instances across 66 shared TSVs omitted).
+- All 12/12 public HaTA constructs (UniProt A0A5J6NA45, Hypericibacter adhaerens
+  Fold-Type I omega-transaminase, 459 aa; WT through R-selective triple mutants
+  W64V/F92A/G234H, W64V/F92V/G234H, and W64V/F92V/G234I), the AlphaFold DB v6 C2
+  homodimer model with docked 1-acetonaphthone, precomputed 3D geometric features,
+  zero-shot PLM and ThermoMPNN-D scores, YJD229 prospective validation (n = 31),
+  HabA (UniProt O52214) prospective L22A/I119Q whole-cell 3AHAP titers (n = 17),
+  and public reference sequences (data/reference_sequences_YJD229_HabA_HaTA.fasta)
+  are included.
+- Upstream raw model checkpoints/MSAs (>6 GiB) and unrecorded raw HabA primary-plate
+  logs are excluded.

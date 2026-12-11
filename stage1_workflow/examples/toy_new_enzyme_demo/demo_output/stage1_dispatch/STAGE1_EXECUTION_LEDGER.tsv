@@ -1,0 +1,35 @@
+adapter_id	status	detail	output_csv
+esm_zeroshot_esm2	NEEDS_EXTERNAL_ENV_AND_WEIGHTS	Set ENZYME_ENV_ESM to execute (esm2_t33_650M_UR50D)	
+esm_zeroshot_esm1v	NEEDS_EXTERNAL_ENV_AND_WEIGHTS	Set ENZYME_ENV_ESM to execute (esm1v_t33_650M_UR90S_1..5)	
+esm_zeroshot_esm1b	NEEDS_EXTERNAL_ENV_AND_WEIGHTS	Set ENZYME_ENV_ESM to execute (esm1b_t33_650M_UR50S)	
+esmc_zeroshot	SKIPPED	excluded_noncommercial_policy	
+esm3_zeroshot	SKIPPED	excluded_noncommercial_policy	
+proust	NEEDS_EXTERNAL_ENV_AND_WEIGHTS	Set UNCONFIGURED to execute (see stage1_model_registry.tsv)	
+vespa	NEEDS_EXTERNAL_ENV_AND_WEIGHTS	Set UNCONFIGURED to execute (see stage1_model_registry.tsv)	
+tranception	NEEDS_EXTERNAL_ENV_AND_WEIGHTS	Set ENZYME_ENV_TRANCEPTION to execute (Tranception_Large)	
+tranception_retrieval	SKIPPED	missing_msa_file	
+gemme	SKIPPED	missing_msa_file	
+evmutation	SKIPPED	missing_msa_file	
+evcouplings	SKIPPED	missing_msa_file;pruned_L2_duplicate_or_noisy	
+deepsequence	SKIPPED	missing_msa_file	
+eve	SKIPPED	missing_msa_file	
+saprot	NEEDS_EXTERNAL_ENV_AND_WEIGHTS	Set ENZYME_ENV_SAPROT to execute (SaProt_650M_AF2 + foldseek)	
+protssn	SKIPPED	excluded_noncommercial_policy	
+thermompnn	NEEDS_EXTERNAL_ENV_AND_WEIGHTS	Set ENZYME_ENV_THERMOMPNN to execute (ThermoMPNN MegaScale checkpoint)	
+thermompnn_d	NEEDS_EXTERNAL_ENV_AND_WEIGHTS	Set ENZYME_ENV_THERMOMPNN_D to execute (ThermoMPNN-D checkpoint)	
+rasp	NEEDS_EXTERNAL_ENV_AND_WEIGHTS	Set ENZYME_ENV_RASP to execute (RaSP cavity + 10-model ensemble)	
+thermofusion	SKIPPED	excluded_noncommercial_policy	
+janusddg	NEEDS_EXTERNAL_ENV_AND_WEIGHTS	Set ENZYME_ENV_JANUSDDG to execute (JanusDDG checkpoint)	
+tmprot	NEEDS_EXTERNAL_ENV_AND_WEIGHTS	Set UNCONFIGURED to execute (see stage1_model_registry.tsv)	
+ephod	NEEDS_EXTERNAL_ENV_AND_WEIGHTS	Set UNCONFIGURED to execute (see stage1_model_registry.tsv)	
+catopt	NEEDS_EXTERNAL_ENV_AND_WEIGHTS	Set UNCONFIGURED to execute (see stage1_model_registry.tsv)	
+dlkcat	SKIPPED	missing_substrate_smiles	
+catapro	SKIPPED	missing_substrate_smiles	
+o2denet	SKIPPED	missing_substrate_smiles	
+omniesi	SKIPPED	missing_substrate_smiles;pruned_L2_duplicate_or_noisy	
+pmak	SKIPPED	missing_substrate_smiles;missing_reaction_smiles;pruned_L2_duplicate_or_noisy	
+mckcat	SKIPPED	missing_reaction_smiles;remote_api_public_only	
+mckcat_local	SKIPPED	missing_reaction_smiles	
+easifa	SKIPPED	missing_reaction_smiles	
+esm_mc_dropout	SKIPPED	pruned_L2_duplicate_or_noisy	
+dynamics_bfactor	OK_EXECUTED	rows=80; builtin	dynamics_bfactor.csv

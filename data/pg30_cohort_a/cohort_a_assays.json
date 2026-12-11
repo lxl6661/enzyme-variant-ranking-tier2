@@ -1,0 +1,25 @@
+{
+  "cohort": "Cohort_A_ProteinGym_v1_3",
+  "tag_to_assay": {
+    "ANCSZ": "ANCSZ_Hobbs_2022",
+    "Bgl3": "Q59976_STRSQ_Romero_2015",
+    "CASP3": "CASP3_HUMAN_Roychowdhury_2020",
+    "CBS": "CBS_HUMAN_Sun_2020",
+    "CP2C9": "CP2C9_HUMAN_Amorosi_2021_activity",
+    "DYR": "DYR_ECOLI_Nguyen_2023",
+    "HEM3": "HEM3_HUMAN_Loggerenberg_2023",
+    "HSP82": "HSP82_YEAST_Flynn_2019",
+    "HXK4": "HXK4_HUMAN_Gersing_2022_activity",
+    "LGK": "LGK_LIPST_Klesmith_2015",
+    "LipaseA": "ESTA_BACSU_Nutschel_2020",
+    "MTHR": "MTHR_HUMAN_Weile_2021",
+    "OTC": "OTC_HUMAN_Lo_2023",
+    "PTEN": "PTEN_HUMAN_Mighell_2018",
+    "RNC": "RNC_ECOLI_Weeks_2023",
+    "SERC": "SERC_HUMAN_Xie_2023",
+    "TPK1": "TPK1_HUMAN_Weile_2017",
+    "TRPC": "TRPC_THEMA_Chan_2017",
+    "UBC9": "UBC9_HUMAN_Weile_2017",
+    "VKOR1": "VKOR1_HUMAN_Chiasson_2020_activity"
+  }
+}

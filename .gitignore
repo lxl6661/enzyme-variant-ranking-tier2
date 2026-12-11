@@ -1,0 +1,4 @@
+__pycache__/
+*.py[cod]
+out_recomputed/
+.DS_Store

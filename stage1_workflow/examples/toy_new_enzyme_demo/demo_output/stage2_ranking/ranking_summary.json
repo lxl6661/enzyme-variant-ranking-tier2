@@ -1,0 +1,43 @@
+{
+  "mode_used": "calibrated_A1_simplex",
+  "n_candidates": 80,
+  "n_calibration_labels": 30,
+  "routes_loaded": [
+    "esm_zeroshot_esm1b",
+    "esm_zeroshot_esm1v",
+    "esm_zeroshot_esm2",
+    "gemme",
+    "janusddg",
+    "rasp",
+    "saprot",
+    "thermompnn",
+    "thermompnn_d",
+    "tranception",
+    "tranception_retrieval"
+  ],
+  "families": [
+    "F1_seq",
+    "F2_retr",
+    "F3_evol",
+    "F4_struct",
+    "F5_stab"
+  ],
+  "best_lambda": 1.0,
+  "family_weights": {
+    "F1_seq": 0.267422,
+    "F2_retr": 0.200462,
+    "F3_evol": 0.134272,
+    "F4_struct": 0.328408,
+    "F5_stab": 0.069436
+  },
+  "n_pareto_front1": 6,
+  "empirical_prediction_sets": {
+    "computed": true,
+    "alpha": 0.1,
+    "qhat": 0.859737,
+    "n_safe_singleton": 58,
+    "n_lof_singleton": 0,
+    "n_abstain": 22,
+    "note": "Empirical prediction sets (not formal finite-sample split-conformal guarantee when calibration shares weight-fitting labels)."
+  }
+}

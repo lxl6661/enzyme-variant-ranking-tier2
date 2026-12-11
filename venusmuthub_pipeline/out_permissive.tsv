@@ -1,0 +1,8 @@
+edition	arm	n	roc_auc	balanced_acc	spearman_rho
+permissive	M1_PLM_Stab	291	0.697923	0.618711	0.405763
+permissive	M2_Plus_3D_Shells	291	0.723509	0.643796	0.412762
+permissive	M2_Plus_PhysChem6	291	0.883457	0.833691	0.676884
+permissive	M2_Plus_Nondir_Radial	291	0.899323	0.854488	0.702224
+permissive	M2_Plus_DirDipole6	291	0.904612	0.822899	0.724361
+permissive	M3_Full_14Extra	291	0.973032	0.907376	0.840299
+permissive	SubOneHot_Ridge	291	0.934463	0.85942	0.839104

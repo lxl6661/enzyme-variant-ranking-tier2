@@ -1,0 +1,25 @@
+{
+  "enzyme_name": "AACC1_PSEAI_ToyDemo80",
+  "wt_length": 177,
+  "n_variants": 80,
+  "n_mutated_sites": 9,
+  "wt_mismatches_count": 0,
+  "wt_mismatches_sample": [],
+  "pdb_check": {
+    "present": true,
+    "chain": "A",
+    "n_ca_residues": 177,
+    "mutated_sites_covered": 9,
+    "mutated_sites_total": 9,
+    "mutated_sites_wt_matched": 9
+  },
+  "msa_check": {
+    "present": false
+  },
+  "has_substrate_smiles": false,
+  "has_reaction_smiles": false,
+  "allow_noncommercial": false,
+  "n_eligible_routes": 15,
+  "n_skipped_routes": 19,
+  "all_l1_checks_passed": true
+}

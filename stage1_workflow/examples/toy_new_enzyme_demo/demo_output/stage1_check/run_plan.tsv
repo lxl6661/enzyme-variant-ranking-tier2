@@ -1,0 +1,35 @@
+adapter_id	tool_name	family	input_class	biophysical_sign	license_tier	plan_status	notes
+esm_zeroshot_esm2	ESM-2 (650M)	F1_seq	C1	+1	Permissive (MIT)	ELIGIBLE	ready
+esm_zeroshot_esm1v	ESM-1v (5-model)	F1_seq	C1	+1	Permissive (MIT)	ELIGIBLE	ready
+esm_zeroshot_esm1b	ESM-1b (650M)	F1_seq	C1	+1	Permissive (MIT)	ELIGIBLE	ready
+esmc_zeroshot	ESM-C (600M)	F1_seq	C1	+1	Non-Commercial (Cambrian Open)	SKIPPED	excluded_noncommercial_policy
+esm3_zeroshot	ESM-3 (open 1.4B)	F1_seq	C1	+1	Non-Commercial (Cambrian Open)	SKIPPED	excluded_noncommercial_policy
+proust	Proust	F1_seq	C1	+1	Permissive	ELIGIBLE	ready
+vespa	VESPA	F3_evol	C1	-1	Permissive (GPL-3.0)	ELIGIBLE	ready
+tranception	Tranception (no-retrieval)	F2_retr	C1	+1	Permissive (MIT)	ELIGIBLE	ready
+tranception_retrieval	Tranception-Retrieval	F2_retr	C3	+1	Permissive (MIT)	SKIPPED	missing_msa_file
+gemme	GEMME	F3_evol	C3	+1	Permissive	SKIPPED	missing_msa_file
+evmutation	EVmutation (plmc)	F3_evol	C3	+1	Permissive (MIT)	SKIPPED	missing_msa_file
+evcouplings	EVcouplings	F3_evol	C3	+1	Permissive (MIT)	SKIPPED	missing_msa_file;pruned_L2_duplicate_or_noisy
+deepsequence	DeepSequence	F3_evol	C3	+1	Permissive (MIT)	SKIPPED	missing_msa_file
+eve	EVE	F3_evol	C3	-1	Permissive (MIT)	SKIPPED	missing_msa_file
+saprot	SaProt (650M AF2)	F4_struct	C2	+1	Permissive (MIT)	ELIGIBLE	ready
+protssn	ProtSSN (ensemble)	F4_struct	C2	+1	Non-Commercial	SKIPPED	excluded_noncommercial_policy
+thermompnn	ThermoMPNN	F5_stab	C2	-1	Permissive (MIT)	ELIGIBLE	ready
+thermompnn_d	ThermoMPNN-D	F5_stab	C2	-1	Permissive (MIT)	ELIGIBLE	ready
+rasp	RaSP	F5_stab	C2	-1	Permissive (Apache-2.0)	ELIGIBLE	ready
+thermofusion	ThermoFusion	F5_stab	C2	-1	Non-Commercial	SKIPPED	excluded_noncommercial_policy
+janusddg	JanusDDG	F5_stab	C1	+1	Permissive	ELIGIBLE	ready
+tmprot	TmProt	F5_stab	C1	+1	GPL-3.0	ELIGIBLE	ready
+ephod	EpHod	F5_stab	C1	0 (target-specific)	Permissive (MIT)	ELIGIBLE	ready
+catopt	CatOpt	F5_stab	C1	0 (target-specific)	GPL-3.0	ELIGIBLE	ready
+dlkcat	DLKcat	Kinetics_L4	C4	+1	Permissive (MIT)	SKIPPED	missing_substrate_smiles
+catapro	CataPro	Kinetics_L4	C4	+1	Permissive (MIT)	SKIPPED	missing_substrate_smiles
+o2denet	O2DENet	Kinetics_L4	C4	+1	Permissive	SKIPPED	missing_substrate_smiles
+omniesi	OmniESI	Kinetics_L4	C4	+1	Permissive	SKIPPED	missing_substrate_smiles;pruned_L2_duplicate_or_noisy
+pmak	PMAK	Kinetics_L4	C7	+1	Permissive	SKIPPED	missing_substrate_smiles;missing_reaction_smiles;pruned_L2_duplicate_or_noisy
+mckcat	MCKcat (remote API)	Kinetics_L4	C6	+1	Public API only	SKIPPED	missing_reaction_smiles;remote_api_public_only
+mckcat_local	MCKcat (local 10-ckpt)	Kinetics_L4	C6	+1	Permissive	SKIPPED	missing_reaction_smiles
+easifa	EasIFA	Priors_QC	C5	0 (annotation)	Permissive (MIT)	SKIPPED	missing_reaction_smiles
+esm_mc_dropout	ESM MC-Dropout	Priors_QC	C1	0 (diagnostic)	Permissive (MIT)	SKIPPED	pruned_L2_duplicate_or_noisy
+dynamics_bfactor	B-factor Proxy	Priors_QC	C2	0 (prior)	Pure stdlib	ELIGIBLE	ready
