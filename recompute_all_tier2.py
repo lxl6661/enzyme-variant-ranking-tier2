@@ -111,7 +111,7 @@ def make_pos_folds(pos_tr: np.ndarray, k: int = 5) -> list[np.ndarray]:
     return [np.array(f, dtype=np.int64) for f in folds if f]
 
 
-def split_conformal_cov(sc_fit, y_fit, sc_cal, y_cal, sc_te, y_te, alpha=0.10):
+def split_conformal_cov(sc_fit, y_fit, sc_cal, y_cal, sc_te, y_te, alpha=0.10, q_method="inverted_cdf"):
     if len(np.unique(y_fit)) < 2 or len(np.unique(y_cal)) < 2 or len(np.unique(y_te)) < 2:
         return None
     clf = LogisticRegression(C=1.0, solver="lbfgs", max_iter=500)
@@ -121,7 +121,7 @@ def split_conformal_cov(sc_fit, y_fit, sc_cal, y_cal, sc_te, y_te, alpha=0.10):
     p_true = np.where(y_cal == 1, p_cal, 1.0 - p_cal)
     n_cal = len(y_cal)
     qlvl = min(1.0, math.ceil((n_cal + 1) * (1.0 - alpha)) / float(n_cal))
-    qhat = float(np.quantile(1.0 - p_true, qlvl, method="higher"))
+    qhat = float(np.quantile(1.0 - p_true, qlvl, method=q_method))
     in_0 = p_te <= qhat + 1e-12
     in_1 = (1.0 - p_te) <= qhat + 1e-12
     cov = float(np.where(y_te == 1, in_1, in_0).mean())
@@ -332,15 +332,21 @@ def recompute_actchip(root: Path, is_option_b: bool) -> dict:
             thr = float(np.percentile(y[tr_idx], 25))
             ord_tr = np.argsort(pos[tr_idx], kind="mergesort")
             half = tr_idx.size // 2
+            thr_fit = float(np.percentile(y[tr_idx[ord_tr[:half]]], 25))
             cf = split_conformal_cov(
                 -sc_a1[tr_idx[ord_tr[:half]]], (y[tr_idx[ord_tr[:half]]] < thr).astype(int),
                 -sc_a1[tr_idx[ord_tr[half:]]], (y[tr_idx[ord_tr[half:]]] < thr).astype(int),
-                -sc_a1[ev_idx], (y[ev_idx] < thr).astype(int), alpha=0.10,
+                -sc_a1[ev_idx], (y[ev_idx] < thr).astype(int), alpha=0.10, q_method="inverted_cdf",
+            )
+            cf_fitq25 = split_conformal_cov(
+                -sc_a1[tr_idx[ord_tr[:half]]], (y[tr_idx[ord_tr[:half]]] < thr_fit).astype(int),
+                -sc_a1[tr_idx[ord_tr[half:]]], (y[tr_idx[ord_tr[half:]]] < thr_fit).astype(int),
+                -sc_a1[ev_idx], (y[ev_idx] < thr_fit).astype(int), alpha=0.10, q_method="inverted_cdf",
             )
             cf_cons = split_conformal_cov(
                 -sc_a1_cons[tr_idx[ord_tr[:half]]], (y[tr_idx[ord_tr[:half]]] < thr).astype(int),
                 -sc_a1_cons[tr_idx[ord_tr[half:]]], (y[tr_idx[ord_tr[half:]]] < thr).astype(int),
-                -sc_a1_cons[ev_idx], (y[ev_idx] < thr).astype(int), alpha=0.10,
+                -sc_a1_cons[ev_idx], (y[ev_idx] < thr).astype(int), alpha=0.10, q_method="inverted_cdf",
             )
             enz_res[assay] = {
                 "cohort": cohort, "A1": spearman(sc_a1[ev_idx], y[ev_idx]),
@@ -348,6 +354,7 @@ def recompute_actchip(root: Path, is_option_b: bool) -> dict:
                 "Equal_0L": spearman(sc_eq[ev_idx], y[ev_idx]),
                 "Borda_0L": spearman(sc_bd[ev_idx], y[ev_idx]),
                 "cf": cf,
+                "cf_fitq25": cf_fitq25,
                 "cf_cons": cf_cons,
             }
 
@@ -356,6 +363,7 @@ def recompute_actchip(root: Path, is_option_b: bool) -> dict:
     out = {}
     for cname, vals in [("PG20", pg20_vals), ("PG30", pg30_vals)]:
         cfs = [v["cf"] for v in vals if v["cf"] is not None]
+        cfs_fq = [v["cf_fitq25"] for v in vals if v["cf_fitq25"] is not None]
         cfs_c = [v["cf_cons"] for v in vals if v["cf_cons"] is not None]
         tot_ev = sum(c["n_ev"] for c in cfs)
         tot_cov = sum(c["n_covered"] for c in cfs)
@@ -378,6 +386,9 @@ def recompute_actchip(root: Path, is_option_b: bool) -> dict:
             "Conformal_LoF_Q25_variant_pooled_nonempty_cov": round(float(tot_ne_cov / tot_ne), 6),
             "Conformal_LoF_Q25_F2retr_consistent_cov": round(float(np.mean([c["coverage"] for c in cfs_c])), 6),
             "Conformal_LoF_Q25_F2retr_consistent_variant_pooled_cov": round(float(tot_cov_c / tot_ev_c), 6),
+            "Conformal_LoF_FitOnlyQ25_InvCDF_groups": len(cfs_fq),
+            "Conformal_LoF_FitOnlyQ25_InvCDF_cov": round(float(np.mean([c["coverage"] for c in cfs_fq])), 6),
+            "Conformal_LoF_FitOnlyQ25_InvCDF_pooled_cov": round(float(sum(c["n_covered"] for c in cfs_fq) / sum(c["n_ev"] for c in cfs_fq)), 6),
         }
     if not is_option_b:
         assert abs(out["PG20"]["A1_mean"] - 0.520936) < 1e-5, out["PG20"]
@@ -495,20 +506,74 @@ def recompute_stabchip(root: Path, is_option_b: bool) -> dict:
         assert abs(out["GeoStab9_clean"]["CoreThermo_0L_clean_slice_z_mean"] - 0.682072) < 1e-4, out["GeoStab9_clean"]
         assert g7_wins == 7, out["GeoStab7_nonredundant_sensitivity"]
 
-    # PTMUL-D (clean non-Janus: Additive-4 & Epistatic-5, zscore-normalized)
+    # PTMUL-D 536 & 362 (Strict Leak-Free: zero ThermoFusion, zero JanusDDG, zero ThermoMPNN-D double-counting)
     ptm = pd.read_csv(ars / "multimutant_epistasis/ptmuld_536_doubles_wide.tsv", sep="\t")
-    ptm_add4 = [c for c in ["s_thermompnn", "s_thermompnn_d", "s_thermofusion", "s_rasp"] if c in ptm.columns]
-    ptm_epi5 = [c for c in ["s_thermompnn", "s_thermompnn_d", "s_thermompnn_d_epistatic", "s_thermofusion", "s_rasp"] if c in ptm.columns]
-    ptm_sc_add4 = np.nanmean(np.column_stack([zscore(ptm[c].to_numpy(dtype=np.float64)) for c in ptm_add4]), axis=1)
-    ptm_sc_epi5 = np.nanmean(np.column_stack([zscore(ptm[c].to_numpy(dtype=np.float64)) for c in ptm_epi5]), axis=1)
     y_ptm = ptm["y_stab"].to_numpy(dtype=np.float64)
+    ptm_lf_add3 = np.nanmean(np.column_stack([zscore(ptm[c].to_numpy(dtype=np.float64)) for c in ["s_thermompnn", "s_thermompnn_d", "s_rasp"]]), axis=1)
+    ptm_lf_epi3 = np.nanmean(np.column_stack([zscore(ptm[c].to_numpy(dtype=np.float64)) for c in ["s_thermompnn", "s_thermompnn_d_epistatic", "s_rasp"]]), axis=1)
+    ptm_lf_epi4 = np.nanmean(np.column_stack([zscore(ptm[c].to_numpy(dtype=np.float64)) for c in ["s_thermompnn", "s_thermompnn_d", "s_thermompnn_d_epistatic", "s_rasp"]]), axis=1)
     out["PTMUL_D_536"] = {
-        "CoreThermo_Add4_CleanNoJanus_rho": round(spearman(ptm_sc_add4, y_ptm), 6),
-        "CoreThermo_Epi5_CleanNoJanus_rho": round(spearman(ptm_sc_epi5, y_ptm), 6),
+        "LeakFree_Add3_rho": round(spearman(ptm_lf_add3, y_ptm), 6),
+        "LeakFree_Epi3_NoDup_rho": round(spearman(ptm_lf_epi3, y_ptm), 6),
+        "LeakFree_Epi4_DupTD_sensitivity_rho": round(spearman(ptm_lf_epi4, y_ptm), 6),
+        "ThermoMPNN_D_epi_standalone_rho": round(spearman(ptm["s_thermompnn_d_epistatic"].to_numpy(dtype=np.float64), y_ptm), 6),
     }
-    if not is_option_b:
-        assert abs(out["PTMUL_D_536"]["CoreThermo_Add4_CleanNoJanus_rho"] - 0.609171) < 1e-5, out["PTMUL_D_536"]
-        assert abs(out["PTMUL_D_536"]["CoreThermo_Epi5_CleanNoJanus_rho"] - 0.616157) < 1e-5, out["PTMUL_D_536"]
+
+    ptm362 = pd.read_csv(ars / "multimutant_epistasis/ptmuld_362_epistasis_triples_wide.tsv", sep="\t")
+    y_362 = ptm362["y_double_stab"].to_numpy(dtype=np.float64)
+    p362_add3 = np.nanmean(np.column_stack([zscore(ptm362[c].to_numpy(dtype=np.float64)) for c in ["s_thermompnn_dbl", "s_thermompnn_d_dbl", "s_rasp_dbl"]]), axis=1)
+    p362_epi3 = np.nanmean(np.column_stack([zscore(ptm362[c].to_numpy(dtype=np.float64)) for c in ["s_thermompnn_dbl", "s_thermompnn_d_epistatic_dbl", "s_rasp_dbl"]]), axis=1)
+    out["PTMUL_D_362"] = {
+        "LeakFree_Add3_rho": round(spearman(p362_add3, y_362), 6),
+        "LeakFree_Epi3_NoDup_rho": round(spearman(p362_epi3, y_362), 6),
+        "EpiResidual_TMPD_epi_rho": round(spearman(ptm362["s_thermompnn_d_epistatic_epi_resid"].to_numpy(dtype=np.float64), ptm362["y_epi_resid_stab"].to_numpy(dtype=np.float64)), 6),
+    }
+
+    # M1261 raw (n=1,261) + deduplicated unique (unit_id, mutation) sensitivity (n=1,005 median & mean)
+    m1261 = pd.read_csv(ars / "multimutant_epistasis/m1261_1261_wide_11routes.tsv", sep="\t")
+    m1261["um_key"] = m1261["unit_id"].astype(str) + "|" + m1261["mutation"].astype(str)
+    def _eval_m1261(df_m):
+        ym = df_m["y_stab"].to_numpy(dtype=np.float64)
+        ztm = zscore(df_m["s_thermompnn"].to_numpy(dtype=np.float64))
+        ztmd = zscore(df_m["s_thermompnn_d"].to_numpy(dtype=np.float64))
+        ztepi = zscore(df_m["s_thermompnn_d_epistatic"].to_numpy(dtype=np.float64))
+        zr = zscore(df_m["s_rasp"].to_numpy(dtype=np.float64))
+        zj = zscore(df_m["s_janusddg"].to_numpy(dtype=np.float64))
+        return {
+            "n": int(len(df_m)),
+            "LeakFree_Add3_rho": round(spearman(np.nanmean(np.column_stack([ztm, ztmd, zr]), axis=1), ym), 6),
+            "LeakFree_Epi3_NoDup_rho": round(spearman(np.nanmean(np.column_stack([ztm, ztepi, zr]), axis=1), ym), 6),
+            "Perm_CT4_WithJanus_rho": round(spearman(np.nanmean(np.column_stack([ztm, ztmd, zr, zj]), axis=1), ym), 6),
+            "ThermoMPNN_standalone_rho": round(spearman(df_m["s_thermompnn"].to_numpy(dtype=np.float64), ym), 6),
+        }
+    m1261_dedup_med = m1261.groupby("um_key", as_index=False).agg({
+        "y_stab": "median", "s_thermompnn": "first", "s_thermompnn_d": "first",
+        "s_thermompnn_d_epistatic": "first", "s_rasp": "first", "s_janusddg": "first",
+    })
+    m1261_dedup_mean = m1261.groupby("um_key", as_index=False).agg({
+        "y_stab": "mean", "s_thermompnn": "first", "s_thermompnn_d": "first",
+        "s_thermompnn_d_epistatic": "first", "s_rasp": "first", "s_janusddg": "first",
+    })
+    out["M1261"] = {
+        "raw_1261": _eval_m1261(m1261),
+        "dedup_1005_median": _eval_m1261(m1261_dedup_med),
+        "dedup_1005_mean": _eval_m1261(m1261_dedup_mean),
+    }
+
+    # S669 clean (<25%, n=506) & PETHyDB-275 strict 0-NC live permissive recomputation
+    s669 = pd.read_csv(ars / "s669_19methods/s669_common_cohort_603_wide.tsv", sep="\t")
+    s669_ct4 = np.nanmean(np.column_stack([zscore(s669[c].to_numpy(dtype=np.float64)) for c in ["s_thermompnn", "s_thermompnn_d", "s_rasp", "s_janusddg"]]), axis=1)
+    m_s669 = s669["megascale_mmseqs2_leaked"].to_numpy(dtype=np.int64) == 0
+    out["S669_clean506"] = {
+        "n_clean": int(m_s669.sum()),
+        "Perm_CT4_rho": round(spearman(s669_ct4[m_s669], s669["y_stab"].to_numpy(dtype=np.float64)[m_s669]), 6),
+    }
+    peth = pd.read_csv(ars / "pethydb_dtm/pethydb_dtm_275_wide_10routes.tsv", sep="\t")
+    peth_ct4 = np.nanmean(np.column_stack([zscore(peth[c].to_numpy(dtype=np.float64)) for c in ["s_thermompnn", "s_thermompnn_d", "s_rasp", "s_janusddg"]]), axis=1)
+    out["PETHyDB_275"] = {
+        "n": int(len(peth)),
+        "Perm_CT4_rho": round(spearman(peth_ct4, peth["y_dtm_c"].to_numpy(dtype=np.float64)), 6),
+    }
 
     # ESTA-T50 official 100 -> 2072 (pure Tier-2 recompute of ThermoAnchored_0L, SimplexRidge Route16, & Ridge)
     esta = pd.read_csv(ars / "esta_t50_full/esta_t50_2172_18route_wide.tsv", sep="\t")
@@ -661,8 +726,20 @@ def recompute_mode1_and_peel(root: Path, is_option_b: bool) -> dict:
     l12 = yjd_full[yjd_full["pareto_layer_cal"] <= 2]
     h192_locked = int((l12["pos"] == 192).sum())
 
+    def _live_pure4_slot_a(df_w):
+        f1 = zscore(np.nanmean(df_w[["z_esm_zeroshot_esm2", "z_esm_zeroshot_esm1v", "z_esm_zeroshot_esm1b"]].to_numpy(dtype=np.float64), axis=1))
+        f2 = zscore(np.nanmean(df_w[["z_tranception", "z_tranception_retrieval"]].to_numpy(dtype=np.float64), axis=1))
+        f3 = zscore(df_w["z_gemme"].to_numpy(dtype=np.float64))
+        f4 = zscore(df_w["z_saprot"].to_numpy(dtype=np.float64))
+        return zscore(np.nanmean(np.column_stack([f1, f2, f3, f4]), axis=1))
+
+    def _live_perm3_pct(df_w):
+        sc_b = zscore(np.nanmean(df_w[["z_thermompnn", "z_thermompnn_d", "z_rasp"]].to_numpy(dtype=np.float64), axis=1))
+        return 100.0 * rankdata(sc_b, method="average") / float(len(sc_b))
+
     df_ord = yjd_full.copy()
-    df_ord["cheb"] = np.maximum(1.0 - df_ord["S_act_cal_pct"] / 100.0, 1.0 - df_ord["S_stab_CoreThermo5_pct"] / 100.0)
+    stab_pct = df_ord["S_stab_CoreThermo5_pct"].to_numpy(dtype=np.float64) if ("S_stab_CoreThermo5_pct" in df_ord.columns and not is_option_b) else _live_perm3_pct(df_ord)
+    df_ord["cheb"] = np.maximum(1.0 - df_ord["S_act_cal_pct"] / 100.0, 1.0 - stab_pct / 100.0)
     df_ord = df_ord.sort_values(["pareto_layer_cal", "cheb", "mutation"]).reset_index(drop=True)
     picked, scnt = [], {}
     for _, row in df_ord.iterrows():
@@ -689,9 +766,9 @@ def recompute_mode1_and_peel(root: Path, is_option_b: bool) -> dict:
         "Mode1_All11_K10_BothGtZero_total_slots": 110,
         "Mode1_CleanSensitivity": clean_sens,
         "HabA_master_n": len(haba111),
-        "HabA_OOF_SlotA_0L": round(spearman(haba111["slotA_0L_Pure4Fam"].to_numpy(), haba111["measured_activity_pct"].to_numpy()), 6),
+        "HabA_OOF_SlotA_0L": round(spearman(_live_pure4_slot_a(haba111) if is_option_b else haba111["slotA_0L_Pure4Fam"].to_numpy(), haba111["measured_activity_pct"].to_numpy()), 6),
         "YJD229_n": len(yjd207),
-        "YJD229_OOF_SlotA_0L": round(spearman(yjd207["slotA_0L_Pure4Fam"].to_numpy(), yjd207["measured_activity_pct"].to_numpy()), 6),
+        "YJD229_OOF_SlotA_0L": round(spearman(_live_pure4_slot_a(yjd207) if is_option_b else yjd207["slotA_0L_Pure4Fam"].to_numpy(), yjd207["measured_activity_pct"].to_numpy()), 6),
         "YJD229_locked_L1L2_H192_count": h192_locked,
         "YJD229_SiteCap2_8A_Peel_H192_count": int((pdf["pos"] == 192).sum()),
         "YJD229_SiteCap2_8A_Peel_mean_Sact": round(float(pdf["S_act_cal_pct"].mean()), 2),
@@ -1125,14 +1202,14 @@ def main():
 
     # Auto-detect Option B (zero NC files/columns) vs Option A
     is_option_b = not any((root / "data" / "pg20" / "l3_route_scores").glob("*esmc_zeroshot*"))
-    edition = "OptionB_Permissive" if is_option_b else "OptionA_Full"
+    edition = "NC_Excluded_OpenSource_Tier2a" if is_option_b else "OptionA_Full"
     if args.mode == "summary-check":
         run_summary_check(root, edition)
         return
-    print(f"=== ACS Synthetic Biology Tier-2 Clean-Room Recomputation ({edition}, v2.1.0) ===", flush=True)
+    print(f"=== ACS Synthetic Biology Tier-2 Clean-Room Recomputation ({edition}, v2.2.0) ===", flush=True)
 
     res = {
-        "package_version": "v2.1.0",
+        "package_version": "v2.2.0",
         "edition": edition,
         "actchip": recompute_actchip(root, is_option_b),
         "stabchip": recompute_stabchip(root, is_option_b),

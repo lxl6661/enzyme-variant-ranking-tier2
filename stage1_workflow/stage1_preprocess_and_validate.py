@@ -132,6 +132,8 @@ def validate_task(task_path: Path, registry_path: Path, out_dir: Path) -> dict:
                 reasons.append("missing_reaction_smiles")
             if "Non-Commercial" in row["license_tier"] and not allow_nc:
                 reasons.append("excluded_noncommercial_policy")
+            elif "withheld" in row["license_tier"].lower() and not allow_nc:
+                reasons.append("withheld_training_overlap_policy")
             if "pruned (L2" in row["active_pg14"]:
                 reasons.append("pruned_L2_duplicate_or_noisy")
             if row["adapter_id"] == "mckcat":

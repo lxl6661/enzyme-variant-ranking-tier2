@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Verify ACS Synthetic Biology Tier-2 Reproducibility Package (v2.1.0, HaTA A0A5J6NA45) hygiene, license gate & SHA-256 manifest."""
+"""Verify ACS Synthetic Biology Tier-2 Reproducibility Package (v2.2.0, HaTA A0A5J6NA45) hygiene, license gate & SHA-256 manifest."""
 from __future__ import annotations
 
 import sys
@@ -22,7 +22,28 @@ FORBIDDEN_SUBSTRINGS_IN_NAMES = (
     "smoke_", "_void_", ".pyc", "__pycache__", ".lock",
 )
 
-NC_ROUTE_TOKENS = ("esmc", "esm3", "protssn", "thermofusion")
+NC_ROUTE_TOKENS = ("esmc", "esm3", "protssn", "thermofusion", "proust")
+NC_COMPOSITE_COL_EXACT = {
+    "CoreThermo_0L", "CoreThermo_Epi_0L", "CoreThermo_NoJanus_0L", "CoreThermo_Epi_NoJanus_0L",
+    "CoreThermo_CleanNoJanus_0L", "CoreThermo_Epi_CleanNoJanus_0L",
+    "StabChip_4Fam_0L", "StabChip_3Fam_0L", "StabChip_Borda_4Fam_0L",
+    "StabChip_CleanNoJanus_3Fam_0L", "StabChip_CleanNoJanus_Epi3Fam_0L",
+    "StabChip_ThermoAnchored_0L", "StabChip_ThermoAnchored_CleanNoJanus_0L",
+    "Equal10_0L", "Equal9_CleanNoJanus_0L",
+    "cohort_CoreThermo_0L", "cohort_StabChip_4Fam_0L", "cohort_StabChip_3Fam_0L",
+    "cohort_StabChip_Borda_4Fam_0L", "cohort_Equal10_0L",
+    "score_F5_0L_5route", "score_5Fam_0L_16route", "score_StabChip_ThermoAnchored_0L",
+    "score_5Fam_0L", "score_Borda_5Fam_0L", "score_Kish_0L",
+    "score_LowN_5Fam_official100", "score_LowN_Route14_official100", "score_LowN_F5Routes_official100",
+    "score_LowN_GroupKFold_Route16", "score_LowN_GroupKFold_F5Routes5",
+    "slotA_0L_Pure4Fam", "slotB_0L_StabChipF5", "slotB_0L_StabChipF5_5r",
+    "slotB_CoreThermo5_0L", "slotB_CoreThermo5_PT", "slotB_StabChip13_PT",
+    "S_stab_CoreThermo5_pct", "chip_Ext18_5Fam_0L", "ours_ActChip_5Fam_NoMSA_0L",
+}
+WIDE_PER_VARIANT_PATTERNS = (
+    "_wide", "_standardized", "_oof_table", "_pareto_coords",
+    "ptmuld_", "m1261_", "s669_common_cohort", "pethydb_dtm_275", "esta_t50_2172", "p2_wide_",
+)
 SKIP_DIRS = {"out_recomputed", "__pycache__", ".git"}
 BINARY_EXTS = {".png", ".pdf", ".pyc", ".jpg", ".jpeg", ".tif", ".tiff", ".zip", ".gz"}
 
@@ -68,7 +89,7 @@ def main() -> int:
         assert sha256_file(fp) == r["sha256"], f"SHA256 mismatch: {rel}"
         manifested_paths.add(rel)
 
-    cjk_hits, path_hits, bad_files, nc_files, nc_cols = [], [], [], [], []
+    cjk_hits, path_hits, bad_files, nc_files, nc_cols, nc_comp_cols = [], [], [], [], [], []
     checked = 0
     for fp in sorted(root.rglob("*")):
         if not fp.is_file() or any(part in SKIP_DIRS for part in fp.parts):
@@ -88,6 +109,10 @@ def main() -> int:
             bad_c = [c for c in cols if any(tok in c.lower() for tok in NC_ROUTE_TOKENS)]
             if bad_c:
                 nc_cols.append((rel, bad_c))
+            if any(pat in low for pat in WIDE_PER_VARIANT_PATTERNS):
+                bad_comp = [c for c in cols if c in NC_COMPOSITE_COL_EXACT]
+                if bad_comp:
+                    nc_comp_cols.append((rel, bad_comp))
 
         if fp.suffix.lower() in BINARY_EXTS or fp.name.startswith("verify_"):
             continue
@@ -135,10 +160,11 @@ def main() -> int:
     assert not cjk_hits, f"CJK hits: {cjk_hits[:10]}"
     assert not path_hits, f"Workstation path hits: {path_hits[:10]}"
     assert not nc_files, f"Option B NC files: {nc_files[:10]}"
-    assert not nc_cols, f"Option B NC columns: {nc_cols[:10]}"
+    assert not nc_cols, f"NC-excluded Tier-2a NC/Proust columns: {nc_cols[:10]}"
+    assert not nc_comp_cols, f"NC-excluded Tier-2a precomputed NC-derived composite columns: {nc_comp_cols[:10]}"
 
-    ed = "OptionB_Permissive" if is_opt_b else "OptionA_Full"
-    print(f"[PRIVACY_AND_MANIFEST_PASS] {ed} (v2.1.0): checked={checked} text files, sha256_verified={len(rows)}/{len(rows)}, CJK=0, paths=0, public_HaTA_A0A5J6NA45=True, nc_leaks=0")
+    ed = "NC_Excluded_OpenSource_Tier2a" if is_opt_b else "OptionA_Full"
+    print(f"[PRIVACY_AND_MANIFEST_PASS] {ed} (v2.2.0): checked={checked} text files, sha256_verified={len(rows)}/{len(rows)}, CJK=0, paths=0, public_HaTA_A0A5J6NA45=True, nc_leaks=0, proust_leaks=0, nc_composite_leaks=0")
     return 0
 
 

@@ -1,0 +1,19 @@
+edition	n_routes	contains_nc_routes	arm	within_site_n_enzymes	within_site_n_sites_ge10	mean_site_rho	site_rho_ci95_low	site_rho_ci95_high	site_top1_decile_hit_pct	site_top1_gt_median_pct	top20_total_picks	wf_count	wf_pct	wf_lof_count	wf_lof_rate_within_wf_pct	bulky_wilfy_pct	radical_class_switch_pct	overall_lof_pct	overall_top10_hit_pct
+Full_Tier1	14	True	A1	17	4926	0.311418	0.25216	0.360887	18.72	71.31	400	10	2.5	0	0.0	20.0	64.75	4.25	32.25
+Full_Tier1	14	True	BestRoute-100	17	4926	0.271357	0.211503	0.324934	16.91	68.27									
+Full_Tier1	14	True	F5_stab	17	4926	0.206911	0.167235	0.244317	16.34	63.94	400	59	14.75	9	15.25	58.25	89.0	14.0	22.75
+Full_Tier1	14	True	Kish_0L	17	4926	0.307053	0.242514	0.36027	18.47	70.5									
+Full_Tier1	14	True	Kish_LCB	17	4926	0.312303	0.252829	0.362639	18.68	71.27	400	8	2.0	0	0.0	19.5	66.5	3.5	32.5
+Full_Tier1	14	True	Kish_LCB_Guard								400	8	2.0	0	0.0	19.75	67.25	3.5	33.0
+Full_Tier1	14	True	S1	17	4926	0.286697	0.227267	0.333694	17.05	68.91	400	19	4.75	2	10.53	20.75	77.5	11.0	26.75
+Full_Tier1	14	True	SaProt	17	4926	0.279552	0.217579	0.329443	16.96	68.46									
+Full_Tier1	14	True	True_Top1pct								950	87	9.16	0	0.0	24.42	76.63	0.0	100.0
+Permissive_Tier2a_NC_Excluded	11	False	A1	17	4926	0.310706	0.25194	0.360074	18.76	71.24	400	9	2.25	0	0.0	21.0	65.5	4.5	31.75
+Permissive_Tier2a_NC_Excluded	11	False	BestRoute-100	17	4926	0.269392	0.208635	0.323944	16.94	68.09									
+Permissive_Tier2a_NC_Excluded	11	False	F5_stab	17	4926	0.206911	0.167235	0.244317	16.34	63.94	400	59	14.75	9	15.25	58.25	89.0	14.0	22.75
+Permissive_Tier2a_NC_Excluded	11	False	Kish_0L	17	4926	0.30659	0.240676	0.359903	18.48	70.86									
+Permissive_Tier2a_NC_Excluded	11	False	Kish_LCB	17	4926	0.312614	0.25408	0.362087	18.63	71.57	400	12	3.0	0	0.0	21.75	65.75	3.75	30.75
+Permissive_Tier2a_NC_Excluded	11	False	Kish_LCB_Guard								400	12	3.0	0	0.0	22.0	66.25	3.75	31.0
+Permissive_Tier2a_NC_Excluded	11	False	S1	17	4926	0.286697	0.227267	0.333694	17.05	68.91	400	19	4.75	2	10.53	20.75	77.5	11.0	26.75
+Permissive_Tier2a_NC_Excluded	11	False	SaProt	17	4926	0.279552	0.217579	0.329443	16.96	68.46									
+Permissive_Tier2a_NC_Excluded	11	False	True_Top1pct								950	87	9.16	0	0.0	24.42	76.63	0.0	100.0

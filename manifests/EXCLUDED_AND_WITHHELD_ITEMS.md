@@ -1,12 +1,11 @@
-# Excluded, Unlogged, and License-Separated Items (OptionB, v2.1.0)
+# Excluded, Unlogged, and License-Separated Items (NC-Excluded Tier 2a, v2.2.0)
 
-1. **100% Public Disclosure of `HaTA` (`UniProt A0A5J6NA45`, `n = 12`)**:
-   - Unlike closed-source industrial scaffolds, all `12/12` `HaTA` constructs (`WT` through `W64V/F92A/G234H`), the canonical `459`-aa `UniProt A0A5J6NA45` sequence (`data/reference_sequences_YJD229_HabA_HaTA.fasta`), the AlphaFold DB v6 `C2` homodimer + docked `1-acetonaphthone` coordinates (`data/gap_f/HaTA_A0A5J6NA45_C2_Homodimer_1Acetonaphthone.pdb`), Tier-3 kinetic outputs, and zero-shot `ESM-2/1v/1b`/`JanusDDG`/`ThermoMPNN-D` scores are **100% included with zero omitted constructs**.
-2. **Unlogged Raw `HabA` Primary-Plate Logs**:
-   - Unrecorded raw `HabA` (`O52214`, oligomeric homology model) primary-plate per-replicate logs (`L22A/I119Q` `n = 17` `g/L` `3AHAP` panel, reported as `N = 3` triplicate means on the archived 18-bar summary plot without per-variant SDs) remain unavailable (`Model-6 N = 3` triplicate means without archived SDs excluded from Welch t-tests; companion-plate replicated means/SDs summarized in Figure 8, Table 3, and `SI_S1_to_S19_Source_Data.xlsx`).
-3. **Tier-3 Upstream Checkpoints Excluded**:
-   - Raw model weights (>6 GiB) and MSAs are excluded due to archive size and upstream license terms.
-4. **Non-Commercial and Copyleft License Separation**:
-   - `DeltaCata-DB` (`CC-BY-NC-ND-4.0`): excluded from both archives.
-   - `CatOpt` and `TmProt` numerical scores: tagged `OPEN_SOURCE_GPL3_DERIVED_SCORES`.
-   - `ESM-C`, `ESM-3`, `ProtSSN`, `ThermoFusion`: EXCLUDED/STRIPPED (106 raw CSVs excluded, 406 columns stripped across 66 wide TSVs) in Option B.
+1. **100% Public Disclosure of `HaTA` (`UniProt A0A5J6NA45`, `n = 12`)**: All 12 constructs (`N = 3`, `5 g DCW/L`, `20% DMSO v/v`, `0.1% v/v diethylamine [DEA]` on `Chiralcel OX-3`), the 459-aa sequence, the unminimized 7YPN-superposed AlphaFold DB v6 `C2` homodimer + docked `1-acetonaphthone` PDB (disclosing 24 inter-chain heavy-atom and 4 backbone clashes < 2.2 A while docked `1-AN` stays clash-free >= 3.04 A), and Tier-3 scores are included.
+2. **Unarchived Experimental Trace Boundary**: Individual HPLC chromatograms for `HaTA`, Batches 1-2 single-tube reads for `YJD229` (`R202A` confirmed `N = 3, 55.69 +/- 0.01 mmol/L`), and third-tube HPLC peak areas for `HabA` (`L22A/I119Q` unified parent `11.265 +/- 0.463 g/L`, `15.0 g/L 3NAP` 4-enzyme `3:4:10:8` cascade, `20 g/L` glucose, `N = 3`) remain outside this archive.
+3. **Upstream VenusMutHub `3FCR` Corrupt Rows Cleaned (`12/68` Removed)**: Twelve OCR/chimeric-average corrupt rows have been stripped from `venus3b_pair_3FCR_sub1_vs_sub2_oof_wide.tsv`, leaving `56` verified clean rows (`53 positive / 2 negative / 1 zero`; `max |SA - SB| = 2.1550`, `SlotA rho = 0.5204`, `SlotB rho = 0.2367`, `dS rho = 0.0968`). Because raw 3FCR per-variant feature matrices are not redistributed, the archived OOF prediction columns are explicitly tagged (`oof_fit_scope = preclean68_evaluated_on_clean56`).
+4. **Clean `Perm3` Pareto Coordinates (`YJD229` & `HabA`)**: Precomputed `JanusDDG` and `ThermoFusion` composite stability columns have been removed from `HABA_full2565_pareto_coords.tsv`, `YJD229_full4351_pareto_coords.tsv`, and `YJD229_prospective_n31_separate.tsv` and replaced by clean `slotB_Perm3_0L` (`ThermoMPNN + ThermoMPNN-D + RaSP`) and `pareto_layer_perm3` (under which active-site `HabA Q38L` shifts from Front 2 to Front 8).
+5. **Tier-3 Upstream Checkpoints Excluded**: Raw model weights (>6 GiB) and MSAs are excluded.
+6. **Non-Commercial and Copyleft License Separation (`Tier 2b` Withheld / Not Supplied)**:
+   - Non-commercial routes (`ESM-C`, `ESM-3`, `ProtSSN`, `Proust` [PolyForm-NC-1.0.0], `DeltaCata-DB`): WITHHELD.
+   - `ThermoFusion`: MIT code / CC-BY-4.0 weights (NOT non-commercial); withheld from leak-free stability ensembles due to ProThermDB/FireProtDB training-data overlap.
+   - Copyleft routes tagged explicitly: `VESPA` (`AGPL-3.0`); `CatOpt` (`SizheQiu/CatOpt --task tm`), `TmProt`, and `DLKcat` (`GPL-3.0`). `mckcat_local` uses 10 locally trained CPU checkpoints on MCKcat-DB.

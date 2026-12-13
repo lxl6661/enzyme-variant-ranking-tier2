@@ -122,6 +122,7 @@ def main():
     ap.add_argument("--calibration-csv", type=Path, default=None, help="Optional CSV with columns candidate,y")
     ap.add_argument("--out-dir", required=True, type=Path)
     ap.add_argument("--alpha", type=float, default=0.10, help="Target empirical miscoverage for LoF prediction sets")
+    ap.add_argument("--allow-noncommercial", action="store_true", help="Allow Non-Commercial routes (ESM-C, ESM-3, ProtSSN, ThermoFusion, Proust)")
     args = ap.parse_args()
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -130,19 +131,41 @@ def main():
         for r in csv.DictReader(fh, delimiter="\t"):
             reg[r["adapter_id"]] = r
 
-    # Load all available Stage 1 route CSVs
+    # Load Stage 1 route CSVs enforcing L1/L2/L4 & license governance
+    VOTING_FAMILIES = ("F1_seq", "F2_retr", "F3_evol", "F4_struct", "F5_stab")
+    NC_ADAPTERS = {"esmc_zeroshot", "esm3_zeroshot", "protssn", "thermofusion", "proust"}
+    L1_L2_EXCLUDED = {"evcouplings", "tmprot", "ephod", "catopt", "easifa", "esm_mc_dropout", "dynamics_bfactor"}
     route_scores = {}
+    routes_excluded_governance = {}
     all_cands = set()
     for p in sorted(args.scores_dir.glob("*.csv")):
         aid = p.stem
         if aid not in reg:
+            routes_excluded_governance[aid] = "unregistered_adapter"
             continue
-        sign_str = reg[aid]["biophysical_sign"].split()[0]
+        row_reg = reg[aid]
+        fam = row_reg.get("family", "")
+        if fam not in VOTING_FAMILIES:
+            routes_excluded_governance[aid] = f"non_voting_family:{fam}"
+            continue
+        if aid in L1_L2_EXCLUDED or row_reg.get("active_pg14", "").lower().startswith(("pruned", "site ")) or "absolute tm" in row_reg.get("active_stab14", "").lower():
+            routes_excluded_governance[aid] = "excluded_L1_or_L2_governance"
+            continue
+        is_nc = (aid in NC_ADAPTERS) or ("non-commercial" in row_reg.get("license_tier", "").lower())
+        if is_nc and not args.allow_noncommercial:
+            routes_excluded_governance[aid] = "excluded_noncommercial_license"
+            continue
+        if row_reg.get("active_default_voting", "yes").strip().lower() == "no" and not (is_nc and args.allow_noncommercial):
+            routes_excluded_governance[aid] = "registry_active_default_voting_no"
+            continue
+        sign_str = row_reg["biophysical_sign"].split()[0]
         try:
             sign = float(sign_str)
         except ValueError:
+            routes_excluded_governance[aid] = "invalid_sign"
             continue
         if sign == 0.0:
+            routes_excluded_governance[aid] = "zero_weight_annotation"
             continue
         sc_col = reg[aid]["score_column"]
         d = {}
@@ -188,7 +211,8 @@ def main():
         for f in fam_names
     ])
 
-    s2b = np.nanmean(np.vstack([z_routes[a] for a in sorted(z_routes)]), axis=0)
+    voting_routes = sorted(a for f in fam_names for a in fam_members[f])
+    s2b = np.nanmean(np.vstack([z_routes[a] for a in voting_routes]), axis=0)
     s3_uniform = np.nanmean(X_fam, axis=1)
     stab_score = X_fam[:, fam_names.index("F5_stab")] if "F5_stab" in fam_names else np.zeros(n)
 
@@ -234,17 +258,18 @@ def main():
     sc_a1 = X_fam @ weights
     pareto_rk = pareto_front_ranks(sc_a1, stab_score)
 
-    # Empirical prediction sets if >=20 calibration labels (two-class Q25 split)
+    # Empirical prediction sets if >=20 calibration labels (fit-only Q25 + textbook inverted_cdf + unlabeled-only counts)
     pred_sets = ["NA"] * n
     conf_meta = {"computed": False}
+    tr_set = set(tr_idx.tolist())
     if tr_idx.size >= 20:
         y_tr = np.array([cal_map[cands[i]] for i in tr_idx], dtype=np.float64)
         pos_tr = np.array([parse_pos(cands[i]) for i in tr_idx], dtype=np.int64)
-        thr = float(np.percentile(y_tr, 25))
         ord_tr = np.argsort(pos_tr, kind="mergesort")
         half = tr_idx.size // 2
-        y_fit = (y_tr[ord_tr[:half]] < thr).astype(int)
-        y_cal = (y_tr[ord_tr[half:]] < thr).astype(int)
+        thr_fit = float(np.percentile(y_tr[ord_tr[:half]], 25))
+        y_fit = (y_tr[ord_tr[:half]] < thr_fit).astype(int)
+        y_cal = (y_tr[ord_tr[half:]] < thr_fit).astype(int)
         if len(np.unique(y_fit)) == 2 and len(np.unique(y_cal)) == 2:
             clf = LogisticRegression(C=1.0, solver="lbfgs", max_iter=500)
             clf.fit((-sc_a1[tr_idx[ord_tr[:half]]]).reshape(-1, 1), y_fit)
@@ -252,12 +277,14 @@ def main():
             p_true = np.where(y_cal == 1, p_cal, 1.0 - p_cal)
             n_cal = len(y_cal)
             qlvl = min(1.0, math.ceil((n_cal + 1) * (1.0 - args.alpha)) / float(n_cal))
-            qhat = float(np.quantile(1.0 - p_true, qlvl, method="higher"))
+            qhat = float(np.quantile(1.0 - p_true, qlvl, method="inverted_cdf"))
             p_all = clf.predict_proba((-sc_a1).reshape(-1, 1))[:, 1]
             in_0 = p_all <= qhat + 1e-12
             in_1 = (1.0 - p_all) <= qhat + 1e-12
             for i in range(n):
-                if in_0[i] and not in_1[i]:
+                if i in tr_set:
+                    pred_sets[i] = "LABELED_CALIBRATION"
+                elif in_0[i] and not in_1[i]:
                     pred_sets[i] = "{0}_safe"
                 elif in_1[i] and not in_0[i]:
                     pred_sets[i] = "{1}_LoF"
@@ -265,14 +292,20 @@ def main():
                     pred_sets[i] = "{0,1}_abstain"
                 else:
                     pred_sets[i] = "{}_empty"
+            unlab_sets = [pred_sets[i] for i in range(n) if i not in tr_set]
             conf_meta = {
                 "computed": True,
                 "alpha": args.alpha,
+                "quantile_method": "inverted_cdf",
+                "q25_threshold_fit_only": round(thr_fit, 6),
                 "qhat": round(qhat, 6),
-                "n_safe_singleton": pred_sets.count("{0}_safe"),
-                "n_lof_singleton": pred_sets.count("{1}_LoF"),
-                "n_abstain": pred_sets.count("{0,1}_abstain"),
-                "note": "Empirical prediction sets (not formal finite-sample split-conformal guarantee when calibration shares weight-fitting labels).",
+                "n_labeled_excluded_from_counts": int(len(tr_set)),
+                "n_unlabeled_evaluated": len(unlab_sets),
+                "n_safe_singleton_unlabeled": unlab_sets.count("{0}_safe"),
+                "n_lof_singleton_unlabeled": unlab_sets.count("{1}_LoF"),
+                "n_abstain_unlabeled": unlab_sets.count("{0,1}_abstain"),
+                "n_empty_unlabeled": unlab_sets.count("{}_empty"),
+                "note": "Empirical prediction sets evaluated strictly on unlabeled candidates (fit-only Q25, textbook inverted_cdf order statistic; not a formal finite-sample split-conformal guarantee when A1 weights are fitted on calibration labels).",
             }
 
     out_df = pd.DataFrame({
@@ -294,7 +327,8 @@ def main():
         "mode_used": mode_used,
         "n_candidates": n,
         "n_calibration_labels": int(tr_idx.size),
-        "routes_loaded": sorted(route_scores.keys()),
+        "routes_loaded": voting_routes,
+        "routes_excluded_governance": routes_excluded_governance,
         "families": fam_names,
         "best_lambda": best_lam,
         "family_weights": {f: round(float(w), 6) for f, w in zip(fam_names, weights)},

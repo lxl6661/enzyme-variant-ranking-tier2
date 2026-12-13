@@ -15,7 +15,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from scipy.stats import spearmanr
+from scipy.stats import rankdata, spearmanr
 from sklearn.linear_model import Ridge
 from sklearn.metrics import roc_auc_score
 
@@ -24,7 +24,7 @@ DIMER_COLS = ["dimer_f1_sdv", "dimer_f2_sdk", "dimer_f3_sdp", "dimer_f4_cross_ge
 
 plt.rcParams.update({
     "font.family": "sans-serif",
-    "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
+    "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
     "pdf.fonttype": 42,
     "ps.fonttype": 42,
     "axes.spines.top": False,
@@ -66,9 +66,16 @@ def build_panels(root: Path, edition: str, out_dir: Path, save_png: bool, dpi: i
     fig, axes = plt.subplots(2, 2, figsize=(12.2, 8.6), layout="constrained")
     fig.get_layout_engine().set(w_pad=0.14, h_pad=0.14, wspace=0.08, hspace=0.08)
     ax_a, ax_b, ax_c, ax_d = axes.flat
-    ax_a.scatter(haba_full["S_stab_CoreThermo5_pct"], haba_full["S_act_cal_pct"], s=10, color="#64748B", alpha=0.6)
+    if "S_stab_CoreThermo5_pct" in haba_full.columns:
+        stab_x = haba_full["S_stab_CoreThermo5_pct"].to_numpy(dtype=float)
+        stab_lbl = "CoreThermo5 stability percentile (%)"
+    else:
+        ct4 = np.nanmean(haba_full[["z_thermompnn", "z_thermompnn_d", "z_rasp", "z_janusddg"]].to_numpy(dtype=float), axis=1)
+        stab_x = 100.0 * rankdata(ct4, method="average") / float(len(ct4))
+        stab_lbl = "CoreThermo4 (NC-excluded) stability percentile (%)"
+    ax_a.scatter(stab_x, haba_full["S_act_cal_pct"], s=10, color="#64748B", alpha=0.6)
     ax_a.set_title("a | HabA Homology Model 2D Pareto (n = 2,565)", loc="left", fontsize=8.8, fontweight="bold", pad=6)
-    ax_a.set_xlabel("CoreThermo5 stability percentile (%)")
+    ax_a.set_xlabel(stab_lbl)
     ax_a.set_ylabel("Calibrated Slot A activity percentile (%)")
 
     ax_b.axhline(0.0, ls="--", color="#475569")
@@ -101,7 +108,7 @@ def build_panels(root: Path, edition: str, out_dir: Path, save_png: bool, dpi: i
     ax_d.set_title("d | HaTA 3D C2 Homodimer LOCO (11/12, 3/3 R)", loc="left", fontsize=8.8, fontweight="bold", pad=6)
     ax_d.set_xlabel("Measured R-ee (%)")
     ax_d.set_ylabel("Post-hoc 5-feature LOCO score")
-    fig.suptitle(f"Tier-2 Quantitative Panel Reconstruction for Figure 8 ({edition}, v2.1.0)", fontsize=10.5, fontweight="bold")
+    fig.suptitle(f"Tier-2 Quantitative Panel Reconstruction for Figure 8 ({edition}, v2.2.0)", fontsize=10.5, fontweight="bold")
     fig.savefig(out_dir / "Figure_8_Quantitative_Panels.pdf", format="pdf")
     if save_png:
         fig.savefig(out_dir / "Figure_8_Quantitative_Panels.png", format="png", dpi=dpi)
@@ -142,7 +149,7 @@ def build_panels(root: Path, edition: str, out_dir: Path, save_png: bool, dpi: i
     s_d.legend(fontsize=7.0)
     s_d.set_title("d | Monomer vs C2 Homodimer LOCO Rescue (n = 12)", loc="left", fontsize=8.8, fontweight="bold", pad=6)
     s_d.set_xlabel("Post-hoc 5-feature LOCO score")
-    fig2.suptitle(f"Tier-2 Quantitative Panel Reconstruction for Figure S14 ({edition}, v2.1.0)", fontsize=10.5, fontweight="bold")
+    fig2.suptitle(f"Tier-2 Quantitative Panel Reconstruction for Figure S14 ({edition}, v2.2.0)", fontsize=10.5, fontweight="bold")
     fig2.savefig(out_dir / "Figure_S14_Quantitative_Panels.pdf", format="pdf")
     if save_png:
         fig2.savefig(out_dir / "Figure_S14_Quantitative_Panels.png", format="png", dpi=dpi)
@@ -156,7 +163,8 @@ def main() -> None:
     ap.add_argument("--dpi", type=int, default=300)
     args = ap.parse_args()
     root = args.root.resolve()
-    edition = "OptionB_Permissive" if "optionb" in root.name.lower() else "OptionA_Full"
+    is_nc_excluded = not any((root / "data" / "pg20" / "l3_route_scores").glob("*esmc_zeroshot*"))
+    edition = "NC_Excluded_OpenSource_Tier2a" if is_nc_excluded else "OptionA_Full"
     build_panels(root, edition, root / "out_recomputed" / "figures", args.png, args.dpi)
 
 

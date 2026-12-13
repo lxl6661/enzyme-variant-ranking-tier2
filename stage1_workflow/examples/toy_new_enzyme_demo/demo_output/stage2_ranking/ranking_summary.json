@@ -15,6 +15,7 @@
     "tranception",
     "tranception_retrieval"
   ],
+  "routes_excluded_governance": {},
   "families": [
     "F1_seq",
     "F2_retr",
@@ -34,10 +35,15 @@
   "empirical_prediction_sets": {
     "computed": true,
     "alpha": 0.1,
-    "qhat": 0.859737,
-    "n_safe_singleton": 58,
-    "n_lof_singleton": 0,
-    "n_abstain": 22,
-    "note": "Empirical prediction sets (not formal finite-sample split-conformal guarantee when calibration shares weight-fitting labels)."
+    "quantile_method": "inverted_cdf",
+    "q25_threshold_fit_only": -1.536606,
+    "qhat": 0.911669,
+    "n_labeled_excluded_from_counts": 30,
+    "n_unlabeled_evaluated": 50,
+    "n_safe_singleton_unlabeled": 50,
+    "n_lof_singleton_unlabeled": 0,
+    "n_abstain_unlabeled": 0,
+    "n_empty_unlabeled": 0,
+    "note": "Empirical prediction sets evaluated strictly on unlabeled candidates (fit-only Q25, textbook inverted_cdf order statistic; not a formal finite-sample split-conformal guarantee when A1 weights are fitted on calibration labels)."
   }
 }

@@ -19,7 +19,7 @@
   "has_substrate_smiles": false,
   "has_reaction_smiles": false,
   "allow_noncommercial": false,
-  "n_eligible_routes": 15,
-  "n_skipped_routes": 19,
+  "n_eligible_routes": 14,
+  "n_skipped_routes": 20,
   "all_l1_checks_passed": true
 }
