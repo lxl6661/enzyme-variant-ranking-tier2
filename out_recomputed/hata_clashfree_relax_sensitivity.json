@@ -1,0 +1,200 @@
+{
+  "package_version": "v2.2.2",
+  "relaxed_pdb": "data/gap_f/HaTA_A0A5J6NA45_C2_Homodimer_1Acetonaphthone_Relaxed.pdb",
+  "geometry_audit": {
+    "inter_chain_clashes_lt_2p2A": 0,
+    "backbone_clashes_lt_2p2A": 0,
+    "inter_chain_clashes_lt_2p5A": 0,
+    "min_inter_chain_dist_A": 2.6287,
+    "max_covalent_bond_err_A": 0.0122,
+    "global_ca_rmsd_A": 0.0312,
+    "all_heavy_rmsd_A": 0.0538,
+    "min_1AN_dist_A": 3.05,
+    "site_ca_shift_A": {
+      "B:64": 0.0,
+      "D:64": 0.0,
+      "B:92": 0.0,
+      "D:92": 0.0,
+      "B:234": 0.0,
+      "D:234": 0.0
+    }
+  },
+  "thermompnn_d_dDim_sensitivity": {
+    "orig_bd_mean": {
+      "raw_rho": 0.7692,
+      "raw_p": 0.0034,
+      "partial_rho": 0.6662,
+      "partial_t": 2.6796,
+      "partial_p": 0.0252,
+      "perm_hits": 596,
+      "perm_total": 8640,
+      "perm_p": 0.069,
+      "per_variant": [
+        {
+          "variant": "WT",
+          "n_mut": 0,
+          "r_ee_pct": -85.12,
+          "dDim": 0.0
+        },
+        {
+          "variant": "W64V",
+          "n_mut": 1,
+          "r_ee_pct": -74.76,
+          "dDim": -0.0301
+        },
+        {
+          "variant": "W64T",
+          "n_mut": 1,
+          "r_ee_pct": -72.95,
+          "dDim": -0.0635
+        },
+        {
+          "variant": "F92A",
+          "n_mut": 1,
+          "r_ee_pct": -50.89,
+          "dDim": 0.3979
+        },
+        {
+          "variant": "F92V",
+          "n_mut": 1,
+          "r_ee_pct": -24.29,
+          "dDim": 0.1858
+        },
+        {
+          "variant": "G234I",
+          "n_mut": 1,
+          "r_ee_pct": -58.51,
+          "dDim": 0.1597
+        },
+        {
+          "variant": "G234H",
+          "n_mut": 1,
+          "r_ee_pct": -55.11,
+          "dDim": 0.0758
+        },
+        {
+          "variant": "W64V/F92A",
+          "n_mut": 2,
+          "r_ee_pct": -19.57,
+          "dDim": 0.3679
+        },
+        {
+          "variant": "W64V/F92V",
+          "n_mut": 2,
+          "r_ee_pct": -1.86,
+          "dDim": 0.1557
+        },
+        {
+          "variant": "W64V/F92A/G234H",
+          "n_mut": 3,
+          "r_ee_pct": 35.44,
+          "dDim": 0.4437
+        },
+        {
+          "variant": "W64V/F92V/G234H",
+          "n_mut": 3,
+          "r_ee_pct": 18.42,
+          "dDim": 0.2315
+        },
+        {
+          "variant": "W64V/F92V/G234I",
+          "n_mut": 3,
+          "r_ee_pct": 26.17,
+          "dDim": 0.3155
+        }
+      ]
+    },
+    "relax_bd_mean": {
+      "raw_rho": 0.7692,
+      "raw_p": 0.0034,
+      "partial_rho": 0.6662,
+      "partial_t": 2.6796,
+      "partial_p": 0.0252,
+      "perm_hits": 596,
+      "perm_total": 8640,
+      "perm_p": 0.069,
+      "per_variant": [
+        {
+          "variant": "WT",
+          "n_mut": 0,
+          "r_ee_pct": -85.12,
+          "dDim": 0.0
+        },
+        {
+          "variant": "W64V",
+          "n_mut": 1,
+          "r_ee_pct": -74.76,
+          "dDim": -0.0295
+        },
+        {
+          "variant": "W64T",
+          "n_mut": 1,
+          "r_ee_pct": -72.95,
+          "dDim": -0.0641
+        },
+        {
+          "variant": "F92A",
+          "n_mut": 1,
+          "r_ee_pct": -50.89,
+          "dDim": 0.3938
+        },
+        {
+          "variant": "F92V",
+          "n_mut": 1,
+          "r_ee_pct": -24.29,
+          "dDim": 0.1871
+        },
+        {
+          "variant": "G234I",
+          "n_mut": 1,
+          "r_ee_pct": -58.51,
+          "dDim": 0.159
+        },
+        {
+          "variant": "G234H",
+          "n_mut": 1,
+          "r_ee_pct": -55.11,
+          "dDim": 0.0758
+        },
+        {
+          "variant": "W64V/F92A",
+          "n_mut": 2,
+          "r_ee_pct": -19.57,
+          "dDim": 0.3643
+        },
+        {
+          "variant": "W64V/F92V",
+          "n_mut": 2,
+          "r_ee_pct": -1.86,
+          "dDim": 0.1576
+        },
+        {
+          "variant": "W64V/F92A/G234H",
+          "n_mut": 3,
+          "r_ee_pct": 35.44,
+          "dDim": 0.4401
+        },
+        {
+          "variant": "W64V/F92V/G234H",
+          "n_mut": 3,
+          "r_ee_pct": 18.42,
+          "dDim": 0.2334
+        },
+        {
+          "variant": "W64V/F92V/G234I",
+          "n_mut": 3,
+          "r_ee_pct": 26.17,
+          "dDim": 0.3166
+        }
+      ]
+    },
+    "orig_vs_relax_rho": 1.0,
+    "max_abs_diff_kcal_mol": 0.0041
+  },
+  "hata_5feature_dimer_loco_relaxed": {
+    "hits": 11,
+    "r_triple_hits": 3,
+    "loco_auc": 0.925926,
+    "max_feature_diff_vs_unminimized": 3.23e-05
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "package_version": "v2.2.2",
+  "pg30_learning_curves": {
+    "outer_random": {
+      "10": {
+        "n_enz": 30,
+        "S2b": 0.5218,
+        "A1": 0.5213,
+        "OrdRidge": 0.4571,
+        "AugRidge": 0.4587,
+        "A1_minus_AugRidge": 0.0626,
+        "A1_vs_AugRidge_wins": "28/30"
+      },
+      "20": {
+        "n_enz": 30,
+        "S2b": 0.5219,
+        "A1": 0.5258,
+        "OrdRidge": 0.4948,
+        "AugRidge": 0.4943,
+        "A1_minus_AugRidge": 0.0316,
+        "A1_vs_AugRidge_wins": "25/30"
+      },
+      "30": {
+        "n_enz": 30,
+        "S2b": 0.522,
+        "A1": 0.5316,
+        "OrdRidge": 0.5133,
+        "AugRidge": 0.5077,
+        "A1_minus_AugRidge": 0.0239,
+        "A1_vs_AugRidge_wins": "26/30"
+      },
+      "50": {
+        "n_enz": 30,
+        "S2b": 0.5219,
+        "A1": 0.5332,
+        "OrdRidge": 0.5256,
+        "AugRidge": 0.5164,
+        "A1_minus_AugRidge": 0.0168,
+        "A1_vs_AugRidge_wins": "22/30"
+      },
+      "100": {
+        "n_enz": 30,
+        "S2b": 0.5219,
+        "A1": 0.5367,
+        "OrdRidge": 0.5372,
+        "AugRidge": 0.5243,
+        "A1_minus_AugRidge": 0.0124,
+        "A1_vs_AugRidge_wins": "19/30"
+      },
+      "200": {
+        "n_enz": 30,
+        "S2b": 0.5219,
+        "A1": 0.539,
+        "OrdRidge": 0.5453,
+        "AugRidge": 0.5379,
+        "A1_minus_AugRidge": 0.0011,
+        "A1_vs_AugRidge_wins": "14/30"
+      }
+    },
+    "outer_pos_disjoint": {
+      "10": {
+        "n_enz": 30,
+        "S2b": 0.5218,
+        "A1": 0.518,
+        "OrdRidge": 0.3312,
+        "AugRidge": 0.3403,
+        "A1_minus_AugRidge": 0.1776,
+        "A1_vs_AugRidge_wins": "29/30"
+      },
+      "20": {
+        "n_enz": 30,
+        "S2b": 0.522,
+        "A1": 0.5207,
+        "OrdRidge": 0.4257,
+        "AugRidge": 0.4351,
+        "A1_minus_AugRidge": 0.0856,
+        "A1_vs_AugRidge_wins": "28/30"
+      },
+      "30": {
+        "n_enz": 30,
+        "S2b": 0.522,
+        "A1": 0.5218,
+        "OrdRidge": 0.4364,
+        "AugRidge": 0.4494,
+        "A1_minus_AugRidge": 0.0724,
+        "A1_vs_AugRidge_wins": "27/30"
+      },
+      "50": {
+        "n_enz": 30,
+        "S2b": 0.5221,
+        "A1": 0.5252,
+        "OrdRidge": 0.4668,
+        "AugRidge": 0.4873,
+        "A1_minus_AugRidge": 0.0379,
+        "A1_vs_AugRidge_wins": "27/30"
+      },
+      "100": {
+        "n_enz": 30,
+        "S2b": 0.5217,
+        "A1": 0.5293,
+        "OrdRidge": 0.4877,
+        "AugRidge": 0.5026,
+        "A1_minus_AugRidge": 0.0266,
+        "A1_vs_AugRidge_wins": "26/30"
+      },
+      "200": {
+        "n_enz": 30,
+        "S2b": 0.5216,
+        "A1": 0.5325,
+        "OrdRidge": 0.515,
+        "AugRidge": 0.5126,
+        "A1_minus_AugRidge": 0.0199,
+        "A1_vs_AugRidge_wins": "23/30"
+      }
+    }
+  }
+}

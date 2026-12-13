@@ -333,20 +333,26 @@ def recompute_actchip(root: Path, is_option_b: bool) -> dict:
             ord_tr = np.argsort(pos[tr_idx], kind="mergesort")
             half = tr_idx.size // 2
             thr_fit = float(np.percentile(y[tr_idx[ord_tr[:half]]], 25))
+            thr_ev_true = float(np.percentile(y[ev_idx], 25))
             cf = split_conformal_cov(
-                -sc_a1[tr_idx[ord_tr[:half]]], (y[tr_idx[ord_tr[:half]]] < thr).astype(int),
-                -sc_a1[tr_idx[ord_tr[half:]]], (y[tr_idx[ord_tr[half:]]] < thr).astype(int),
-                -sc_a1[ev_idx], (y[ev_idx] < thr).astype(int), alpha=0.10, q_method="inverted_cdf",
+                -sc_a1[tr_idx[ord_tr[:half]]], (y[tr_idx[ord_tr[:half]]] <= thr).astype(int),
+                -sc_a1[tr_idx[ord_tr[half:]]], (y[tr_idx[ord_tr[half:]]] <= thr).astype(int),
+                -sc_a1[ev_idx], (y[ev_idx] <= thr).astype(int), alpha=0.10, q_method="inverted_cdf",
             )
             cf_fitq25 = split_conformal_cov(
-                -sc_a1[tr_idx[ord_tr[:half]]], (y[tr_idx[ord_tr[:half]]] < thr_fit).astype(int),
-                -sc_a1[tr_idx[ord_tr[half:]]], (y[tr_idx[ord_tr[half:]]] < thr_fit).astype(int),
-                -sc_a1[ev_idx], (y[ev_idx] < thr_fit).astype(int), alpha=0.10, q_method="inverted_cdf",
+                -sc_a1[tr_idx[ord_tr[:half]]], (y[tr_idx[ord_tr[:half]]] <= thr_fit).astype(int),
+                -sc_a1[tr_idx[ord_tr[half:]]], (y[tr_idx[ord_tr[half:]]] <= thr_fit).astype(int),
+                -sc_a1[ev_idx], (y[ev_idx] <= thr_fit).astype(int), alpha=0.10, q_method="inverted_cdf",
+            )
+            cf_evtrue = split_conformal_cov(
+                -sc_a1[tr_idx[ord_tr[:half]]], (y[tr_idx[ord_tr[:half]]] <= thr_fit).astype(int),
+                -sc_a1[tr_idx[ord_tr[half:]]], (y[tr_idx[ord_tr[half:]]] <= thr_fit).astype(int),
+                -sc_a1[ev_idx], (y[ev_idx] <= thr_ev_true).astype(int), alpha=0.10, q_method="inverted_cdf",
             )
             cf_cons = split_conformal_cov(
-                -sc_a1_cons[tr_idx[ord_tr[:half]]], (y[tr_idx[ord_tr[:half]]] < thr).astype(int),
-                -sc_a1_cons[tr_idx[ord_tr[half:]]], (y[tr_idx[ord_tr[half:]]] < thr).astype(int),
-                -sc_a1_cons[ev_idx], (y[ev_idx] < thr).astype(int), alpha=0.10, q_method="inverted_cdf",
+                -sc_a1_cons[tr_idx[ord_tr[:half]]], (y[tr_idx[ord_tr[:half]]] <= thr).astype(int),
+                -sc_a1_cons[tr_idx[ord_tr[half:]]], (y[tr_idx[ord_tr[half:]]] <= thr).astype(int),
+                -sc_a1_cons[ev_idx], (y[ev_idx] <= thr).astype(int), alpha=0.10, q_method="inverted_cdf",
             )
             enz_res[assay] = {
                 "cohort": cohort, "A1": spearman(sc_a1[ev_idx], y[ev_idx]),
@@ -355,6 +361,7 @@ def recompute_actchip(root: Path, is_option_b: bool) -> dict:
                 "Borda_0L": spearman(sc_bd[ev_idx], y[ev_idx]),
                 "cf": cf,
                 "cf_fitq25": cf_fitq25,
+                "cf_evtrue": cf_evtrue,
                 "cf_cons": cf_cons,
             }
 
@@ -364,6 +371,7 @@ def recompute_actchip(root: Path, is_option_b: bool) -> dict:
     for cname, vals in [("PG20", pg20_vals), ("PG30", pg30_vals)]:
         cfs = [v["cf"] for v in vals if v["cf"] is not None]
         cfs_fq = [v["cf_fitq25"] for v in vals if v["cf_fitq25"] is not None]
+        cfs_et = [v["cf_evtrue"] for v in vals if v["cf_evtrue"] is not None]
         cfs_c = [v["cf_cons"] for v in vals if v["cf_cons"] is not None]
         tot_ev = sum(c["n_ev"] for c in cfs)
         tot_cov = sum(c["n_covered"] for c in cfs)
@@ -389,6 +397,9 @@ def recompute_actchip(root: Path, is_option_b: bool) -> dict:
             "Conformal_LoF_FitOnlyQ25_InvCDF_groups": len(cfs_fq),
             "Conformal_LoF_FitOnlyQ25_InvCDF_cov": round(float(np.mean([c["coverage"] for c in cfs_fq])), 6),
             "Conformal_LoF_FitOnlyQ25_InvCDF_pooled_cov": round(float(sum(c["n_covered"] for c in cfs_fq) / sum(c["n_ev"] for c in cfs_fq)), 6),
+            "Conformal_LoF_TrueEvalQ25_InvCDF_groups": len(cfs_et),
+            "Conformal_LoF_TrueEvalQ25_InvCDF_cov": round(float(np.mean([c["coverage"] for c in cfs_et])), 6),
+            "Conformal_LoF_TrueEvalQ25_InvCDF_pooled_cov": round(float(sum(c["n_covered"] for c in cfs_et) / sum(c["n_ev"] for c in cfs_et)), 6),
         }
     if not is_option_b:
         assert abs(out["PG20"]["A1_mean"] - 0.520936) < 1e-5, out["PG20"]
@@ -1217,10 +1228,10 @@ def main():
     if args.mode == "summary-check":
         run_summary_check(root, edition)
         return
-    print(f"=== ACS Synthetic Biology Tier-2 Clean-Room Recomputation ({edition}, v2.2.0) ===", flush=True)
+    print(f"=== ACS Synthetic Biology Tier-2 Clean-Room Recomputation ({edition}, v2.2.2) ===", flush=True)
 
     res = {
-        "package_version": "v2.2.0",
+        "package_version": "v2.2.2",
         "edition": edition,
         "actchip": recompute_actchip(root, is_option_b),
         "stabchip": recompute_stabchip(root, is_option_b),

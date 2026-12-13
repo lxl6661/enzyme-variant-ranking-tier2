@@ -268,8 +268,8 @@ def main():
         ord_tr = np.argsort(pos_tr, kind="mergesort")
         half = tr_idx.size // 2
         thr_fit = float(np.percentile(y_tr[ord_tr[:half]], 25))
-        y_fit = (y_tr[ord_tr[:half]] < thr_fit).astype(int)
-        y_cal = (y_tr[ord_tr[half:]] < thr_fit).astype(int)
+        y_fit = (y_tr[ord_tr[:half]] <= thr_fit).astype(int)
+        y_cal = (y_tr[ord_tr[half:]] <= thr_fit).astype(int)
         if len(np.unique(y_fit)) == 2 and len(np.unique(y_cal)) == 2:
             clf = LogisticRegression(C=1.0, solver="lbfgs", max_iter=500)
             clf.fit((-sc_a1[tr_idx[ord_tr[:half]]]).reshape(-1, 1), y_fit)
