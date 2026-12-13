@@ -1,14 +1,14 @@
-# Two-Stage Calibration and Routing of Pretrained Predictors for Multi-Trait Enzyme Variant Prioritization: Tier-2a Clean-Room Reproducibility Package (NC-Excluded Open-Source Archive, v2.2.0)
+# Two-Stage Calibration and Routing of Pretrained Predictors for Multi-Trait Enzyme Variant Prioritization: Tier-2a Clean-Room Reproducibility Package (NC-Excluded Open-Source Archive, v2.2.1)
 
 ## 1. Scope and Three-Tier Reproducibility Boundary
-- **Single-Archive Submission Policy**: **ONLY** this NC-Excluded Open-Source Tier 2a Archive (`ACSSynthBiol_Supporting_Info_Review_Only_Permissive_Tier2.zip`, `v2.2.0`) is supplied for peer review and public release. `Tier 2b` (non-commercial precomputed outputs: `ESM-C`, `ESM-3`, `ProtSSN`, `Proust` [PolyForm Noncommercial 1.0.0], `DeltaCata-DB`, plus `ThermoFusion` [MIT code / CC-BY-4.0 weights] withheld from leak-free stability ensembles due to ProThermDB/FireProtDB overlap) is **WITHHELD / NOT SUPPLIED**.
+- **Single-Archive Submission Policy**: **ONLY** this NC-Excluded Open-Source Tier 2a Archive (`ACSSynthBiol_Supporting_Info_Review_Only_Permissive_Tier2.zip`, `v2.2.1`) is supplied for peer review and public release. `Tier 2b` (non-commercial precomputed outputs: `ESM-C`, `ESM-3`, `ProtSSN`, `Proust` [PolyForm Noncommercial 1.0.0], `DeltaCata-DB`, plus `ThermoFusion` [MIT code / CC-BY-4.0 weights] withheld from leak-free stability ensembles due to ProThermDB/FireProtDB overlap) is **WITHHELD / NOT SUPPLIED**.
 - **Tier 2a (NC-Excluded Per-Variant CPU Recomputation, this archive)**: `recompute_all_tier2.py` recomputes NC-excluded reduced-input benchmarks exclusively from staged open-source per-variant CSV/TSV inputs under `./data/` with zero NC routes, zero `Proust` cells, zero precomputed NC-derived composite columns, and clean `Perm3` (`ThermoMPNN + ThermoMPNN-D + RaSP`) Pareto coordinates for `YJD229` and `HabA` (`Mode I 30/110 vs. 28/110`, `0.2727`; `PG30 = 0.5318`; strict leak-free `PTMUL-D 536 = 0.5544` / `362 = 0.5829`, `M1261 dedup 1,005 = 0.4807`; `HaTA C2 homodimer LOCO = 11/12`, `AUC = 0.9259`; 5-round closed-loop active learning scripts & tables under `active_learning_repro/`).
-- **Tier 1 (Full-Input Summary & Structural Verification)**: Full-input headline comparisons involving withheld non-commercial predictors (`Mode I 37/110 vs. 30/110`, `0.3364`, `BH q = 0.0577`, exact `Wilcoxon P = 0.1875`) are verified via locked summary tables (`Table S10` and `Source_Data_All_Figures.xlsx`). `run_all_cleanroom_checks.py --mode summary-check` audits four core summary ledgers in place.
+- **Tier 1 (Full-Input Summary & Structural Verification)**: Full-input headline comparisons involving withheld non-commercial predictors (`Mode I 37/110 vs. 30/110`, `0.3364`, `BH q = 0.0577`, exact `Wilcoxon P = 0.1875`) are documented in locked summary tables (`Table S10` and `Source_Data_All_Figures.xlsx`) and are not independently recomputable from the public archive. `run_all_cleanroom_checks.py --mode summary-check` audits four core summary ledgers in place.
 - **Public Fold-Type I Transaminase Validation (`HaTA`, `UniProt A0A5J6NA45`, `n = 12`)**: Complete unredacted 12-variant experimental dataset (`N = 3`, `5 g DCW/L`, `20% DMSO v/v`, `0.1% v/v diethylamine [DEA]` on `Chiralcel OX-3`), modeled as an unminimized AlphaFold DB v6 `C2` homodimer superposed onto `PDB 7YPN` (`CA RMSD = 0.77 A`, `mean CA confidence = 96.8`, `BSA = 5,459.7 A^2`/subunit, `335.0 A^3` cavity, 24 inter-chain heavy / 4 backbone clashes < 2.2 A disclosed; docked `1-acetonaphthone` clash-free >= 3.04 A).
 - **Tier 3 (From-Model-Weights Inference)**: Upstream raw model checkpoints and MSAs (>6 GiB) are excluded.
 
-## 2. Archival Repository Status (`v2.2.0` GitHub Release; Standalone Zenodo DOI Pending)
-- **Public GitHub Code & Data Repository**: https://github.com/lxl6661/enzyme-variant-ranking-tier2 (synchronized to `v2.2.0` NC-excluded open-source archive upon submission; standalone Zenodo DOI pending acceptance).
+## 2. Archival Repository Status (`v2.2.1` GitHub Release; Standalone Zenodo DOI Pending)
+- **Public GitHub Code & Data Repository**: https://github.com/lxl6661/enzyme-variant-ranking-tier2 (synchronized to `v2.2.1` NC-excluded open-source archive upon submission; standalone Zenodo DOI pending acceptance).
 
 ## 3. Authors, Affiliation, and Funding
 - **Authors**: Heng Tang, Xiao-Long Li, Jia-Meng Su, Jia-Dong Yu, Rui-Hua Chen, Feng Cheng, Ya-Ping Xue*, and Yu-Guo Zheng (State Key Laboratory of Green Chemical Synthesis and Conversion, College of Biotechnology and Bioengineering, Zhejiang University of Technology, 18 Chaowang Road, Hangzhou 310014, P. R. China; corresponding author: Prof. Ya-Ping Xue, xyp@zjut.edu.cn, ORCID 0000-0003-0370-2502)
@@ -22,7 +22,7 @@ python -B run_all_cleanroom_checks.py --mode full-recompute
 python -B run_all_cleanroom_checks.py --mode summary-check
 ```
 
-## 5. Additional Standalone Verification Modules (v2.2.0)
+## 5. Additional Standalone Verification Modules (v2.2.1)
 - `stage1_workflow/`: Hardened new-enzyme preprocessing, verified model registry (`stage1_model_registry.tsv` with live upstream URLs, `Proust` skipped under NC policy, `CatOpt --task tm` [`SizheQiu/CatOpt`], and `mckcat_local` 10-checkpoint disclosure), and L1/L2/L4 + NC-governed `stage2_rank_new_enzyme.py` with runnable demo.
 - `venusmuthub_pipeline/`: Controlled **7-arm** NC-excluded open-source 3D chiral feature extraction and 5-fold anchor-grouped CV.
 - `active_learning_repro/`: 5-round closed-loop active-learning scripts and verified Perm-11 / Full-14 TSVs.

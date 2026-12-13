@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Verify ACS Synthetic Biology Tier-2 Reproducibility Package (v2.2.0, HaTA A0A5J6NA45) hygiene, license gate & SHA-256 manifest."""
+"""Verify ACS Synthetic Biology Tier-2 Reproducibility Package (v2.2.1, HaTA A0A5J6NA45) hygiene, license gate & SHA-256 manifest."""
 from __future__ import annotations
 
 import sys
@@ -38,11 +38,26 @@ NC_COMPOSITE_COL_EXACT = {
     "score_LowN_GroupKFold_Route16", "score_LowN_GroupKFold_F5Routes5",
     "slotA_0L_Pure4Fam", "slotB_0L_StabChipF5", "slotB_0L_StabChipF5_5r",
     "slotB_CoreThermo5_0L", "slotB_CoreThermo5_PT", "slotB_StabChip13_PT",
-    "S_stab_CoreThermo5_pct", "chip_Ext18_5Fam_0L", "ours_ActChip_5Fam_NoMSA_0L",
+    "S_stab_CoreThermo5_pct", "S_stab_CoreThermo5_z", "additive_slotB_CoreThermo5",
+    "chip_Ext18_5Fam_0L", "ours_ActChip_5Fam_NoMSA_0L",
+    "fam_F1_seq", "fam_F2_retr", "fam_F3_evol", "fam_F4_struct", "fam_F5_stab", "fam_F5_stab_5r",
+    "family_F1_seq", "family_F2_retr", "family_F3_evol", "family_F4_struct", "family_F5_stab",
+    "family_F7_kin_CataPro_MCKcat", "chip_S2b_14L3_0L", "chip_S3_5Fam_0L", "chip_Pure4Fam_0L",
+    "chip_Borda_5Fam_0L", "chip_Kish_0L", "chip_ActChip_Pure4Fam_5FoldGroupOOF", "chip_ActChip_5Fam_5FoldGroupOOF",
+    "slotA_Cal_Pure4Fam", "slotA_Cal_Pure4Fam_plus_CataPro", "slotA_Cal_Pure4Fam_Ridge",
+    "pareto_layer_0L", "pareto_layer_cal", "S_act_cal_pct", "S_act_cal_z",
+    "slotB_Old3_0L", "slotB_CoreThermo4_0L", "score_F5_0L",
+    "SlotA_0L_Pure4Fam", "SlotA_Cal_Pure4Fam_Shrinkage_OOF5", "SlotA_Cal_Pure4Fam_plus_CataPro_OOF5",
+    "SlotA_Cal_Pure4Fam_Ridge_OOF5", "SlotA_Cal_16Route_SSM_Ridge_OOF5",
+    "SlotA_Cal_Pure4Fam_Shrinkage_LOSO", "SlotA_Cal_Pure4Fam_Ridge_LOSO", "SlotA_Cal_16Route_SSM_Ridge_LOSO",
+    "additive_slotA_0L", "additive_slotA_Cal",
+    "oof_M1_PLM_Stab_7routes", "oof_M2_Plus_3D_Shells", "oof_M3_Plus_3D_Chiral_Dipole", "oof_M3_Only_3D_Chiral",
+    "S_A_M1_PLM_Stab_7routes_oof", "S_B_M1_PLM_Stab_7routes_oof", "S_sel_M1_PLM_Stab_7routes_oof",
 }
 WIDE_PER_VARIANT_PATTERNS = (
     "_wide", "_standardized", "_oof_table", "_pareto_coords",
     "ptmuld_", "m1261_", "s669_common_cohort", "pethydb_dtm_275", "esta_t50_2172", "p2_wide_",
+    "prospective_n14", "prospective_n31", "10pts_thermal", "labeled16_multi", "venus3b_",
 )
 SKIP_DIRS = {"out_recomputed", "__pycache__", ".git"}
 BINARY_EXTS = {".png", ".pdf", ".pyc", ".jpg", ".jpeg", ".tif", ".tiff", ".zip", ".gz"}
@@ -164,7 +179,7 @@ def main() -> int:
     assert not nc_comp_cols, f"NC-excluded Tier-2a precomputed NC-derived composite columns: {nc_comp_cols[:10]}"
 
     ed = "NC_Excluded_OpenSource_Tier2a" if is_opt_b else "OptionA_Full"
-    print(f"[PRIVACY_AND_MANIFEST_PASS] {ed} (v2.2.0): checked={checked} text files, sha256_verified={len(rows)}/{len(rows)}, CJK=0, paths=0, public_HaTA_A0A5J6NA45=True, nc_leaks=0, proust_leaks=0, nc_composite_leaks=0")
+    print(f"[PRIVACY_AND_MANIFEST_PASS] {ed} (v2.2.1): checked={checked} text files, sha256_verified={len(rows)}/{len(rows)}, CJK=0, paths=0, public_HaTA_A0A5J6NA45=True, nc_leaks=0, proust_leaks=0, nc_composite_leaks=0")
     return 0
 
 

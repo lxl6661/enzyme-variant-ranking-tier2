@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Standalone CPU-only Tier-2 reconstruction of Figure 8 and Figure S14 quantitative panels (v2.1.0, HaTA A0A5J6NA45).
+"""Standalone CPU-only Tier-2 reconstruction of Figure 7 (legacy filename retained) and Figure S14 quantitative panels (v2.2.1, HaTA A0A5J6NA45).
 
 Reads exclusively from staged TSV files under ./data/ and outputs vector PDFs under out_recomputed/figures/.
 """
@@ -62,21 +62,32 @@ def build_panels(root: Path, edition: str, out_dir: Path, save_png: bool, dpi: i
 
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Figure 8 quantitative panels
+    # 1. Figure 7 quantitative panels (strictly open-source Perm4 Slot A vs Perm3 Slot B)
     fig, axes = plt.subplots(2, 2, figsize=(12.2, 8.6), layout="constrained")
     fig.get_layout_engine().set(w_pad=0.14, h_pad=0.14, wspace=0.08, hspace=0.08)
     ax_a, ax_b, ax_c, ax_d = axes.flat
-    if "S_stab_CoreThermo5_pct" in haba_full.columns:
-        stab_x = haba_full["S_stab_CoreThermo5_pct"].to_numpy(dtype=float)
-        stab_lbl = "CoreThermo5 stability percentile (%)"
+    def _z(v: np.ndarray) -> np.ndarray:
+        v = np.asarray(v, dtype=float)
+        sd = float(np.nanstd(v))
+        return (v - float(np.nanmean(v))) / (sd if sd > 1e-12 else 1.0)
+    if "S_stab_perm3_pct" in haba_full.columns:
+        stab_x = haba_full["S_stab_perm3_pct"].to_numpy(dtype=float)
     else:
-        ct4 = np.nanmean(haba_full[["z_thermompnn", "z_thermompnn_d", "z_rasp", "z_janusddg"]].to_numpy(dtype=float), axis=1)
-        stab_x = 100.0 * rankdata(ct4, method="average") / float(len(ct4))
-        stab_lbl = "CoreThermo4 (NC-excluded) stability percentile (%)"
-    ax_a.scatter(stab_x, haba_full["S_act_cal_pct"], s=10, color="#64748B", alpha=0.6)
-    ax_a.set_title("a | HabA Homology Model 2D Pareto (n = 2,565)", loc="left", fontsize=8.8, fontweight="bold", pad=6)
+        p3 = _z(np.nanmean(haba_full[["z_thermompnn", "z_thermompnn_d", "z_rasp"]].to_numpy(dtype=float), axis=1))
+        stab_x = 100.0 * rankdata(p3, method="average") / float(len(p3))
+    stab_lbl = "Perm3 (ThermoMPNN + ThermoMPNN-D + RaSP) stability percentile (%)"
+    if "S_act_perm4_pct" in haba_full.columns:
+        act_y = haba_full["S_act_perm4_pct"].to_numpy(dtype=float)
+    else:
+        f1 = _z(np.nanmean(haba_full[["z_esm_zeroshot_esm2", "z_esm_zeroshot_esm1v", "z_esm_zeroshot_esm1b"]].to_numpy(dtype=float), axis=1))
+        f2 = _z(np.nanmean(haba_full[["z_tranception", "z_tranception_retrieval"]].to_numpy(dtype=float), axis=1))
+        f3 = _z(haba_full["z_gemme"].to_numpy(dtype=float))
+        f4 = _z(haba_full["z_saprot"].to_numpy(dtype=float))
+        act_y = 100.0 * rankdata(_z(np.nanmean(np.column_stack([f1, f2, f3, f4]), axis=1)), method="average") / float(len(f1))
+    ax_a.scatter(stab_x, act_y, s=10, color="#64748B", alpha=0.6)
+    ax_a.set_title("a | HabA Homology Model 2D Pareto (n = 2,565, Perm4 vs Perm3)", loc="left", fontsize=8.8, fontweight="bold", pad=6)
     ax_a.set_xlabel(stab_lbl)
-    ax_a.set_ylabel("Calibrated Slot A activity percentile (%)")
+    ax_a.set_ylabel("Open-source Perm4 Slot A activity percentile (%)")
 
     ax_b.axhline(0.0, ls="--", color="#475569")
     ax_b.scatter(hata12["conversion_pct"], y_ee, c=np.where(y_ee > 0, "#A63636", "#1F3859"), s=48)
@@ -108,10 +119,10 @@ def build_panels(root: Path, edition: str, out_dir: Path, save_png: bool, dpi: i
     ax_d.set_title("d | HaTA 3D C2 Homodimer LOCO (11/12, 3/3 R)", loc="left", fontsize=8.8, fontweight="bold", pad=6)
     ax_d.set_xlabel("Measured R-ee (%)")
     ax_d.set_ylabel("Post-hoc 5-feature LOCO score")
-    fig.suptitle(f"Tier-2 Quantitative Panel Reconstruction for Figure 8 ({edition}, v2.2.0)", fontsize=10.5, fontweight="bold")
-    fig.savefig(out_dir / "Figure_8_Quantitative_Panels.pdf", format="pdf")
+    fig.suptitle(f"Tier-2 Quantitative Panel Reconstruction for Figure 7 ({edition}, v2.2.1)", fontsize=10.5, fontweight="bold")
+    fig.savefig(out_dir / "Figure_7_Quantitative_Panels.pdf", format="pdf")
     if save_png:
-        fig.savefig(out_dir / "Figure_8_Quantitative_Panels.png", format="png", dpi=dpi)
+        fig.savefig(out_dir / "Figure_7_Quantitative_Panels.png", format="png", dpi=dpi)
     plt.close(fig)
 
     # 2. Figure S14 quantitative panels
@@ -149,7 +160,7 @@ def build_panels(root: Path, edition: str, out_dir: Path, save_png: bool, dpi: i
     s_d.legend(fontsize=7.0)
     s_d.set_title("d | Monomer vs C2 Homodimer LOCO Rescue (n = 12)", loc="left", fontsize=8.8, fontweight="bold", pad=6)
     s_d.set_xlabel("Post-hoc 5-feature LOCO score")
-    fig2.suptitle(f"Tier-2 Quantitative Panel Reconstruction for Figure S14 ({edition}, v2.2.0)", fontsize=10.5, fontweight="bold")
+    fig2.suptitle(f"Tier-2 Quantitative Panel Reconstruction for Figure S14 ({edition}, v2.2.1)", fontsize=10.5, fontweight="bold")
     fig2.savefig(out_dir / "Figure_S14_Quantitative_Panels.pdf", format="pdf")
     if save_png:
         fig2.savefig(out_dir / "Figure_S14_Quantitative_Panels.png", format="png", dpi=dpi)

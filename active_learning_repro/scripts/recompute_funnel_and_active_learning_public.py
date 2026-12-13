@@ -729,11 +729,17 @@ def run_within_site_and_bias_audit(data_dir: Path, cache: dict, assays: list[str
 
 
 def main() -> None:
+    repo_root = PKG_DIR.parent.parent
+    default_data_dir = (PKG_DIR / "data") if (PKG_DIR / "data").is_dir() else (repo_root / "data" / "pg20")
+    has_nc = (default_data_dir / "l3_route_scores").is_dir() and any((default_data_dir / "l3_route_scores").glob("*esmc_zeroshot*"))
+    default_mode = "full" if has_nc else "permissive-11"
+    default_out_json = repo_root / "out_recomputed" / "al_perm11" / "recomputed_funnel_active_learning_report.json"
+
     p = argparse.ArgumentParser(description="Clean-room Tier-2 Funnel, Within-Site & Active-Learning Audit")
-    p.add_argument("--data-dir", type=Path, default=PKG_DIR / "data")
-    p.add_argument("--mode", choices=["full", "permissive-11"], default="full")
+    p.add_argument("--data-dir", type=Path, default=default_data_dir)
+    p.add_argument("--mode", choices=["full", "permissive-11"], default=default_mode)
     p.add_argument("--out-dir", type=Path, default=None, help="Directory to write recomputed_funnel_active_learning_report.json")
-    p.add_argument("--out-json", type=Path, default=PKG_DIR / "logs" / "recomputed_funnel_active_learning_report.json")
+    p.add_argument("--out-json", type=Path, default=default_out_json)
     args = p.parse_args()
     out_json = (args.out_dir / "recomputed_funnel_active_learning_report.json") if args.out_dir is not None else args.out_json
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Single-command clean-room verification entrypoint for ACS Synthetic Biology Tier-2 Archive (OptionB, v2.1.0)."""
+"""Single-command clean-room verification entrypoint for ACS Synthetic Biology Tier-2 Archive (NC-Excluded Tier 2a, v2.2.1)."""
 from __future__ import annotations
 
 import argparse
@@ -57,7 +57,7 @@ def main() -> int:
     if proc.returncode != 0:
       return proc.returncode
   if args.mode == "full-recompute":
-    for fig_name in ("Figure_8_Quantitative_Panels.pdf", "Figure_S14_Quantitative_Panels.pdf"):
+    for fig_name in ("Figure_7_Quantitative_Panels.pdf", "Figure_S14_Quantitative_Panels.pdf"):
       fig_path = root / "out_recomputed" / "figures" / fig_name
       if not fig_path.is_file() or fig_path.stat().st_size <= 0:
         print(f"[MISSING_FIGURE_OUTPUT] {fig_path}", file=sys.stderr)

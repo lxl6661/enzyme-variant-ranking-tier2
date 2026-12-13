@@ -1,8 +1,8 @@
-# Clean-Room Release & External Access Status (NC-Excluded Tier 2a, v2.2.0)
+# Clean-Room Release & External Access Status (NC-Excluded Tier 2a, v2.2.1)
 
-- **Supplied Archive Scope**: **ONLY** this NC-Excluded Open-Source Tier 2a Archive (`v2.2.0`) is supplied for peer review and public release; `Tier 2b` is **WITHHELD / NOT SUPPLIED**.
-- **Local Clean-Room Verification (`v2.2.0`)**: **PASS** (`verify_package_hygiene.py` `rc=0`, `run_all_cleanroom_checks.py --mode full-recompute` `rc=0`, `run_all_cleanroom_checks.py --mode summary-check` `rc=0`, `stage1_workflow/stage2_rank_new_enzyme.py` demo `rc=0`, `venusmuthub_run_cv_ablation.py --edition permissive` `rc=0`).
-- **External Reviewer Access**: Prepared for ACS Paragon Plus upload (`Supporting Information for Review Only`) and synchronized to `https://github.com/lxl6661/enzyme-variant-ranking-tier2/releases/tag/v2.2.0` (standalone Zenodo archival DOI pending acceptance).
+- **Supplied Archive Scope**: **ONLY** this NC-Excluded Open-Source Tier 2a Archive (`v2.2.1`) is supplied for peer review and public release; `Tier 2b` is **WITHHELD / NOT SUPPLIED**.
+- **Local Clean-Room Verification (`v2.2.1`)**: **PASS** (`verify_package_hygiene.py` `rc=0`, `run_all_cleanroom_checks.py --mode full-recompute` `rc=0`, `run_all_cleanroom_checks.py --mode summary-check` `rc=0`, `stage1_workflow/stage2_rank_new_enzyme.py` demo `rc=0`, `venusmuthub_run_cv_ablation.py --edition permissive` `rc=0`).
+- **External Reviewer Access**: Prepared for ACS Paragon Plus upload (`Supporting Information for Review Only`) and synchronized to `https://github.com/lxl6661/enzyme-variant-ranking-tier2/releases/tag/v2.2.1` (standalone Zenodo archival DOI pending acceptance).
 
 | Asset Scope | Reproducibility Tier | Package Status | Key Verified Metric |
 |---|---|---|---|

@@ -723,9 +723,6 @@ def recompute_mode1_and_peel(root: Path, is_option_b: bool) -> dict:
     yjd_ca = pd.read_csv(root / "data" / "gap_f" / "yjd229_ca_coords.tsv", sep="\t")
     ca_map = {int(r["pos"]): np.array([r["x"], r["y"], r["z"]], dtype=np.float64) for _, r in yjd_ca.iterrows()}
 
-    l12 = yjd_full[yjd_full["pareto_layer_cal"] <= 2]
-    h192_locked = int((l12["pos"] == 192).sum())
-
     def _live_pure4_slot_a(df_w):
         f1 = zscore(np.nanmean(df_w[["z_esm_zeroshot_esm2", "z_esm_zeroshot_esm1v", "z_esm_zeroshot_esm1b"]].to_numpy(dtype=np.float64), axis=1))
         f2 = zscore(np.nanmean(df_w[["z_tranception", "z_tranception_retrieval"]].to_numpy(dtype=np.float64), axis=1))
@@ -733,14 +730,24 @@ def recompute_mode1_and_peel(root: Path, is_option_b: bool) -> dict:
         f4 = zscore(df_w["z_saprot"].to_numpy(dtype=np.float64))
         return zscore(np.nanmean(np.column_stack([f1, f2, f3, f4]), axis=1))
 
+    def _live_perm4_pct(df_w):
+        sc_a = _live_pure4_slot_a(df_w)
+        return 100.0 * rankdata(sc_a, method="average") / float(len(sc_a))
+
     def _live_perm3_pct(df_w):
         sc_b = zscore(np.nanmean(df_w[["z_thermompnn", "z_thermompnn_d", "z_rasp"]].to_numpy(dtype=np.float64), axis=1))
         return 100.0 * rankdata(sc_b, method="average") / float(len(sc_b))
 
+    layer_col = "pareto_layer_perm3" if (is_option_b or "pareto_layer_cal" not in yjd_full.columns) else "pareto_layer_cal"
+    l12 = yjd_full[yjd_full[layer_col] <= 2]
+    h192_locked = int((l12["pos"] == 192).sum())
+
     df_ord = yjd_full.copy()
+    act_pct = df_ord["S_act_cal_pct"].to_numpy(dtype=np.float64) if ("S_act_cal_pct" in df_ord.columns and not is_option_b) else _live_perm4_pct(df_ord)
     stab_pct = df_ord["S_stab_CoreThermo5_pct"].to_numpy(dtype=np.float64) if ("S_stab_CoreThermo5_pct" in df_ord.columns and not is_option_b) else _live_perm3_pct(df_ord)
-    df_ord["cheb"] = np.maximum(1.0 - df_ord["S_act_cal_pct"] / 100.0, 1.0 - stab_pct / 100.0)
-    df_ord = df_ord.sort_values(["pareto_layer_cal", "cheb", "mutation"]).reset_index(drop=True)
+    df_ord["_act_pct_live"] = act_pct
+    df_ord["cheb"] = np.maximum(1.0 - act_pct / 100.0, 1.0 - stab_pct / 100.0)
+    df_ord = df_ord.sort_values([layer_col, "cheb", "mutation"]).reset_index(drop=True)
     picked, scnt = [], {}
     for _, row in df_ord.iterrows():
         p = int(row["pos"])
@@ -771,7 +778,7 @@ def recompute_mode1_and_peel(root: Path, is_option_b: bool) -> dict:
         "YJD229_OOF_SlotA_0L": round(spearman(_live_pure4_slot_a(yjd207) if is_option_b else yjd207["slotA_0L_Pure4Fam"].to_numpy(), yjd207["measured_activity_pct"].to_numpy()), 6),
         "YJD229_locked_L1L2_H192_count": h192_locked,
         "YJD229_SiteCap2_8A_Peel_H192_count": int((pdf["pos"] == 192).sum()),
-        "YJD229_SiteCap2_8A_Peel_mean_Sact": round(float(pdf["S_act_cal_pct"].mean()), 2),
+        "YJD229_SiteCap2_8A_Peel_mean_Sact": round(float(pdf["_act_pct_live"].mean()), 2),
     }
 
 
@@ -1077,6 +1084,9 @@ def recompute_gap_a_d_b_ddgnorm(root: Path, is_option_b: bool) -> dict:
     f1 = zscore(sp[f1c].mean(axis=1).to_numpy())
     anch_sp = zscore(0.50 * f5 + 0.20 * f4 + 0.10 * f1 + 0.10 * sp["z_tranception"].to_numpy() + 0.10 * sp["z_vespa"].to_numpy())
     sp_rho = spearman(anch_sp, sp["dTm"].to_numpy())
+    sp_perm3_cols = [c for c in ["z_thermompnn", "z_thermompnn_d", "z_rasp"] if c in sp.columns]
+    sp_perm3 = zscore(sp[sp_perm3_cols].mean(axis=1).to_numpy())
+    sp_perm3_rho = spearman(sp_perm3, sp["dTm"].to_numpy())
 
     # Gap D3: samgoldman97
     sg_am = pd.read_csv(root / "data" / "gap_d" / "samgoldman97_aminotransferase_wide.tsv", sep="\t")
@@ -1106,7 +1116,8 @@ def recompute_gap_a_d_b_ddgnorm(root: Path, is_option_b: bool) -> dict:
         "GapD_DAOx_10pair_Step1_SeqStruct_mean_rho": round(float(np.mean(s1_rhos)), 6),
         "GapD_DAOx_10pair_Step2_Plus3D_mean_rho": round(float(np.mean(s2_rhos)), 6),
         "GapD_DAOx_10pair_Step3_Plus3D_Kinetics_mean_rho": round(float(np.mean(s3_rhos)), 6),
-        "GapD_StableProt_Clean221_StabChip_rho": round(sp_rho, 6),
+        "GapD_StableProt_Clean221_Perm3_rho": round(sp_perm3_rho, 6),
+        "GapD_StableProt_Clean221_StabChip_Anchored4_rho": round(sp_rho, 6),
         "GapD_samgoldman97_aminotransferase_catapro_km_rho": round(sg_am_rho, 6),
         "GapB_ddgnorm_verified_sources": ver_ok,
     }
