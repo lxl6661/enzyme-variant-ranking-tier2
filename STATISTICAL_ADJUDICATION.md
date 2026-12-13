@@ -1,4 +1,4 @@
-# Statistical Adjudication & Methodological Boundaries (Permissive Tier 2a, v2.2.1)
+# Statistical Adjudication & Methodological Boundaries (Permissive Tier 2a, v2.2.3)
 
 1. **In-House Public-Sequence `HaTA` (`UniProt A0A5J6NA45`, `n = 12`) Quaternary Gating, `n_mut` Controls, and Context-Dependent Sign Epistasis**:
   - **AlphaFold DB v6 `C2` Homodimer Attribution**: `UniProt A0A5J6NA45` (*Hypericibacter adhaerens*, `459 aa`) has zero experimental RCSB PDB entries; all staged 3D coordinates derive from the official AlphaFold DB v6 monomer (`monomer mean CA pLDDT = 96.77 [96.8]`, monomer fold confidence rather than dimer-interface confidence; pocket gates `W64 = 98.6`, `F92 = 93.8`, `G234 = 97.5`, `K292 = 98.9`) Kabsch-superposed onto Fold-Type I `C2` homodimer template `PDB 7YPN` (`pocket-frame CA RMSD = 0.77 A`, archived Shrake-Rupley 1.4 A-probe interface `5,459.7 A^2/subunit` / `10,919.4 A^2` total) with clash-free docked `1-acetonaphthone` (`min pocket clearance = 3.04 A`).

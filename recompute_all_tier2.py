@@ -1228,10 +1228,10 @@ def main():
     if args.mode == "summary-check":
         run_summary_check(root, edition)
         return
-    print(f"=== ACS Synthetic Biology Tier-2 Clean-Room Recomputation ({edition}, v2.2.2) ===", flush=True)
+    print(f"=== ACS Synthetic Biology Tier-2 Clean-Room Recomputation ({edition}, v2.2.3) ===", flush=True)
 
     res = {
-        "package_version": "v2.2.2",
+        "package_version": "v2.2.3",
         "edition": edition,
         "actchip": recompute_actchip(root, is_option_b),
         "stabchip": recompute_stabchip(root, is_option_b),

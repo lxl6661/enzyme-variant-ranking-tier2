@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""PG30 20-Seed Outer Strict Position-Disjoint vs. Outer Random Learning Curve Sensitivity (v2.2.2)."""
+"""PG30 20-Seed Outer Strict Position-Disjoint vs. Outer Random Learning Curve Sensitivity (v2.2.3)."""
 from __future__ import annotations
 import sys
 sys.dont_write_bytecode = True
@@ -150,7 +150,7 @@ def main() -> int:
                 "A1_vs_AugRidge_wins": f"{wins}/{len(pe['A1'])}",
             }
             print(f"[{mode:18s}] N={N:3d}: {res[mode][str(N)]}")
-    out_path.write_text(json.dumps({"package_version": "v2.2.2", "pg30_learning_curves": res}, indent=2), encoding="utf-8")
+    out_path.write_text(json.dumps({"package_version": "v2.2.3", "pg30_learning_curves": res}, indent=2), encoding="utf-8")
     return 0
 
 if __name__ == "__main__":

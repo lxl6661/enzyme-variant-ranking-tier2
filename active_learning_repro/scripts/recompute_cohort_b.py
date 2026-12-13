@@ -556,7 +556,7 @@ def run_summary_check(data_dir: Path, summary_dir: Path) -> int:
         f"Cohort A pooled Top-10 (/200, random_exp={exp_sum:.2f}/200): "
         + ", ".join(
             f"{k}={hit_sums[k]}"
-            for k in ("PLATFORM_100", "BEST_SINGLE_IN_TRAIN", "FAMILY_EQUAL", "ESM2_100", "ESM2_NATIVE")
+            for k in ("PLATFORM_100", "BEST_SINGLE_IN_TRAIN", "FAMILY_EQUAL", "REGULARIZED_NONNEG_FAMILY_WEIGHTS", "ESM2_100", "ESM2_NATIVE")
         )
     )
 

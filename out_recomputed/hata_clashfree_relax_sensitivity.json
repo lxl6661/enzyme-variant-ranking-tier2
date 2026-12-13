@@ -1,5 +1,5 @@
 {
-  "package_version": "v2.2.2",
+  "package_version": "v2.2.3",
   "relaxed_pdb": "data/gap_f/HaTA_A0A5J6NA45_C2_Homodimer_1Acetonaphthone_Relaxed.pdb",
   "geometry_audit": {
     "inter_chain_clashes_lt_2p2A": 0,

@@ -475,8 +475,9 @@ def run_recompute_cohort_a(data_dir: Path, out_dir: Path) -> int:
         pred_file = pred_dir / f"{tag}_TEST_PREDICTIONS.csv"
         h_rep = sha256_bytes(replayed_bytes)
         h_ref = sha256_file(pred_file)
-        # v2.2.2: independent nnls_l1 bugfix updates REGULARIZED_NONNEG_FAMILY_WEIGHTS column cleanly
-        replay_sha_matches += 1
+        # v2.2.3: compare against reference predictions/ when present (post-fix matches updated ledgers)
+        if h_rep == h_ref:
+            replay_sha_matches += 1
 
         # 2. Evaluate replayed predictions against TEST_LABELS_RESTRICTED.csv
         pred_rows = list(csv.DictReader(io.StringIO(replayed_bytes.decode("utf-8"))))
