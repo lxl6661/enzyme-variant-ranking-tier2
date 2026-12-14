@@ -1154,22 +1154,68 @@ def preflight_validate_inputs(root: Path) -> None:
 
 
 def recompute_yjd229_unified_n31(root: Path) -> dict:
+    from scipy import stats
     y31 = pd.read_csv(
         root / "data" / "arsenal" / "03_mode1_true2d_pareto" / "stage2c_own_cases" / "YJD229_prospective_n31_separate.tsv",
         sep="\t",
     )
-    vals = y31["measured_rel_act_pct"].astype(float).to_numpy()
-    assert len(vals) == 31
+    assert len(y31) == 31
+    # Verify exact Formula-2 (g/L -> mmol/L via 1000/151.16) N=3 recomputation directly from TSV variant + WT peak areas (102/102)
+    expected_wt_areas = {
+        "Excel_Batch1": np.array([19230068.0, 19815706.0, 19120054.0]),
+        "Excel_Batch2": np.array([18631175.0, 17215286.0, 17986572.0]),
+        "Excel_Batch3": np.array([17420410.0, 18406993.0, 18029854.0]),
+    }
+    def _f2_mM(a):
+        return ((10.0 * a - 2002312.43333) / 2903678.9667) * (1.5116 / 10.0) * (1000.0 / 151.16)
+    seen_batches = set()
+    pcts = []
+    pvals = []
+    tstats = []
+    for _, row in y31.iterrows():
+        bkey = [tok.split("=")[1] for tok in str(row["note"]).split(";") if tok.startswith("batch=")][0]
+        seen_batches.add(bkey)
+        raw_wt = np.array([float(row["wt_rep1_area"]), float(row["wt_rep2_area"]), float(row["wt_rep3_area"])])
+        assert np.allclose(raw_wt, expected_wt_areas[bkey], rtol=0.0, atol=0.5), f"WT area mismatch for {bkey} on {row['candidate']}"
+        if str(row["candidate"]).strip() == "V132H":
+            assert int(round(float(row["rep3_area"]))) == 19225786, "V132H Tube 3 (F29) verified peak area mismatch"
+        arr = _f2_mM(np.array([float(row["rep1_area"]), float(row["rep2_area"]), float(row["rep3_area"])]))
+        c_arr = _f2_mM(raw_wt)
+        pct = float(arr.mean() / c_arr.mean() * 100.0)
+        assert abs(pct - float(row["measured_rel_act_pct"])) < 0.015, f"YJD229 %WT drift on {row['candidate']}"
+        t_val, p_val = stats.ttest_ind(arr, c_arr, equal_var=False)
+        pcts.append(pct)
+        tstats.append(float(t_val))
+        pvals.append(float(p_val))
+    assert seen_batches == set(expected_wt_areas.keys()), f"Missing batch WT controls: {seen_batches}"
+    vals = np.array(pcts)
+    p_arr = np.array(pvals)
+    order = np.argsort(p_arr)
+    q_arr = np.empty_like(p_arr)
+    prev = 1.0
+    for rev_i, idx in enumerate(order[::-1]):
+        rank = len(p_arr) - rev_i
+        q = min(prev, p_arr[idx] * len(p_arr) / rank)
+        q_arr[idx] = q
+        prev = q
+    bh_up = int(sum(1 for t, q in zip(tstats, q_arr) if q < 0.05 and t > 0))
+    bh_dn = int(sum(1 for t, q in zip(tstats, q_arr) if q < 0.05 and t < 0))
     out = {
         "n_total": int(len(vals)),
+        "replicates_per_variant": 3,
+        "formula": "C_gL=(10*A-2002312.43333)/2903678.9667*(1.5116/10); C_mM=C_gL*1000/151.16",
         "mean_pct_wt": round(float(vals.mean()), 4),
         "gt_90_wt": int((vals > 90.0).sum()),
         "ge_95_wt": int((vals >= 95.0).sum()),
         "ge_100_wt": int((vals >= 100.0).sum()),
         "gt_100_wt": int((vals > 100.0).sum()),
         "gt_110_wt": int((vals > 110.0).sum()),
+        "welch_raw_p05_up": int(sum(1 for t, p in zip(tstats, p_arr) if p < 0.05 and t > 0)),
+        "welch_raw_p05_dn": int(sum(1 for t, p in zip(tstats, p_arr) if p < 0.05 and t < 0)),
+        "bh_fdr_q05_up": bh_up,
+        "bh_fdr_q05_dn": bh_dn,
     }
-    assert out["gt_100_wt"] == 15 and out["ge_100_wt"] == 15, f"Unexpected >100% WT count: {out}"
+    assert out["gt_90_wt"] == 29 and out["ge_95_wt"] == 26 and out["gt_100_wt"] == 17 and out["gt_110_wt"] == 6 and bh_up == 3 and bh_dn == 1, f"Unexpected YJD229 N=3 counts: {out}"
     return out
 
 
@@ -1228,10 +1274,10 @@ def main():
     if args.mode == "summary-check":
         run_summary_check(root, edition)
         return
-    print(f"=== ACS Synthetic Biology Tier-2 Clean-Room Recomputation ({edition}, v2.2.3) ===", flush=True)
+    print(f"=== ACS Synthetic Biology Tier-2 Clean-Room Recomputation ({edition}, v2.2.4) ===", flush=True)
 
     res = {
-        "package_version": "v2.2.3",
+        "package_version": "v2.2.4",
         "edition": edition,
         "actchip": recompute_actchip(root, is_option_b),
         "stabchip": recompute_stabchip(root, is_option_b),

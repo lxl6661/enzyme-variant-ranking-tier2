@@ -1,6 +1,6 @@
 {
   "meta": {
-    "source": "Tier-2a v2.2.3 NC-excluded 11 routes",
+    "source": "Tier-2a v2.2.4 NC-excluded 11 routes",
     "arms": [
       "A1",
       "S2b",
@@ -14,7 +14,7 @@
       "outer_pos_disjoint_50_50"
     ],
     "n_seeds": 20,
-    "package_version": "v2.2.3",
+    "package_version": "v2.2.4",
     "signflip_p_method": "PG20 exact 2^20 sign-flip enumeration; PG30 200,000-draw Monte Carlo sign-flip"
   },
   "panels": {

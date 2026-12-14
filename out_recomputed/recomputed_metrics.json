@@ -1,5 +1,5 @@
 {
-  "package_version": "v2.2.3",
+  "package_version": "v2.2.4",
   "edition": "NC_Excluded_OpenSource_Tier2a",
   "actchip": {
     "PG20": {
@@ -306,11 +306,17 @@
   },
   "yjd229_unified_n31": {
     "n_total": 31,
-    "mean_pct_wt": 101.8277,
-    "gt_90_wt": 30,
-    "ge_95_wt": 24,
-    "ge_100_wt": 15,
-    "gt_100_wt": 15,
-    "gt_110_wt": 6
+    "replicates_per_variant": 3,
+    "formula": "C_gL=(10*A-2002312.43333)/2903678.9667*(1.5116/10); C_mM=C_gL*1000/151.16",
+    "mean_pct_wt": 101.4708,
+    "gt_90_wt": 29,
+    "ge_95_wt": 26,
+    "ge_100_wt": 17,
+    "gt_100_wt": 17,
+    "gt_110_wt": 6,
+    "welch_raw_p05_up": 7,
+    "welch_raw_p05_dn": 6,
+    "bh_fdr_q05_up": 3,
+    "bh_fdr_q05_dn": 1
   }
 }

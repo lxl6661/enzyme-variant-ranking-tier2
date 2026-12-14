@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Standalone CPU-only Tier-2 reconstruction of Figure 7 (legacy filename retained) and Figure S14 quantitative panels (v2.2.3, HaTA A0A5J6NA45).
+"""Standalone CPU-only Tier-2 reconstruction of Figure 7 (legacy filename retained) and Figure S14 quantitative panels (v2.2.4, HaTA A0A5J6NA45).
 
 Reads exclusively from staged TSV files under ./data/ and outputs vector PDFs under out_recomputed/figures/.
 """
@@ -119,7 +119,7 @@ def build_panels(root: Path, edition: str, out_dir: Path, save_png: bool, dpi: i
     ax_d.set_title("d | HaTA 3D C2 Homodimer LOCO (11/12, 3/3 R)", loc="left", fontsize=8.8, fontweight="bold", pad=6)
     ax_d.set_xlabel("Measured R-ee (%)")
     ax_d.set_ylabel("Post-hoc 5-feature LOCO score")
-    fig.suptitle(f"Tier-2 Quantitative Panel Reconstruction for Figure 7 ({edition}, v2.2.3)", fontsize=10.5, fontweight="bold")
+    fig.suptitle(f"Tier-2 Quantitative Panel Reconstruction for Figure 7 ({edition}, v2.2.4)", fontsize=10.5, fontweight="bold")
     fig.savefig(out_dir / "Figure_7_Quantitative_Panels.pdf", format="pdf")
     if save_png:
         fig.savefig(out_dir / "Figure_7_Quantitative_Panels.png", format="png", dpi=dpi)
@@ -160,7 +160,7 @@ def build_panels(root: Path, edition: str, out_dir: Path, save_png: bool, dpi: i
     s_d.legend(fontsize=7.0)
     s_d.set_title("d | Monomer vs C2 Homodimer LOCO Rescue (n = 12)", loc="left", fontsize=8.8, fontweight="bold", pad=6)
     s_d.set_xlabel("Post-hoc 5-feature LOCO score")
-    fig2.suptitle(f"Tier-2 Quantitative Panel Reconstruction for Figure S14 ({edition}, v2.2.3)", fontsize=10.5, fontweight="bold")
+    fig2.suptitle(f"Tier-2 Quantitative Panel Reconstruction for Figure S14 ({edition}, v2.2.4)", fontsize=10.5, fontweight="bold")
     fig2.savefig(out_dir / "Figure_S14_Quantitative_Panels.pdf", format="pdf")
     if save_png:
         fig2.savefig(out_dir / "Figure_S14_Quantitative_Panels.png", format="png", dpi=dpi)

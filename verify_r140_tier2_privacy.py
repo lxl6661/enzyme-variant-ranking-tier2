@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""ACS Synthetic Biology Tier-2 clean-room hygiene and SHA-256 manifest entrypoint (v2.2.3)."""
+"""ACS Synthetic Biology Tier-2 clean-room hygiene and SHA-256 manifest entrypoint (v2.2.4)."""
 from __future__ import annotations
 import sys
 sys.dont_write_bytecode = True

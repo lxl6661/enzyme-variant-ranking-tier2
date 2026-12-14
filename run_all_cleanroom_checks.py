@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Single-command clean-room verification entrypoint for ACS Synthetic Biology Tier-2 Archive (NC-Excluded Tier 2a, v2.2.3)."""
+"""Single-command clean-room verification entrypoint for ACS Synthetic Biology Tier-2 Archive (NC-Excluded Tier 2a, v2.2.4)."""
 from __future__ import annotations
 
 import argparse

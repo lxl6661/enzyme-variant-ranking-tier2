@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Verify ACS Synthetic Biology Tier-2 Reproducibility Package (v2.2.3, HaTA A0A5J6NA45) hygiene, license gate & SHA-256 manifest."""
+"""Verify ACS Synthetic Biology Tier-2 Reproducibility Package (v2.2.4, HaTA A0A5J6NA45) hygiene, license gate & SHA-256 manifest."""
 from __future__ import annotations
 
 import sys
@@ -22,7 +22,7 @@ FORBIDDEN_SUBSTRINGS_IN_NAMES = (
     "smoke_", "_void_", ".pyc", "__pycache__", ".lock",
 )
 
-NC_ROUTE_TOKENS = ("esmc", "esm3", "protssn", "proust")  # v2.2.3: ThermoFusion is MIT/CC-BY-4.0 (excluded from LeakFree3 at runtime)
+NC_ROUTE_TOKENS = ("esmc", "esm3", "protssn", "proust")  # v2.2.4: ThermoFusion is MIT/CC-BY-4.0 (excluded from LeakFree3 at runtime)
 NC_COMPOSITE_COL_EXACT = {
     "CoreThermo_0L", "CoreThermo_Epi_0L", "CoreThermo_NoJanus_0L", "CoreThermo_Epi_NoJanus_0L",
     "CoreThermo_CleanNoJanus_0L", "CoreThermo_Epi_CleanNoJanus_0L",
@@ -179,7 +179,7 @@ def main() -> int:
     assert not nc_comp_cols, f"NC-excluded Tier-2a precomputed NC-derived composite columns: {nc_comp_cols[:10]}"
 
     ed = "NC_Excluded_OpenSource_Tier2a" if is_opt_b else "OptionA_Full"
-    print(f"[PRIVACY_AND_MANIFEST_PASS] {ed} (v2.2.3): checked={checked} text files, sha256_verified={len(rows)}/{len(rows)}, CJK=0, paths=0, public_HaTA_A0A5J6NA45=True, nc_leaks=0, proust_leaks=0, nc_composite_leaks=0")
+    print(f"[PRIVACY_AND_MANIFEST_PASS] {ed} (v2.2.4): checked={checked} text files, sha256_verified={len(rows)}/{len(rows)}, CJK=0, paths=0, public_HaTA_A0A5J6NA45=True, nc_leaks=0, proust_leaks=0, nc_composite_leaks=0")
     return 0
 
 

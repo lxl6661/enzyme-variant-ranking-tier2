@@ -1,6 +1,6 @@
-# Claim-to-Command Reproducibility Matrix (NC-Excluded Open-Source Tier 2a, v2.2.3)
+# Claim-to-Command Reproducibility Matrix (NC-Excluded Open-Source Tier 2a, v2.2.4)
 
-Explicit mapping from every headline manuscript claim to its exact staged inputs, executable command, generated output, and reproducibility tier. **ONLY** this NC-Excluded Open-Source Tier 2a Archive (`v2.2.3`) is supplied for peer review and public release.
+Explicit mapping from every headline manuscript claim to its exact staged inputs, executable command, generated output, and reproducibility tier. **ONLY** this NC-Excluded Open-Source Tier 2a Archive (`v2.2.4`) is supplied for peer review and public release.
 
 | Claim ID | Headline Manuscript Claim | Staged Inputs | Executable Command | Primary Output | Supplied Verification Tier |
 |---|---|---|---|---|---|

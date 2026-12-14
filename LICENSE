@@ -20,14 +20,14 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-DATA, THIRD-PARTY MODEL OUTPUT & EXPERIMENTAL SCOPE NOTICE (OPTIONB, v2.1.0):
+DATA, THIRD-PARTY MODEL OUTPUT & EXPERIMENTAL SCOPE NOTICE (NC-EXCLUDED TIER 2a, v2.2.4):
 - Public benchmark labels (ProteinGym v1.3, EnzyArena, ProThermDB, FireProtDB 2.0,
   MegaScale, S669, BglB Design-to-Data, GeoStab, PETHyDB, M1261, PTMUL-D, PafA,
   TEM-1/VIM-2/ESBL, VenusMutHub, DAOx EP-Seq, and Goldman et al. family-wide
   specificity datasets) retain their respective upstream open licenses and citation
   requirements.
 - CatOpt and TmProt derived numerical scores are labeled OPEN_SOURCE_GPL3_DERIVED_SCORES.
-- This Permissive Archive (Option B) excludes all non-commercially licensed predictor outputs (ESM-C, ESM-3, ProtSSN, and ThermoFusion) and excludes all CC-BY-NC-ND-4.0 assets (106 files [100 CSVs and 6 TSVs] and 406 column instances across 66 shared TSVs omitted).
+- This NC-Excluded Open-Source Tier 2a Archive (v2.2.4) excludes all non-commercially licensed predictor outputs (ESM-C, ESM-3, ProtSSN, Proust [PolyForm Noncommercial 1.0.0], and DeltaCata-DB) and all legacy Full-edition/NC-derived composite columns across 47 staging TSVs, and excludes all CC-BY-NC-ND-4.0 assets. ThermoFusion (upstream MIT code at github.com/yaow1004/ThermoFusion; CC-BY-4.0 checkpoints/datasets at doi:10.5281/zenodo.23813258; not non-commercial) is restored across 44 staging TSVs for transparency while excluded at runtime from strict leak-free LeakFree3 ensembles due to ProThermDB/FireProtDB training-data overlap (matching README.md and manifests/EXCLUDED_AND_WITHHELD_ITEMS.md).
 - All 12/12 public HaTA constructs (UniProt A0A5J6NA45, Hypericibacter adhaerens
   Fold-Type I omega-transaminase, 459 aa; WT through R-selective triple mutants
   W64V/F92A/G234H, W64V/F92V/G234H, and W64V/F92V/G234I), the AlphaFold DB v6 C2
